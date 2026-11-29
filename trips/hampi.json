@@ -1,7 +1,7 @@
 {
   "id": "hampi",
-  "title": "Hampi weekend ride",
-  "subtitle": "Bengaluru → Hampi",
+  "title": "Hampi Trip",
+  "subtitle": "Mumbai → Hampi → Mumbai",
   "emoji": "🛕",
   "colors": [
     "#f6c667",
@@ -12,55 +12,172 @@
   "bike": "Motorcycle",
   "map": [
     {
-      "name": "Bengaluru",
-      "lat": 12.97,
-      "lng": 77.59,
+      "name": "Mumbai",
+      "lat": 19.0760,
+      "lng": 72.8777,
       "leg": "out"
     },
     {
       "name": "Hampi",
-      "lat": 15.34,
-      "lng": 76.46,
+      "lat": 15.3350,
+      "lng": 76.4600,
       "leg": "out"
+    },
+    {
+      "name": "Hampi",
+      "lat": 15.3350,
+      "lng": 76.4600,
+      "leg": "return"
+    },
+    {
+      "name": "Mumbai",
+      "lat": 19.0760,
+      "lng": 72.8777,
+      "leg": "return"
     }
   ],
   "days": [
     {
-      "title": "Bengaluru → Hampi",
-      "route": "NH 48 · Chitradurga · Hospet",
-      "km": 340,
-      "hours": 7,
+      "title": "Mumbai → Solapur",
+      "route": "NH 48 · Pune · NH 65 · Solapur",
+      "km": 400,
+      "hours": 8,
       "stay_cost": 900,
-      "stay": "Hotel near Hampi Bazaar",
+      "stay": "Budget hotel in Solapur",
       "tips": [
-        "Start early"
+        "Start early to avoid Mumbai and Pune traffic",
+        "Take regular breaks and refuel before leaving Pune"
+      ],
+      "spots": [
+        "Pune",
+        "Solapur"
+      ]
+    },
+    {
+      "title": "Solapur → Hampi",
+      "route": "NH 52 · Vijayapura · Hungund · Hospet · Hampi",
+      "km": 300,
+      "hours": 6,
+      "stay_cost": 1000,
+      "stay": "Budget guesthouse near Hampi",
+      "tips": [
+        "Start early from Solapur",
+        "Reach Hampi by afternoon",
+        "Avoid riding around the ruins after sunset"
       ],
       "spots": [
         "Virupaksha Temple",
         "Hemakuta Hill sunset"
+      ]
+    },
+    {
+      "title": "Explore Hampi",
+      "route": "Hampi Heritage Circuit",
+      "km": 40,
+      "hours": 5,
+      "stay_cost": 1000,
+      "stay": "Budget guesthouse near Hampi",
+      "tips": [
+        "Start sightseeing early to avoid afternoon heat",
+        "Wear comfortable walking shoes",
+        "Keep enough time for the sunset"
+      ],
+      "spots": [
+        "Virupaksha Temple",
+        "Hampi Bazaar",
+        "Vijaya Vittala Temple",
+        "Stone Chariot",
+        "Achyutaraya Temple",
+        "Hemakuta Hill",
+        "Matanga Hill"
+      ]
+    },
+    {
+      "title": "Hampi → Solapur",
+      "route": "Hospet · Hungund · Vijayapura · NH 52 · Solapur",
+      "km": 300,
+      "hours": 6,
+      "stay_cost": 900,
+      "stay": "Budget hotel in Solapur",
+      "tips": [
+        "Leave Hampi early",
+        "Check motorcycle tyres and chain before departure",
+        "Rest overnight in Solapur"
+      ],
+      "spots": [
+        "Vijayapura",
+        "Solapur"
+      ]
+    },
+    {
+      "title": "Solapur → Mumbai",
+      "route": "NH 65 · Pune · NH 48 · Mumbai",
+      "km": 400,
+      "hours": 8,
+      "stay_cost": 0,
+      "stay": "Return home",
+      "tips": [
+        "Start early to avoid Pune traffic",
+        "Take breaks every 100–150 km",
+        "Avoid riding tired during the final stretch"
+      ],
+      "spots": [
+        "Pune",
+        "Mumbai"
       ]
     }
   ],
   "budget": [
     {
       "label": "Fuel",
-      "min": 700,
-      "max": 900
+      "min": 3500,
+      "max": 4000
     },
     {
       "label": "Stay",
-      "min": 900,
-      "max": 1500
+      "min": 3500,
+      "max": 5000
+    },
+    {
+      "label": "Food",
+      "min": 2500,
+      "max": 3500
+    },
+    {
+      "label": "Miscellaneous",
+      "min": 500,
+      "max": 1000
     }
   ],
-  "budget_note": "Estimates per rider.",
+  "budget_note": "Estimates per rider for the complete 5-day round trip. Fuel assumes approximately 40 km/l and petrol around ₹100–₹110/litre. Actual costs depend on route, accommodation sharing and riding conditions.",
   "gear": [
     {
       "title": "Documents",
       "items": [
-        "Licence",
+        "Driving Licence",
         "RC",
-        "Insurance"
+        "Insurance",
+        "PUC"
+      ]
+    },
+    {
+      "title": "Riding Gear",
+      "items": [
+        "Helmet",
+        "Riding Jacket",
+        "Gloves",
+        "Riding Shoes",
+        "Rain Gear"
+      ]
+    },
+    {
+      "title": "Bike Essentials",
+      "items": [
+        "Puncture Repair Kit",
+        "Tyre Inflator",
+        "Basic Tool Kit",
+        "Chain Lubricant",
+        "First Aid Kit"
       ]
     }
   ]
