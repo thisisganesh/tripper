@@ -29,10 +29,11 @@ body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans
 .in{position:relative;max-width:1080px;margin:0 auto}
 .eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;opacity:.78}
 h1{font-size:clamp(2.5rem,7vw,5rem);line-height:.98;letter-spacing:-.055em;margin:.35em 0 .35em;max-width:850px;text-shadow:none}
-.tag{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.tag{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;align-items:center}
 .tag span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);border-radius:999px;padding:7px 13px;font-size:.84rem;color:#fff}
-.btn{border:1px solid rgba(255,255,255,.35);background:#fff;color:#203a31;font-weight:750;border-radius:999px;padding:12px 19px;font-size:.92rem;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.13);transition:transform .2s,box-shadow .2s}
+.btn{display:inline-block;text-decoration:none;border:1px solid rgba(255,255,255,.35);background:#fff;color:#203a31;font-weight:750;border-radius:999px;padding:12px 19px;font-size:.92rem;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.13);transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.btn-sm{padding:7px 15px;font-size:.84rem}
 .wrap{max-width:1080px;margin:0 auto;padding:0 22px 64px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:-54px;position:relative;z-index:2}
 @media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr);gap:14px}}
@@ -125,7 +126,7 @@ function mapSvg(P){
 }
 function home(){
   document.documentElement.style.removeProperty("--accent");document.title="Our road trips";
-  app.innerHTML='<header class="hero"><div class="sun"></div><div class="in"><div class="eyebrow">Trip planner</div><h1>Our road trips</h1><div class="tag"><span>'+T.length+' trips</span><span>Tap a trip to open it</span></div></div>'+DUN+'</header><main class="wrap"><section class="tcs">'+
+  app.innerHTML='<header class="hero"><div class="sun"></div><div class="in"><div class="eyebrow">Trip planner</div><h1>Our road trips</h1><div class="tag"><span>'+T.length+' trips</span><span>Tap a trip to open it</span><a class="btn btn-sm" href="admin.html">+ Add new trip</a></div></div>'+DUN+'</header><main class="wrap"><section class="tcs">'+
   T.map(function(t){var s=sum(t);return '<a class="tc" href="#'+e(t.id)+'" style="background:linear-gradient(160deg,'+t.colors.join(",")+')"><div class="em">'+e(t.emoji)+'</div><h3>'+e(t.title)+'</h3><p>'+e(t.subtitle)+'</p><div class="pills"><span>'+s.n+' days</span><span>'+s.km.toLocaleString("en-IN")+' km</span><span>'+short(s.lo,s.hi)+'</span></div></a>'}).join("")+'</section></main>';
 }
 function trip(t){
