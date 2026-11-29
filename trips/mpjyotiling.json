@@ -1,0 +1,104 @@
+{
+  "id": "mpjyotiling",
+  "title": "MP Jyotiling 3 Days",
+  "subtitle": "Mumbai → MP - Mumbai",
+  "created_at": "2026-11-29T23:20:38+05:30",
+  "updated_at": "2026-11-29T23:20:38+05:30",
+  "emoji": "ૐ નમ: શિવાય",
+  "colors": [
+    "#ff4747",
+    "#d93a3a",
+    "#9e2800"
+  ],
+  "season": "Best Oct to Feb",
+  "bike": "Motorcycle",
+  "map": [
+    {
+      "name": "Kalyan",
+      "lat": 19.22279493708001,
+      "lng": 73.13884275352865,
+      "leg": "out"
+    },
+    {
+      "name": "Kasara",
+      "lat": 19.665641071925815,
+      "lng": 73.50096128961836,
+      "leg": "out"
+    },
+    {
+      "name": "Nashik",
+      "lat": 19.99993415766747,
+      "lng": 73.80302937739627,
+      "leg": "out"
+    },
+    {
+      "name": "Khalghat",
+      "lat": 22.135619439451368,
+      "lng": 75.44772175238298,
+      "leg": "out"
+    },
+    {
+      "name": "Ujjain",
+      "lat": 23.175491361037338,
+      "lng": 75.76819182660131,
+      "leg": "out"
+    },
+    {
+      "name": "Omkareshwar",
+      "lat": 22.243980781668082,
+      "lng": 76.14984855920324,
+      "leg": "out"
+    },
+    {
+      "name": "Kalyan",
+      "lat": 19.665641071925815,
+      "lng": 73.50096128961836,
+      "leg": "out"
+    }
+  ],
+  "days": [
+    {
+      "title": "Kalyan → Ujjain",
+      "route": "NH 160 → NH 52",
+      "km": 612,
+      "hours": 13,
+      "stay_cost": 750,
+      "spend": 500,
+      "stay": "Hotel near Mahakaleshwar",
+      "tips": [
+        "Start early"
+      ],
+      "spots": [
+        "Kasara-Ujjain"
+      ]
+    }
+  ],
+  "budget": [
+    {
+      "label": "Fuel",
+      "min": 1500,
+      "max": 2000
+    },
+    {
+      "label": "Stay",
+      "min": 750,
+      "max": 1000
+    },
+    {
+      "label": "Food",
+      "min": 500,
+      "max": 600
+    }
+  ],
+  "budget_note": "Estimates per rider.",
+  "gear": [
+    {
+      "title": "Documents",
+      "items": [
+        "Licence",
+        "RC",
+        "Insurance"
+      ]
+    }
+  ]
+}
