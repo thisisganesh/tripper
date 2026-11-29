@@ -11,31 +11,93 @@
   "season": "Best Oct to Feb",
   "bike": "Motorcycle",
   "map": [
-    {
-      "name": "Mumbai",
-      "lat": 19.0760,
-      "lng": 72.8777,
-      "leg": "out"
-    },
-    {
-      "name": "Hampi",
-      "lat": 15.3350,
-      "lng": 76.4600,
-      "leg": "out"
-    },
-    {
-      "name": "Hampi",
-      "lat": 15.3350,
-      "lng": 76.4600,
-      "leg": "return"
-    },
-    {
-      "name": "Mumbai",
-      "lat": 19.0760,
-      "lng": 72.8777,
-      "leg": "return"
-    }
-  ],
+  {
+    "name": "Mumbai",
+    "lat": 19.0760,
+    "lng": 72.8777,
+    "leg": "out"
+  },
+  {
+    "name": "Pune",
+    "lat": 18.5204,
+    "lng": 73.8567,
+    "leg": "out",
+    "minor": true
+  },
+  {
+    "name": "Solapur",
+    "lat": 17.6599,
+    "lng": 75.9064,
+    "leg": "out"
+  },
+  {
+    "name": "Vijayapura",
+    "lat": 16.8302,
+    "lng": 75.7100,
+    "leg": "out",
+    "minor": true
+  },
+  {
+    "name": "Hungund",
+    "lat": 16.0620,
+    "lng": 76.0580,
+    "leg": "out",
+    "minor": true
+  },
+  {
+    "name": "Hospet",
+    "lat": 15.2695,
+    "lng": 76.3871,
+    "leg": "out",
+    "minor": true
+  },
+  {
+    "name": "Hampi",
+    "lat": 15.3350,
+    "lng": 76.4600,
+    "leg": "out"
+  },
+  {
+    "name": "Hospet",
+    "lat": 15.2695,
+    "lng": 76.3871,
+    "leg": "back",
+    "minor": true
+  },
+  {
+    "name": "Hungund",
+    "lat": 16.0620,
+    "lng": 76.0580,
+    "leg": "back",
+    "minor": true
+  },
+  {
+    "name": "Vijayapura",
+    "lat": 16.8302,
+    "lng": 75.7100,
+    "leg": "back",
+    "minor": true
+  },
+  {
+    "name": "Solapur",
+    "lat": 17.6599,
+    "lng": 75.9064,
+    "leg": "back"
+  },
+  {
+    "name": "Pune",
+    "lat": 18.5204,
+    "lng": 73.8567,
+    "leg": "back",
+    "minor": true
+  },
+  {
+    "name": "Mumbai",
+    "lat": 19.0760,
+    "lng": 72.8777,
+    "leg": "back"
+  }
+],
   "days": [
     {
       "title": "Mumbai → Solapur",
