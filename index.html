@@ -31,7 +31,8 @@ body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans
 h1{font-size:clamp(2.5rem,7vw,5rem);line-height:.98;letter-spacing:-.055em;margin:.35em 0 .35em;max-width:850px;text-shadow:none}
 .tag{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;align-items:center}
 .tag span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);border-radius:999px;padding:7px 13px;font-size:.84rem;color:#fff}
-.btn{display:inline-block;text-decoration:none;border:1px solid rgba(255,255,255,.35);background:#fff;color:#203a31;font-weight:750;border-radius:999px;padding:12px 19px;font-size:.92rem;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.13);transition:transform .2s,box-shadow .2s}
+.btn{display:inline-block;text-decoration:none;border:1px solid rgba(255,255,255,.35);background:#fff;color:#203a31;font-weight:750;border-radius:999px;padding:12px 19px;font-size:.92rem;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.13);transition:transform .2s,box-shadow .2s;margin-top:16px}
+.tag .btn{margin-top:0}
 .btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.2)}
 .btn-sm{padding:7px 15px;font-size:.84rem}
 .wrap{max-width:1080px;margin:0 auto;padding:0 22px 64px}
@@ -75,7 +76,8 @@ details[open]>summary:after{content:"−"}
 .big{font-size:2rem;font-weight:850;letter-spacing:-.05em;color:var(--accent);margin:18px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 .chips span{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:.84rem}
-footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:46px;padding-top:20px;border-top:1px solid var(--line)}
+footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:46px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:6px}
+.meta-dates{font-size:.78rem;opacity:.85}
 .tcs{display:grid;gap:15px;margin-top:-54px;position:relative;z-index:2}
 @media(min-width:640px){.tcs{grid-template-columns:1fr 1fr}}
 @media(min-width:960px){.tcs{grid-template-columns:repeat(3,1fr)}}
@@ -108,6 +110,14 @@ var inr=function(n){return "₹"+n.toLocaleString("en-IN")};
 var kk=function(n){return n>=1000?+(n/1000).toFixed(1)+"k":String(n)};
 var money=function(a,b){return a===b?inr(a):inr(a)+"–"+inr(b)};
 var short=function(a,b){return a===b?"₹"+kk(a):"₹"+kk(a)+"–"+kk(b)};
+var fmtDate=function(iso,withTime){
+  if(!iso)return "";
+  var d=new Date(iso);
+  if(isNaN(d.getTime()))return "";
+  var opts={day:"numeric",month:"short",year:"numeric"};
+  if(withTime){opts.hour="numeric";opts.minute="2-digit"}
+  return d.toLocaleDateString("en-IN",opts);
+};
 var PAL=["#d9552b","#f2a03d","#8a2f4a","#6b7a8f","#3f9d8a"];
 var DUN='<svg class="dunes" viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C120 20 220 100 360 60 C500 20 620 90 800 40 L800 120 L0 120Z" fill="#a9433f" opacity=".55"/><path d="M0 95 C140 55 260 115 420 85 C560 60 680 110 800 80 L800 120 L0 120Z" fill="#5b2a45"/></svg>';
 function sum(t){var km=0,lo=0,hi=0;(t.days||[]).forEach(function(d){km+=d.km||0});(t.budget||[]).forEach(function(b){lo+=b.min;hi+=b.max});return{km:km,lo:lo,hi:hi,n:(t.days||[]).length||1}}
@@ -126,13 +136,29 @@ function mapSvg(P){
 }
 function home(){
   document.documentElement.style.removeProperty("--accent");document.title="Our road trips";
+  var sorted=T.slice().sort(function(a,b){
+    var da=new Date(a.updated_at||a.created_at||0).getTime()||0;
+    var db=new Date(b.updated_at||b.created_at||0).getTime()||0;
+    return db-da;
+  });
   app.innerHTML='<header class="hero"><div class="sun"></div><div class="in"><div class="eyebrow">Trip planner</div><h1>Our road trips</h1><div class="tag"><span>'+T.length+' trips</span><span>Tap a trip to open it</span><a class="btn btn-sm" href="admin.html">+ Add new trip</a></div></div>'+DUN+'</header><main class="wrap"><section class="tcs">'+
-  T.map(function(t){var s=sum(t);return '<a class="tc" href="#'+e(t.id)+'" style="background:linear-gradient(160deg,'+t.colors.join(",")+')"><div class="em">'+e(t.emoji)+'</div><h3>'+e(t.title)+'</h3><p>'+e(t.subtitle)+'</p><div class="pills"><span>'+s.n+' days</span><span>'+s.km.toLocaleString("en-IN")+' km</span><span>'+short(s.lo,s.hi)+'</span></div></a>'}).join("")+'</section></main>';
+  sorted.map(function(t){
+    var s=sum(t),upd=fmtDate(t.updated_at||t.created_at);
+    return '<a class="tc" href="#'+e(t.id)+'" style="background:linear-gradient(160deg,'+t.colors.join(",")+')"><div class="em">'+e(t.emoji)+'</div><h3>'+e(t.title)+'</h3><p>'+e(t.subtitle)+'</p><div class="pills"><span>'+s.n+' days</span><span>'+s.km.toLocaleString("en-IN")+' km</span><span>'+short(s.lo,s.hi)+'</span>'+(upd?'<span>🕒 '+e(upd)+'</span>':'')+'</div></a>';
+  }).join("")+'</section></main>';
 }
 function trip(t){
   var s=sum(t),c=t.colors,days=t.days||[],mx=Math.max.apply(null,days.map(function(d){return d.km||0}).concat([1]));
+  var created=fmtDate(t.created_at),updated=fmtDate(t.updated_at);
+  var isEdited=t.created_at&&t.updated_at&&t.created_at!==t.updated_at;
   document.documentElement.style.setProperty("--accent",c[1]);document.title=t.title;
-  var h='<header class="hero" style="background:linear-gradient(175deg,'+c.join(",")+')"><div class="sun"></div><div class="in"><a class="back" href="#">← All trips</a><div class="eyebrow">'+e(t.emoji)+' '+e(t.subtitle)+'</div><h1>'+e(t.title)+'</h1><div class="tag"><span>'+e(t.season)+'</span></div><button class="btn" id="share">Share this trip</button></div>'+DUN+'</header><main class="wrap">';
+
+  var tags=[];
+  if(t.season)tags.push('<span>'+e(t.season)+'</span>');
+  if(isEdited&&updated)tags.push('<span>✏️ Updated '+e(updated)+'</span>');
+  else if(created)tags.push('<span>🗓️ Added '+e(created)+'</span>');
+
+  var h='<header class="hero" style="background:linear-gradient(175deg,'+c.join(",")+')"><div class="sun"></div><div class="in"><a class="back" href="#">← All trips</a><div class="eyebrow">'+e(t.emoji)+' '+e(t.subtitle)+'</div><h1>'+e(t.title)+'</h1><div class="tag">'+tags.join("")+'</div><button class="btn" id="share">Share this trip</button></div>'+DUN+'</header><main class="wrap">';
   h+='<section class="stats"><div class="stat"><b>'+s.n+'</b><small>days</small></div><div class="stat"><b>'+s.km.toLocaleString("en-IN")+' km</b><small>total distance</small></div><div class="stat"><b>'+short(s.lo,s.hi)+'</b><small>estimated spend</small></div><div class="stat"><b>'+e(t.bike||"Motorcycle")+'</b><small>ride</small></div></section>';
   if(t.map&&t.map.length>1){var hb=t.map.some(function(p){return p.leg==="back"});
     h+='<h2>The route</h2><section class="card mapbox">'+mapSvg(t.map)+'<div class="leg"><div><span class="dot"></span>Solid line: the way out</div>'+(hb?'<div><span class="dot" style="background:#8a2f4a"></span>Dashed line: the way back</div>':'')+'<div style="color:var(--muted);font-size:.85rem">Schematic map, not to scale.</div></div></section>'}
@@ -142,7 +168,12 @@ function trip(t){
   var B=t.budget||[];
   h+='<h2>Budget</h2><section class="card"><div class="seg">'+B.map(function(b,i){return '<i style="width:'+(b.max/(s.hi||1)*100)+'%;background:'+PAL[i%PAL.length]+'"></i>'}).join("")+'</div>'+B.map(function(b,i){return '<div class="row"><span><span style="color:'+PAL[i%PAL.length]+'">●</span> '+e(b.label)+'</span><span>'+money(b.min,b.max)+'</span></div>'}).join("")+'<div class="big">'+money(s.lo,s.hi)+'</div><div style="color:var(--muted);font-size:.9rem">About '+money(Math.round(s.lo/s.n),Math.round(s.hi/s.n))+' per day. '+e(t.budget_note||"")+'</div></section>';
   if(t.gear&&t.gear.length)h+='<h2>Pack list</h2><section style="display:grid;gap:10px">'+t.gear.map(function(g){return '<details class="card"><summary>'+e(g.title)+'</summary><div class="chips">'+g.items.map(function(x){return '<span>'+e(x)+'</span>'}).join("")+'</div></details>'}).join("")+'</section>';
-  h+='<footer>Estimates only. Check road and weather before you ride.</footer></main>';
+
+  var metaParts=[];
+  if(t.created_at)metaParts.push("Created "+e(fmtDate(t.created_at,true)));
+  if(t.updated_at&&t.updated_at!==t.created_at)metaParts.push("Last updated "+e(fmtDate(t.updated_at,true)));
+  h+='<footer><div>Estimates only. Check road and weather before you ride.</div>'+(metaParts.length?'<div class="meta-dates">'+metaParts.join(" · ")+'</div>':'')+'</footer></main>';
+
   app.innerHTML=h;
   var sh=document.getElementById("share");
   sh.onclick=function(){var u=location.href;try{if(navigator.share){navigator.share({title:document.title,url:u});return}}catch(x){}try{navigator.clipboard.writeText(u).then(function(){sh.textContent="Link copied ✓"})}catch(x){sh.textContent="Copy the page address to share"}};
