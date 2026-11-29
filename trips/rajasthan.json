@@ -1,0 +1,221 @@
+{
+  "id": "rajasthan",
+  "title": "Mumbai to Rajasthan on a budget",
+  "subtitle": "Udaipur · Jodhpur · Jaisalmer · Mount Abu",
+  "emoji": "🏜️",
+  "colors": [
+    "#ffb347",
+    "#f2683c",
+    "#8a2f4a"
+  ],
+  "season": "Best in late November",
+  "bike": "Motorcycle",
+  "map": [
+    {
+      "name": "Mumbai",
+      "lat": 19.08,
+      "lng": 72.88,
+      "leg": "out"
+    },
+    {
+      "name": "Udaipur",
+      "lat": 24.59,
+      "lng": 73.71,
+      "leg": "out"
+    },
+    {
+      "name": "Jodhpur",
+      "lat": 26.24,
+      "lng": 73.02,
+      "leg": "out"
+    },
+    {
+      "name": "Jaisalmer",
+      "lat": 26.92,
+      "lng": 70.91,
+      "leg": "out"
+    },
+    {
+      "name": "Mount Abu",
+      "lat": 24.59,
+      "lng": 72.71,
+      "leg": "back"
+    },
+    {
+      "name": "Mumbai",
+      "lat": 19.08,
+      "lng": 72.88,
+      "leg": "back"
+    }
+  ],
+  "days": [
+    {
+      "title": "Mumbai → Udaipur",
+      "route": "NH 48 · Vadodara · Modasa · Shamlaji",
+      "km": 735,
+      "hours": 13,
+      "tips": [
+        "Avoid NE 1 (Ahmedabad–Vadodara Expressway); bikes are banned.",
+        "Start by 5 AM to beat Mumbai–Surat truck traffic."
+      ],
+      "spots": [
+        "Evening walk at Gangaur Ghat or Fateh Sagar"
+      ],
+      "stay_cost": 400,
+      "stay": "Ram Chandra Ji Champalal Maheshwari Dharamshala"
+    },
+    {
+      "title": "Udaipur local ride",
+      "route": "City roads",
+      "km": 40,
+      "hours": 2,
+      "tips": [
+        "Lanes near Lake Pichola are narrow; park outside and walk."
+      ],
+      "spots": [
+        "Fateh Sagar loop",
+        "Badi Lake viewpoint",
+        "Sajjangarh hill road",
+        "Ambrai Ghat"
+      ],
+      "stay_cost": 400,
+      "stay": "Ram Chandra Ji Champalal Maheshwari Dharamshala"
+    },
+    {
+      "title": "Udaipur → Jodhpur",
+      "route": "NH 58 · Ranakpur Ghat · Pali · NH 62",
+      "km": 250,
+      "hours": 5,
+      "tips": [
+        "Blind curves and monkeys on the Ranakpur ghat."
+      ],
+      "spots": [
+        "Pachetiya Hill sunset",
+        "Ghanta Ghar market",
+        "Toorji Ka Jhalra stepwell"
+      ],
+      "stay_cost": 450,
+      "stay": "Sindhi Dharamshala Jhulelal Temple"
+    },
+    {
+      "title": "Jodhpur → Jaisalmer",
+      "route": "NH 125 · Dechu · Pokhran · NH 11",
+      "km": 280,
+      "hours": 5,
+      "tips": [
+        "Crosswinds, stray cattle and camels on the open desert road."
+      ],
+      "spots": [
+        "Gadisar Lake sunset",
+        "Vyas Chhatri",
+        "Jaisalmer Fort walk"
+      ],
+      "stay_cost": 450,
+      "stay": "Kashiram Vyas Govind Dharmsala"
+    },
+    {
+      "title": "Longewala and Tanot loop",
+      "route": "Ramgarh Road · Longewala · Tanot",
+      "km": 260,
+      "hours": 5.5,
+      "tips": [
+        "No fuel or mechanics beyond Ramgarh; fill up in Jaisalmer.",
+        "Carry original photo ID for BSF checkpoints."
+      ],
+      "spots": [
+        "Longewala War Memorial",
+        "Tanot Mata Temple",
+        "Thar highway ride"
+      ],
+      "stay_cost": 450,
+      "stay": "Kashiram Vyas Govind Dharmsala"
+    },
+    {
+      "title": "Jaisalmer → Mount Abu",
+      "route": "NH 68 · Barmer · Sanchore · Abu Road",
+      "km": 440,
+      "hours": 8.5,
+      "tips": [
+        "The last 28 km climb is steep and cold after dark; go up before 5:30 PM."
+      ],
+      "spots": [
+        "Nakki Lake walk",
+        "Toad Rock viewpoint"
+      ],
+      "stay_cost": 600,
+      "stay": "Dharamshala near Nakki Lake"
+    },
+    {
+      "title": "Mount Abu → Mumbai",
+      "route": "Palanpur · Mehsana · Vadodara · NH 48",
+      "km": 740,
+      "hours": 13,
+      "tips": [
+        "Bypass Ahmedabad on SP Ring Road; avoid NE 1."
+      ],
+      "spots": [
+        "Ride home"
+      ]
+    }
+  ],
+  "budget": [
+    {
+      "label": "Fuel",
+      "min": 6500,
+      "max": 7500
+    },
+    {
+      "label": "Stay",
+      "min": 2000,
+      "max": 3500
+    },
+    {
+      "label": "Food and water",
+      "min": 3000,
+      "max": 4200
+    },
+    {
+      "label": "Parking and misc",
+      "min": 500,
+      "max": 800
+    },
+    {
+      "label": "Tolls",
+      "min": 0,
+      "max": 0
+    }
+  ],
+  "budget_note": "Fuel at 35 km/l and ₹103.5 per litre. Two-wheelers pay no national-highway tolls.",
+  "gear": [
+    {
+      "title": "📄 Documents",
+      "items": [
+        "Driving licence",
+        "RC",
+        "Insurance",
+        "PUC",
+        "Aadhaar or Voter ID"
+      ]
+    },
+    {
+      "title": "🧥 Winter gear",
+      "items": [
+        "Thermal layers",
+        "Windproof jacket",
+        "Winter gloves",
+        "Balaclava",
+        "Rain and wind shell"
+      ]
+    },
+    {
+      "title": "🔧 Spares",
+      "items": [
+        "Puncture kit",
+        "Air inflator",
+        "Chain lube",
+        "Bungee straps",
+        "Visor cleaner"
+      ]
+    }
+  ]
+}
