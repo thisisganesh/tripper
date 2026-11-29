@@ -178,7 +178,7 @@
       <h2>Trip Overview</h2>
       <div class="grid-3">
         <div class="field">
-          <label>Trip ID (filename: <code>&lt;id&gt;.json</code>)</label>
+          <label>Trip ID (filename: <code>trips/&lt;id&gt;.json</code>)</label>
           <input id="tripId" placeholder="e.g. ladakh" oninput="sync()" />
         </div>
         <div class="field">
@@ -259,7 +259,7 @@
   <div class="preview-pane">
     <section style="flex:1; display:flex; flex-direction:column; margin-bottom:0;">
       <h2>
-        <span id="previewFilename">json/hampi.json</span>
+        <span id="previewFilename">trips/hampi.json</span>
         <div style="display:flex; gap:0.4rem;">
           <button type="button" onclick="copyJson()">📋 Copy</button>
           <button type="button" class="primary" onclick="downloadJson()">⬇️ Download</button>
@@ -473,7 +473,7 @@
 
     const clean = buildCleanJson();
     const filename = `${clean.id || "trip"}.json`;
-    document.getElementById("previewFilename").textContent = `json/${filename}`;
+    document.getElementById("previewFilename").textContent = `trips/${filename}`;
     document.getElementById("jsonOutput").textContent = JSON.stringify(clean, null, 2);
   }
 
@@ -605,13 +605,13 @@
         owner,
         repo,
         token,
-        path: `json/${filename}`,
+        path: `trips/${filename}`,
         content: JSON.stringify(clean, null, 2) + "\n",
         message: `Save trip ${filename} via admin`
       });
 
       if (!filename.startsWith("_")) {
-        const tripsUrl = `https://api.github.com/repos/${owner}/${repo}/contents/json/trips.json`;
+        const tripsUrl = `https://api.github.com/repos/${owner}/${repo}/contents/trips/trips.json`;
         const res = await fetch(tripsUrl, {
           headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" }
         });
@@ -628,14 +628,14 @@
             owner,
             repo,
             token,
-            path: "json/trips.json",
+            path: "trips/trips.json",
             content: JSON.stringify(tripsList, null, 2) + "\n",
             message: `Add ${filename} to trips.json`
           });
         }
       }
 
-      alert(`Saved json/${filename} and updated json/trips.json! GitHub Pages will update in ~30 seconds.`);
+      alert(`Saved trips/${filename} and updated trips/trips.json! GitHub Pages will update in ~30 seconds.`);
     } catch (err) {
       alert("GitHub Save Error: " + err.message);
     } finally {
