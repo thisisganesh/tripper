@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Our road trips</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
 <style>
 
 :root{
@@ -45,8 +46,11 @@ h2{font-size:1.42rem;letter-spacing:-.035em;margin:2.5em 0 .85em;display:flex;al
 h2:after{content:"";height:1px;background:var(--line);flex:1}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 8px 26px rgba(26,37,29,.035)}
 .mapbox{display:grid;gap:16px;align-items:center}
-@media(min-width:700px){.mapbox{grid-template-columns:minmax(0,1.15fr) minmax(220px,.85fr);padding:24px}}
-svg.map{width:100%;max-height:440px;color:var(--text);background:linear-gradient(145deg,var(--bg),var(--card));border-radius:15px}
+@media(min-width:700px){.mapbox{grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);padding:24px}}
+#routeMap{width:100%;height:380px;border-radius:15px;z-index:1;border:1px solid var(--line);background:var(--bg)}
+.map-lbl{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.25);white-space:nowrap}
+.map-lbl:before{display:none}
+.leaflet-control-attribution{font-size:10px!important;opacity:.75}
 .leg{display:flex;flex-direction:column;gap:12px}
 .leg div{display:flex;gap:10px;align-items:center;font-size:.92rem;color:var(--muted)}
 .dot{width:11px;height:11px;border-radius:50%;background:var(--accent);flex:none;box-shadow:0 0 0 4px var(--soft)}
@@ -94,17 +98,16 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:46px;pad
 .back:hover{opacity:1}
 .msg{padding:64px 20px;text-align:center;color:var(--muted)}
 @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes draw{to{stroke-dashoffset:0}}
-.run{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.4s .2s forwards}
-@media(max-width:480px){.hero{padding:28px 18px 104px}.wrap{padding-left:16px;padding-right:16px}.card{padding:16px}.stat{padding:15px 12px}.tl{padding-left:38px}.num{left:-39px}}
-@media(prefers-reduced-motion:reduce){.day,.run{animation:none}.run{stroke-dashoffset:0}.tc,.day,.btn{transition:none}}
+@media(max-width:480px){.hero{padding:28px 18px 104px}.wrap{padding-left:16px;padding-right:16px}.card{padding:16px}.stat{padding:15px 12px}.tl{padding-left:38px}.num{left:-39px}#routeMap{height:300px}}
+@media(prefers-reduced-motion:reduce){.day{animation:none}.tc,.day,.btn{transition:none}}
 
 </style>
 </head>
 <body>
 <div id="app"><div class="msg">Loading trips…</div></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
-var app=document.getElementById("app"),T=[];
+var app=document.getElementById("app"),T=[],activeMap=null;
 var e=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 var inr=function(n){return "₹"+n.toLocaleString("en-IN")};
 var kk=function(n){return n>=1000?+(n/1000).toFixed(1)+"k":String(n)};
@@ -121,20 +124,68 @@ var fmtDate=function(iso,withTime){
 var PAL=["#d9552b","#f2a03d","#8a2f4a","#6b7a8f","#3f9d8a"];
 var DUN='<svg class="dunes" viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C120 20 220 100 360 60 C500 20 620 90 800 40 L800 120 L0 120Z" fill="#a9433f" opacity=".55"/><path d="M0 95 C140 55 260 115 420 85 C560 60 680 110 800 80 L800 120 L0 120Z" fill="#5b2a45"/></svg>';
 function sum(t){var km=0,lo=0,hi=0;(t.days||[]).forEach(function(d){km+=d.km||0});(t.budget||[]).forEach(function(b){lo+=b.min;hi+=b.max});return{km:km,lo:lo,hi:hi,n:(t.days||[]).length||1}}
-function mapSvg(P){
-  var W=320,H=440,la=P.map(function(p){return p.lat}),ln=P.map(function(p){return p.lng});
-  var a=Math.min.apply(null,la),b=Math.max.apply(null,la),x0=Math.min.apply(null,ln),x1=Math.max.apply(null,ln);
-  var k=Math.min((W-90)/((x1-x0)||1),(H-40)/((b-a)||1)),ox=(W-(x1-x0)*k)/2;
-  var X=function(p){return ox+(p.lng-x0)*k},Y=function(p){return 20+(b-p.lat)*k};
-  var out="",back="",seen={},dots="",lab="";
-  P.forEach(function(p,i){
-    if(i){var q=P[i-1],s="M"+X(q).toFixed(0)+" "+Y(q).toFixed(0)+" L"+X(p).toFixed(0)+" "+Y(p).toFixed(0)+" ";if(p.leg==="back")back+=s;else out+=s}
-    if(!seen[p.name]){seen[p.name]=1;var x=X(p),y=Y(p);dots+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="'+(p.minor?5:9)+'"/>';
-      if(!p.minor)lab+='<text x="'+(x<W/2?x+14:x-14).toFixed(0)+'" y="'+(y+5).toFixed(0)+'" text-anchor="'+(x<W/2?"start":"end")+'">'+e(p.name)+'</text>'}
+
+function initLeafletMap(P, accentColor){
+  if(activeMap){activeMap.remove();activeMap=null}
+  var el=document.getElementById("routeMap");
+  if(!el||!window.L)return;
+
+  var isDark=document.documentElement.getAttribute("data-theme")==="dark"||
+    (!document.documentElement.getAttribute("data-theme")&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+  var map=L.map(el,{scrollWheelZoom:false});
+  activeMap=map;
+
+  var tileUrl=isDark
+    ?"https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+    :"https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
+
+  L.tileLayer(tileUrl,{
+    attribution:'&copy; OpenStreetMap &copy; CARTO',
+    subdomains:'abcd',
+    maxZoom:18
+  }).addTo(map);
+
+  var bounds=[];
+  for(var i=1;i<P.length;i++){
+    var q=P[i-1],p=P[i];
+    var isBack=p.leg==="back";
+    L.polyline([[q.lat,q.lng],[p.lat,p.lng]],{
+      color:isBack?"#8a2f4a":accentColor,
+      weight:isBack?3.5:4.5,
+      dashArray:isBack?"8, 8":null,
+      opacity:0.9
+    }).addTo(map);
+  }
+
+  var seen={};
+  P.forEach(function(p){
+    bounds.push([p.lat,p.lng]);
+    if(!seen[p.name]){
+      seen[p.name]=1;
+      var marker=L.circleMarker([p.lat,p.lng],{
+        radius:p.minor?5:8,
+        fillColor:accentColor,
+        color:"#ffffff",
+        weight:2.5,
+        fillOpacity:1
+      }).addTo(map);
+      if(!p.minor){
+        marker.bindTooltip(e(p.name),{
+          permanent:true,
+          direction:"right",
+          offset:[10,0],
+          className:"map-lbl"
+        });
+      }
+    }
   });
-  return '<svg class="map" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Schematic route map"><path class="run" pathLength="1" d="'+out+'" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--accent);stroke-dasharray:1;stroke-dashoffset:1"/>'+(back?'<path d="'+back+'" fill="none" stroke="#8a2f4a" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"/>':'')+'<g stroke="#fff" stroke-width="3" style="fill:var(--accent)">'+dots+'</g><g fill="currentColor" font-size="14" font-weight="700" font-family="system-ui,sans-serif">'+lab+'</g></svg>';
+
+  if(bounds.length)map.fitBounds(bounds,{padding:[35,45]});
 }
+
 function home(){
+  if(activeMap){activeMap.remove();activeMap=null}
   document.documentElement.style.removeProperty("--accent");document.title="Our road trips";
   var sorted=T.slice().sort(function(a,b){
     var da=new Date(a.updated_at||a.created_at||0).getTime()||0;
@@ -161,7 +212,7 @@ function trip(t){
   var h='<header class="hero" style="background:linear-gradient(175deg,'+c.join(",")+')"><div class="sun"></div><div class="in"><a class="back" href="#">← All trips</a><div class="eyebrow">'+e(t.emoji)+' '+e(t.subtitle)+'</div><h1>'+e(t.title)+'</h1><div class="tag">'+tags.join("")+'</div><button class="btn" id="share">Share this trip</button></div>'+DUN+'</header><main class="wrap">';
   h+='<section class="stats"><div class="stat"><b>'+s.n+'</b><small>days</small></div><div class="stat"><b>'+s.km.toLocaleString("en-IN")+' km</b><small>total distance</small></div><div class="stat"><b>'+short(s.lo,s.hi)+'</b><small>estimated spend</small></div><div class="stat"><b>'+e(t.bike||"Motorcycle")+'</b><small>ride</small></div></section>';
   if(t.map&&t.map.length>1){var hb=t.map.some(function(p){return p.leg==="back"});
-    h+='<h2>The route</h2><section class="card mapbox">'+mapSvg(t.map)+'<div class="leg"><div><span class="dot"></span>Solid line: the way out</div>'+(hb?'<div><span class="dot" style="background:#8a2f4a"></span>Dashed line: the way back</div>':'')+'<div style="color:var(--muted);font-size:.85rem">Schematic map, not to scale.</div></div></section>'}
+    h+='<h2>The route</h2><section class="card mapbox"><div id="routeMap"></div><div class="leg"><div><span class="dot"></span>Solid line: the way out</div>'+(hb?'<div><span class="dot" style="background:#8a2f4a"></span>Dashed line: the way back</div>':'')+'<div style="color:var(--muted);font-size:.85rem">Zoom or drag to explore waypoints.</div></div></section>'}
   h+='<h2>Day by day</h2><section class="tl">'+days.map(function(d,i){
     var tips=(d.tips||[]).map(function(x){return '<div class="tip">⚠️ '+e(x)+'</div>'}).join(""),sp=(d.spots||[]).map(function(x){return '<div class="spot">'+e(x)+'</div>'}).join(""),st=d.stay?'<div class="spot" style="margin-top:8px">🛏️ '+e(d.stay)+'</div>':"";
     return '<article class="card day" style="animation-delay:'+Math.min(i,10)*60+'ms"><div class="num">'+(i+1)+'</div><h3>'+e(d.title)+'</h3><div class="sub">'+e(d.route)+'</div><div class="pills">'+(d.km?'<span>🛣️ '+d.km+' km</span>':'<span>🛌 Rest day</span>')+(d.hours?'<span>⏱️ '+d.hours+' h</span>':'')+(d.stay_cost?'<span>🛏️ '+inr(d.stay_cost)+'</span>':'')+(d.spend?'<span>💸 '+inr(d.spend)+'</span>':'')+'</div>'+(d.km?'<div class="bar"><i style="width:'+Math.max(4,Math.round(d.km/mx*100))+'%"></i></div>':'')+((tips||sp||st)?'<details><summary>Tips and spots</summary>'+tips+sp+st+'</details>':'')+'</article>'}).join("")+'</section>';
@@ -175,6 +226,7 @@ function trip(t){
   h+='<footer><div>Estimates only. Check road and weather before you ride.</div>'+(metaParts.length?'<div class="meta-dates">'+metaParts.join(" · ")+'</div>':'')+'</footer></main>';
 
   app.innerHTML=h;
+  if(t.map&&t.map.length>1)initLeafletMap(t.map,c[1]);
   var sh=document.getElementById("share");
   sh.onclick=function(){var u=location.href;try{if(navigator.share){navigator.share({title:document.title,url:u});return}}catch(x){}try{navigator.clipboard.writeText(u).then(function(){sh.textContent="Link copied ✓"})}catch(x){sh.textContent="Copy the page address to share"}};
 }
