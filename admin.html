@@ -222,6 +222,17 @@
           <div id="gradientPreview" class="gradient-bar"></div>
         </div>
       </div>
+
+      <div class="grid-2">
+        <div class="field" style="margin-bottom:0">
+          <label>Created At (ISO timestamp)</label>
+          <input id="createdAt" placeholder="YYYY-MM-DDTHH:mm:ss+05:30" oninput="sync()" />
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label>Updated At (auto-updates on Save / Download)</label>
+          <input id="updatedAt" placeholder="YYYY-MM-DDTHH:mm:ss+05:30" oninput="sync()" />
+        </div>
+      </div>
     </section>
 
     <section>
@@ -276,42 +287,58 @@
 </div>
 
 <script>
-  const DEFAULT_TEMPLATE = {
-    id: "hampi",
-    title: "Hampi weekend ride",
-    subtitle: "Bengaluru → Hampi",
-    emoji: "🛕",
-    colors: ["#f6c667", "#d98c3a", "#6b3a2a"],
-    season: "Best Oct to Feb",
-    bike: "Motorcycle",
-    map: [
-      { name: "Bengaluru", lat: 12.97, lng: 77.59, leg: "out", minor: false },
-      { name: "Hampi", lat: 15.34, lng: 76.46, leg: "out", minor: false }
-    ],
-    days: [
-      {
-        title: "Bengaluru → Hampi",
-        route: "NH 48 · Chitradurga · Hospet",
-        km: 340,
-        hours: 7,
-        stay_cost: 900,
-        spend: "",
-        stay: "Hotel near Hampi Bazaar",
-        tips: ["Start early"],
-        spots: ["Virupaksha Temple", "Hemakuta Hill sunset"]
-      }
-    ],
-    budget: [
-      { label: "Fuel", min: 700, max: 900 },
-      { label: "Stay", min: 900, max: 1500 }
-    ],
-    budget_note: "Estimates per rider.",
-    gear: [
-      { title: "Documents", items: ["Licence", "RC", "Insurance"] }
-    ]
-  };
+  function localIsoNow() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2, "0");
+    const tzOffset = -d.getTimezoneOffset();
+    const sign = tzOffset >= 0 ? "+" : "-";
+    const tzH = pad(Math.floor(Math.abs(tzOffset) / 60));
+    const tzM = pad(Math.abs(tzOffset) % 60);
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}${sign}${tzH}:${tzM}`;
+  }
 
-  let state = JSON.parse(JSON.stringify(DEFAULT_TEMPLATE));
+  function createFreshTemplate() {
+    const now = localIsoNow();
+    return {
+      id: "hampi",
+      title: "Hampi weekend ride",
+      subtitle: "Bengaluru → Hampi",
+      created_at: now,
+      updated_at: now,
+      emoji: "🛕",
+      colors: ["#f6c667", "#d98c3a", "#6b3a2a"],
+      season: "Best Oct to Feb",
+      bike: "Motorcycle",
+      map: [
+        { name: "Bengaluru", lat: 12.97, lng: 77.59, leg: "out", minor: false },
+        { name: "Hampi", lat: 15.34, lng: 76.46, leg: "out", minor: false }
+      ],
+      days: [
+        {
+          title: "Bengaluru → Hampi",
+          route: "NH 48 · Chitradurga · Hospet",
+          km: 340,
+          hours: 7,
+          stay_cost: 900,
+          spend: "",
+          stay: "Hotel near Hampi Bazaar",
+          tips: ["Start early"],
+          spots: ["Virupaksha Temple", "Hemakuta Hill sunset"]
+        }
+      ],
+      budget: [
+        { label: "Fuel", min: 700, max: 900 },
+        { label: "Stay", min: 900, max: 1500 }
+      ],
+      budget_note: "Estimates per rider.",
+      gear: [
+        { title: "Documents", items: ["Licence", "RC", "Insurance"] }
+      ]
+    };
+  }
+
+  let state = createFreshTemplate();
+  let isNewDraft = true;
 
   window.addEventListener("DOMContentLoaded", () => {
     document.getElementById("ghOwner").value = localStorage.getItem("ghOwner") || "";
@@ -327,7 +354,6 @@
     localStorage.setItem("ghToken", document.getElementById("ghToken").value.trim());
   }
 
-  // Fetch trips/trips.json from GitHub API (fresh, uncached) or fallback to relative path
   async function refreshTripList() {
     const select = document.getElementById("repoTripSelect");
     const owner = document.getElementById("ghOwner").value.trim();
@@ -361,7 +387,6 @@
     select.innerHTML = options.join("");
   }
 
-  // Load selected trip JSON from GitHub API (latest commit) or relative trips/ folder
   async function loadTripFromRepo(filename) {
     if (!filename) return;
     const owner = document.getElementById("ghOwner").value.trim();
@@ -385,19 +410,35 @@
         parsed = await res.json();
       }
 
-      applyLoadedTrip(parsed);
+      applyLoadedTrip(parsed, filename === "_template.json");
     } catch (err) {
       alert("Error loading trip: " + err.message);
     }
   }
 
-  function applyLoadedTrip(parsed) {
+  function applyLoadedTrip(parsed, treatAsNew = false) {
+    const now = localIsoNow();
+    isNewDraft = treatAsNew;
     state = {
       ...parsed,
+      created_at: treatAsNew ? now : (parsed.created_at || now),
+      updated_at: treatAsNew ? now : (parsed.updated_at || parsed.created_at || now),
       map: (parsed.map || []).map(m => ({ minor: false, ...m })),
       days: (parsed.days || []).map(d => ({ hours: "", stay_cost: "", spend: "", stay: "", tips: [], spots: [], ...d }))
     };
     renderForm();
+  }
+
+  function stampBeforeSave() {
+    const now = localIsoNow();
+    if (isNewDraft || !state.created_at) {
+      state.created_at = now;
+    }
+    state.updated_at = now;
+    isNewDraft = false;
+    document.getElementById("createdAt").value = state.created_at;
+    document.getElementById("updatedAt").value = state.updated_at;
+    sync(false);
   }
 
   function renderForm() {
@@ -410,6 +451,8 @@
     document.getElementById("color0").value = state.colors?.[0] || "#f6c667";
     document.getElementById("color1").value = state.colors?.[1] || "#d98c3a";
     document.getElementById("color2").value = state.colors?.[2] || "#6b3a2a";
+    document.getElementById("createdAt").value = state.created_at || "";
+    document.getElementById("updatedAt").value = state.updated_at || "";
     document.getElementById("budgetNote").value = state.budget_note || "";
 
     document.getElementById("mapList").innerHTML = state.map.map((m, i) => `
@@ -552,6 +595,8 @@
         document.getElementById("color1").value,
         document.getElementById("color2").value
       ];
+      state.created_at = document.getElementById("createdAt").value.trim();
+      state.updated_at = document.getElementById("updatedAt").value.trim();
       state.budget_note = document.getElementById("budgetNote").value;
     }
 
@@ -565,33 +610,37 @@
   }
 
   function buildCleanJson() {
-    return {
+    const out = {
       id: state.id || "untitled",
       title: state.title,
-      subtitle: state.subtitle,
-      emoji: state.emoji,
-      colors: state.colors,
-      season: state.season,
-      bike: state.bike,
-      map: state.map.map(m => {
-        const obj = { name: m.name, lat: m.lat, lng: m.lng, leg: m.leg };
-        if (m.minor) obj.minor = true;
-        return obj;
-      }),
-      days: state.days.map(d => {
-        const day = { title: d.title, route: d.route, km: d.km };
-        if (d.hours !== "" && d.hours !== undefined && !isNaN(d.hours)) day.hours = d.hours;
-        if (d.stay_cost !== "" && d.stay_cost !== undefined && !isNaN(d.stay_cost)) day.stay_cost = d.stay_cost;
-        if (d.spend !== "" && d.spend !== undefined && !isNaN(d.spend)) day.spend = d.spend;
-        if (d.stay) day.stay = d.stay;
-        day.tips = d.tips || [];
-        day.spots = d.spots || [];
-        return day;
-      }),
-      budget: state.budget.map(b => ({ label: b.label, min: b.min, max: b.max })),
-      budget_note: state.budget_note,
-      gear: state.gear.map(g => ({ title: g.title, items: g.items || [] }))
+      subtitle: state.subtitle
     };
+    if (state.created_at) out.created_at = state.created_at;
+    if (state.updated_at) out.updated_at = state.updated_at;
+
+    out.emoji = state.emoji;
+    out.colors = state.colors;
+    out.season = state.season;
+    out.bike = state.bike;
+    out.map = state.map.map(m => {
+      const obj = { name: m.name, lat: m.lat, lng: m.lng, leg: m.leg };
+      if (m.minor) obj.minor = true;
+      return obj;
+    });
+    out.days = state.days.map(d => {
+      const day = { title: d.title, route: d.route, km: d.km };
+      if (d.hours !== "" && d.hours !== undefined && !isNaN(d.hours)) day.hours = d.hours;
+      if (d.stay_cost !== "" && d.stay_cost !== undefined && !isNaN(d.stay_cost)) day.stay_cost = d.stay_cost;
+      if (d.spend !== "" && d.spend !== undefined && !isNaN(d.spend)) day.spend = d.spend;
+      if (d.stay) day.stay = d.stay;
+      day.tips = d.tips || [];
+      day.spots = d.spots || [];
+      return day;
+    });
+    out.budget = state.budget.map(b => ({ label: b.label, min: b.min, max: b.max }));
+    out.budget_note = state.budget_note;
+    out.gear = state.gear.map(g => ({ title: g.title, items: g.items || [] }));
+    return out;
   }
 
   function addMapPoint() { state.map.push({ name: "", lat: 0, lng: 0, leg: "out", minor: false }); renderForm(); }
@@ -612,7 +661,7 @@
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        applyLoadedTrip(JSON.parse(reader.result));
+        applyLoadedTrip(JSON.parse(reader.result), false);
       } catch (err) {
         alert("Invalid JSON file: " + err.message);
       }
@@ -623,11 +672,11 @@
   function loadTemplate() {
     if (!confirm("Start a blank new trip from template?")) return;
     document.getElementById("repoTripSelect").value = "";
-    state = JSON.parse(JSON.stringify(DEFAULT_TEMPLATE));
+    state = createFreshTemplate();
+    isNewDraft = true;
     renderForm();
   }
 
-  // Save trips/<id>.json AND trips/trips.json in ONE single GitHub commit
   async function saveToGitHub() {
     const owner = document.getElementById("ghOwner").value.trim();
     const repo = document.getElementById("ghRepo").value.trim();
@@ -639,6 +688,7 @@
     }
 
     saveCreds();
+    stampBeforeSave();
 
     const clean = buildCleanJson();
     if (!clean.id) {
@@ -734,6 +784,7 @@
   }
 
   function downloadJson() {
+    stampBeforeSave();
     const clean = buildCleanJson();
     const filename = `${clean.id || "trip"}.json`;
     const blob = new Blob([JSON.stringify(clean, null, 2) + "\n"], { type: "application/json" });
