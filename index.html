@@ -136,15 +136,15 @@ function initLeafletMap(P, accentColor){
   var map=L.map(el,{scrollWheelZoom:false});
   activeMap=map;
 
-  var tileUrl=isDark
-    ?"https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-    :"https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
-
-  L.tileLayer(tileUrl,{
-    attribution:'&copy; OpenStreetMap &copy; CARTO',
-    subdomains:'abcd',
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     maxZoom:18
   }).addTo(map);
+
+  if(isDark){
+    var pane=map.getPane("tilePane");
+    if(pane)pane.style.filter="invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%)";
+  }
 
   var bounds=[];
   for(var i=1;i<P.length;i++){
@@ -154,7 +154,7 @@ function initLeafletMap(P, accentColor){
       color:isBack?"#8a2f4a":accentColor,
       weight:isBack?3.5:4.5,
       dashArray:isBack?"8, 8":null,
-      opacity:0.9
+      opacity:0.95
     }).addTo(map);
   }
 
