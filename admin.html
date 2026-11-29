@@ -156,18 +156,23 @@
 <body>
 
 <header>
-  <div>
+  <div style="display:flex; align-items:center; gap:0.75rem;">
+    <a href="index.html" style="color:var(--muted); text-decoration:none; font-size:0.9rem;">← Site</a>
     <h1>🏍️ Trip JSON Admin</h1>
   </div>
   <div class="toolbar">
-    <input id="ghOwner" placeholder="GitHub Username" style="width:135px" />
-    <input id="ghRepo" placeholder="Repo Name" style="width:135px" />
-    <input id="ghToken" type="password" placeholder="GitHub Token (PAT)" style="width:155px" />
+    <select id="repoTripSelect" style="width:170px" onchange="loadTripFromRepo(this.value)">
+      <option value="">-- Edit Existing Trip --</option>
+    </select>
+    <button type="button" onclick="refreshTripList()" title="Reload list from trips/trips.json">🔄</button>
+    <input id="ghOwner" placeholder="GitHub Username" style="width:130px" onchange="saveCreds()" />
+    <input id="ghRepo" placeholder="Repo Name" style="width:130px" onchange="saveCreds()" />
+    <input id="ghToken" type="password" placeholder="GitHub Token (PAT)" style="width:150px" onchange="saveCreds()" />
     <label class="file-btn">
-      📂 Load JSON
+      📂 Local File
       <input type="file" accept=".json" style="display:none" onchange="loadExistingFile(event)" />
     </label>
-    <button type="button" onclick="loadTemplate()">✨ Reset</button>
+    <button type="button" onclick="loadTemplate()">✨ New</button>
     <button type="button" class="success" id="saveBtn" onclick="saveToGitHub()">🚀 Save to GitHub</button>
   </div>
 </header>
@@ -271,7 +276,7 @@
 </div>
 
 <script>
-  let state = {
+  const DEFAULT_TEMPLATE = {
     id: "hampi",
     title: "Hampi weekend ride",
     subtitle: "Bengaluru → Hampi",
@@ -306,12 +311,94 @@
     ]
   };
 
+  let state = JSON.parse(JSON.stringify(DEFAULT_TEMPLATE));
+
   window.addEventListener("DOMContentLoaded", () => {
     document.getElementById("ghOwner").value = localStorage.getItem("ghOwner") || "";
     document.getElementById("ghRepo").value = localStorage.getItem("ghRepo") || "";
     document.getElementById("ghToken").value = localStorage.getItem("ghToken") || "";
     renderForm();
+    refreshTripList();
   });
+
+  function saveCreds() {
+    localStorage.setItem("ghOwner", document.getElementById("ghOwner").value.trim());
+    localStorage.setItem("ghRepo", document.getElementById("ghRepo").value.trim());
+    localStorage.setItem("ghToken", document.getElementById("ghToken").value.trim());
+  }
+
+  // Fetch trips/trips.json from GitHub API (fresh, uncached) or fallback to relative path
+  async function refreshTripList() {
+    const select = document.getElementById("repoTripSelect");
+    const owner = document.getElementById("ghOwner").value.trim();
+    const repo = document.getElementById("ghRepo").value.trim();
+    const token = document.getElementById("ghToken").value.trim();
+
+    let list = [];
+    try {
+      if (owner && repo) {
+        const headers = { "Accept": "application/vnd.github+json" };
+        if (token) headers["Authorization"] = `Bearer ${token}`;
+        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/trips/trips.json`, { headers });
+        if (res.ok) {
+          const data = await res.json();
+          list = JSON.parse(decodeURIComponent(escape(atob(data.content))));
+        }
+      }
+      if (!list.length) {
+        const res = await fetch(`trips/trips.json?t=${Date.now()}`);
+        if (res.ok) list = await res.json();
+      }
+    } catch (e) {
+      console.warn("Could not auto-fetch trips.json:", e);
+    }
+
+    const options = [`<option value="">-- Edit Existing Trip --</option>`];
+    list.forEach(f => options.push(`<option value="${esc(f)}">${esc(f)}</option>`));
+    if (!list.includes("_template.json")) {
+      options.push(`<option value="_template.json">_template.json</option>`);
+    }
+    select.innerHTML = options.join("");
+  }
+
+  // Load selected trip JSON from GitHub API (latest commit) or relative trips/ folder
+  async function loadTripFromRepo(filename) {
+    if (!filename) return;
+    const owner = document.getElementById("ghOwner").value.trim();
+    const repo = document.getElementById("ghRepo").value.trim();
+    const token = document.getElementById("ghToken").value.trim();
+
+    try {
+      let parsed = null;
+      if (owner && repo) {
+        const headers = { "Accept": "application/vnd.github+json" };
+        if (token) headers["Authorization"] = `Bearer ${token}`;
+        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/trips/${filename}`, { headers });
+        if (res.ok) {
+          const data = await res.json();
+          parsed = JSON.parse(decodeURIComponent(escape(atob(data.content))));
+        }
+      }
+      if (!parsed) {
+        const res = await fetch(`trips/${filename}?t=${Date.now()}`);
+        if (!res.ok) throw new Error(`Could not load trips/${filename}`);
+        parsed = await res.json();
+      }
+
+      applyLoadedTrip(parsed);
+    } catch (err) {
+      alert("Error loading trip: " + err.message);
+    }
+  }
+
+  function applyLoadedTrip(parsed) {
+    state = {
+      ...parsed,
+      map: (parsed.map || []).map(m => ({ minor: false, ...m })),
+      days: (parsed.days || []).map(d => ({ hours: "", stay_cost: "", spend: "", stay: "", tips: [], spots: [], ...d }))
+    };
+    renderForm();
+  }
 
   function renderForm() {
     document.getElementById("tripId").value = state.id || "";
@@ -525,13 +612,7 @@
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const parsed = JSON.parse(reader.result);
-        state = {
-          ...parsed,
-          map: (parsed.map || []).map(m => ({ minor: false, ...m })),
-          days: (parsed.days || []).map(d => ({ hours: "", stay_cost: "", spend: "", stay: "", tips: [], spots: [], ...d }))
-        };
-        renderForm();
+        applyLoadedTrip(JSON.parse(reader.result));
       } catch (err) {
         alert("Invalid JSON file: " + err.message);
       }
@@ -540,42 +621,13 @@
   }
 
   function loadTemplate() {
-    if (confirm("Reset form to default template?")) location.reload();
+    if (!confirm("Start a blank new trip from template?")) return;
+    document.getElementById("repoTripSelect").value = "";
+    state = JSON.parse(JSON.stringify(DEFAULT_TEMPLATE));
+    renderForm();
   }
 
-  async function commitFileToGitHub({ owner, repo, token, path, content, message }) {
-    const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
-    const headers = {
-      "Authorization": `Bearer ${token}`,
-      "Accept": "application/vnd.github+json",
-      "Content-Type": "application/json"
-    };
-
-    let sha = null;
-    const checkRes = await fetch(apiUrl, { headers });
-    if (checkRes.ok) {
-      const existing = await checkRes.json();
-      sha = existing.sha;
-    }
-
-    const base64Content = btoa(unescape(encodeURIComponent(content)));
-
-    const putRes = await fetch(apiUrl, {
-      method: "PUT",
-      headers,
-      body: JSON.stringify({
-        message,
-        content: base64Content,
-        ...(sha ? { sha } : {})
-      })
-    });
-
-    if (!putRes.ok) {
-      const err = await putRes.json();
-      throw new Error(err.message || `Failed to save ${path}`);
-    }
-  }
-
+  // Save trips/<id>.json AND trips/trips.json in ONE single GitHub commit
   async function saveToGitHub() {
     const owner = document.getElementById("ghOwner").value.trim();
     const repo = document.getElementById("ghRepo").value.trim();
@@ -586,9 +638,7 @@
       return;
     }
 
-    localStorage.setItem("ghOwner", owner);
-    localStorage.setItem("ghRepo", repo);
-    localStorage.setItem("ghToken", token);
+    saveCreds();
 
     const clean = buildCleanJson();
     if (!clean.id) {
@@ -600,42 +650,81 @@
     btn.disabled = true;
     btn.textContent = "⏳ Saving...";
 
+    const apiBase = `https://api.github.com/repos/${owner}/${repo}`;
+    const headers = {
+      "Authorization": `Bearer ${token}`,
+      "Accept": "application/vnd.github+json",
+      "Content-Type": "application/json"
+    };
+
     try {
-      await commitFileToGitHub({
-        owner,
-        repo,
-        token,
-        path: `trips/${filename}`,
-        content: JSON.stringify(clean, null, 2) + "\n",
-        message: `Save trip ${filename} via admin`
-      });
+      const repoRes = await fetch(apiBase, { headers });
+      if (!repoRes.ok) throw new Error("Could not access repository. Check username, repo, and token.");
+      const { default_branch } = await repoRes.json();
+
+      const refRes = await fetch(`${apiBase}/git/ref/heads/${default_branch}`, { headers });
+      const refData = await refRes.json();
+      const latestCommitSha = refData.object.sha;
+
+      const commitRes = await fetch(`${apiBase}/git/commits/${latestCommitSha}`, { headers });
+      const commitData = await commitRes.json();
+      const baseTreeSha = commitData.tree.sha;
+
+      const treeEntries = [
+        {
+          path: `trips/${filename}`,
+          mode: "100644",
+          type: "blob",
+          content: JSON.stringify(clean, null, 2) + "\n"
+        }
+      ];
 
       if (!filename.startsWith("_")) {
-        const tripsUrl = `https://api.github.com/repos/${owner}/${repo}/contents/trips/trips.json`;
-        const res = await fetch(tripsUrl, {
-          headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" }
-        });
-
+        const tripsRes = await fetch(`${apiBase}/contents/trips/trips.json`, { headers });
         let tripsList = [];
-        if (res.ok) {
-          const data = await res.json();
+        if (tripsRes.ok) {
+          const data = await tripsRes.json();
           tripsList = JSON.parse(decodeURIComponent(escape(atob(data.content))));
         }
-
         if (!tripsList.includes(filename)) {
           tripsList.push(filename);
-          await commitFileToGitHub({
-            owner,
-            repo,
-            token,
+          treeEntries.push({
             path: "trips/trips.json",
-            content: JSON.stringify(tripsList, null, 2) + "\n",
-            message: `Add ${filename} to trips.json`
+            mode: "100644",
+            type: "blob",
+            content: JSON.stringify(tripsList, null, 2) + "\n"
           });
         }
       }
 
-      alert(`Saved trips/${filename} and updated trips/trips.json! GitHub Pages will update in ~30 seconds.`);
+      const newTreeRes = await fetch(`${apiBase}/git/trees`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ base_tree: baseTreeSha, tree: treeEntries })
+      });
+      const newTree = await newTreeRes.json();
+
+      const newCommitRes = await fetch(`${apiBase}/git/commits`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          message: `Save trip ${filename} via admin`,
+          tree: newTree.sha,
+          parents: [latestCommitSha]
+        })
+      });
+      const newCommit = await newCommitRes.json();
+
+      const updateRefRes = await fetch(`${apiBase}/git/refs/heads/${default_branch}`, {
+        method: "PATCH",
+        headers,
+        body: JSON.stringify({ sha: newCommit.sha })
+      });
+      if (!updateRefRes.ok) throw new Error("Failed to push commit to branch.");
+
+      await refreshTripList();
+      document.getElementById("repoTripSelect").value = filename;
+      alert(`Saved trips/${filename} in 1 single commit! GitHub Pages will update in ~30 seconds.`);
     } catch (err) {
       alert("GitHub Save Error: " + err.message);
     } finally {
