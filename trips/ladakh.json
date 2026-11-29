@@ -9,7 +9,7 @@
     "#1b2a5c"
   ],
   "season": "Early to mid September 2028",
-  "bike": "Gixxer 250",
+  "bike": "Motorcycle",
   "map": [
     {
       "name": "Kalyan",
@@ -106,129 +106,133 @@
       "title": "Kalyan to Navsari (Friday night leg)",
       "route": "Kalyan (home) → Bhiwandi → Usgaon → Talasari → Vapi → Navsari",
       "km": 230,
+      "hours": 5,
+      "stay_cost": 1200,
+      "spend": 2561,
+      "stay": "Navsari (budget hotel)",
       "tips": [
         "Night riding on NH48 in early-September rain: potholes and heavy trucks",
         "If behind schedule at Talasari, stop at Vapi"
       ],
       "spots": [
         "Work from home on 1 Sep, leave at 7 PM"
-      ],
-      "spend": 2561,
-      "hours": 5,
-      "stay_cost": 1200,
-      "stay": "Navsari (budget hotel)"
+      ]
     },
     {
       "title": "Navsari to Nathdwara",
       "route": "Navsari → Godhra → Kherwara → Udaipur → Nathdwara",
       "km": 553,
+      "hours": 12,
+      "stay_cost": 1500,
+      "spend": 4049,
+      "stay": "Nathdwara (budget hotel)",
       "tips": [
         "Arrives after dark; keep fuel above half through Udaipur"
       ],
       "spots": [
         "First 550 km day; 7 AM start gives margin"
-      ],
-      "spend": 4049,
-      "hours": 12,
-      "stay_cost": 1500,
-      "stay": "Nathdwara (budget hotel)"
+      ]
     },
     {
       "title": "Nathdwara to Sadulpur",
       "route": "Nathdwara → Ajmer → Sikar → Sadulpur",
       "km": 517,
+      "hours": 12,
+      "stay_cost": 1200,
+      "spend": 3761,
+      "stay": "Sadulpur (budget hotel)",
       "tips": [
         "Rajasthan afternoon heat; hydrate every 100 km"
       ],
       "spots": [
         "Bypasses Delhi traffic via Sikar"
-      ],
-      "spend": 3761,
-      "hours": 12,
-      "stay_cost": 1200,
-      "stay": "Sadulpur (budget hotel)"
+      ]
     },
     {
       "title": "Sadulpur to Galak (Ramkote)",
       "route": "Sadulpur → Barnala → Pathankot → Galak (Ramkote)",
       "km": 529,
+      "hours": 12,
+      "stay_cost": 1500,
+      "spend": 3937,
+      "stay": "Galak (Ramkote) (budget hotel)",
       "tips": [
         "Last ~2 hours (Pathankot to Galak) are after dark",
         "Check Punjab flood and J&K highway advisories the night before"
       ],
       "spots": [
         "Last plains night before Kashmir"
-      ],
-      "spend": 3937,
-      "hours": 12,
-      "stay_cost": 1500,
-      "stay": "Galak (Ramkote) (budget hotel)"
+      ]
     },
     {
       "title": "Galak to Srinagar (meet Groups A and B)",
       "route": "Galak → Ramban → Barsoo → Srinagar",
       "km": 251,
+      "hours": 8,
+      "stay_cost": 2000,
+      "spend": 3931,
+      "stay": "Srinagar (hotel or houseboat)",
       "tips": [
         "Ramban to Banihal can close for landslides; check traffic advisories before leaving"
       ],
       "spots": [
         "Groups A and B join here in the evening"
-      ],
-      "spend": 3931,
-      "hours": 8,
-      "stay_cost": 2000,
-      "stay": "Srinagar (hotel or houseboat)"
+      ]
     },
     {
       "title": "Srinagar to Kargil",
       "route": "Srinagar → Sonamarg → Zoji La → Drass → Kargil",
       "km": 205,
+      "hours": 10,
+      "stay_cost": 1800,
+      "spend": 3724,
+      "stay": "Kargil (hotel)",
       "tips": [
         "Zoji La has timed one-way traffic and roadworks; leave early",
         "Fill tank in Srinagar/Sonamarg"
       ],
       "spots": [
         "Zoji La, Drass war memorial"
-      ],
-      "spend": 3724,
-      "hours": 10,
-      "stay_cost": 1800,
-      "stay": "Kargil (hotel)"
+      ]
     },
     {
       "title": "Kargil to Leh",
       "route": "Kargil → Mulbekh → Lamayuru → Sangam / Magnetic Hill → Leh",
       "km": 220,
+      "hours": 9.5,
+      "stay_cost": 2200,
+      "spend": 4207,
+      "stay": "Leh (hotel)",
       "tips": [
         "Fill tank in Kargil; Leh is the last big fuel point before the Hanle loop"
       ],
       "spots": [
         "Lamayuru monastery, Indus-Zanskar confluence"
-      ],
-      "spend": 4207,
-      "hours": 9.5,
-      "stay_cost": 2200,
-      "stay": "Leh (hotel)"
+      ]
     },
     {
       "title": "Leh rest day",
       "route": "Rest, permits and bike service",
       "km": 0,
+      "stay_cost": 2200,
+      "spend": 5500,
+      "stay": "Leh (hotel)",
       "tips": [
         "Sleep early",
         "Pick up permits for Hanle, Umling La and Tso Moriri (verify current rules and fees)"
       ],
       "spots": [
         "Acclimatize, service bikes, buy fuel cans"
-      ],
-      "spend": 5500,
-      "stay_cost": 2200,
-      "stay": "Leh (hotel)"
+      ]
     },
     {
       "title": "Leh to Hanle",
       "route": "Leh → Upshi → Chumathang → Mahe → Loma → Nyoma → Hanle",
       "km": 270,
+      "hours": 10.5,
+      "stay_cost": 1800,
+      "spend": 3990,
+      "stay": "Hanle (homestay or cottage)",
       "tips": [
         "Carry 15 L+ of spare fuel from Leh",
         "Permit checks on the way"
@@ -236,48 +240,48 @@
       "spots": [
         "Hanle is a mandatory POI",
         "Stargazing"
-      ],
-      "spend": 3990,
-      "hours": 10.5,
-      "stay_cost": 1800,
-      "stay": "Hanle (homestay or cottage)"
+      ]
     },
     {
       "title": "Hanle to Umling La and back",
       "route": "Hanle → Photi La → Umling La",
       "km": 155,
+      "hours": 7.5,
+      "stay_cost": 1800,
+      "spend": 3568,
+      "stay": "Hanle (homestay or cottage)",
       "tips": [
         "Keep summit stop short and watch for altitude symptoms",
         "Descend immediately if unwell"
       ],
       "spots": [
         "Umling La is a mandatory POI"
-      ],
-      "spend": 3568,
-      "hours": 7.5,
-      "stay_cost": 1800,
-      "stay": "Hanle (homestay or cottage)"
+      ]
     },
     {
       "title": "Hanle to Tso Moriri",
       "route": "Hanle → Nyoma → Loma → Mahe → Kyagar Tso → Tso Moriri",
       "km": 200,
+      "hours": 8,
+      "stay_cost": 2200,
+      "spend": 4133,
+      "stay": "Tso Moriri (Korzok) (homestay or camp)",
       "tips": [
         "Highest overnight of the trip; cold nights",
         "Verify fuel at Nyoma or Korzok"
       ],
       "spots": [
         "Kyagar Tso, Tso Moriri lakeside"
-      ],
-      "spend": 4133,
-      "hours": 8,
-      "stay_cost": 2200,
-      "stay": "Tso Moriri (Korzok) (homestay or camp)"
+      ]
     },
     {
       "title": "Tso Moriri to Sarchu (Gata Loops)",
       "route": "Tso Moriri → Puga → Tso Kar → Pang → Lachulung La → Nakee La → Gata Loops → Sarchu",
       "km": 305,
+      "hours": 11,
+      "stay_cost": 2500,
+      "spend": 4918,
+      "stay": "Sarchu (tented camp)",
       "tips": [
         "Long high-altitude day; start at 6 AM",
         "Camp nights are cold and basic"
@@ -285,85 +289,81 @@
       "spots": [
         "Gata Loops are a mandatory POI",
         "Reach Sarchu in daylight, no Baralacha La after dark"
-      ],
-      "spend": 4918,
-      "hours": 11,
-      "stay_cost": 2500,
-      "stay": "Sarchu (tented camp)"
+      ]
     },
     {
       "title": "Sarchu to Manali",
       "route": "Sarchu → Baralacha La → Jispa → Keylong → Sissu → Atal Tunnel → Manali",
       "km": 230,
+      "hours": 8.5,
+      "stay_cost": 2000,
+      "spend": 3982,
+      "stay": "Manali (hotel)",
       "tips": [
         "If you finish early, push toward Mandi to lighten Day 14"
       ],
       "spots": [
         "Last mountain day; only real buffer in the plan"
-      ],
-      "spend": 3982,
-      "hours": 8.5,
-      "stay_cost": 2000,
-      "stay": "Manali (hotel)"
+      ]
     },
     {
       "title": "Manali to Delhi",
       "route": "Manali → Kullu → Mandi → Bilaspur → Chandigarh → Karnal → Delhi",
       "km": 540,
+      "hours": 13.5,
+      "stay_cost": 2200,
+      "spend": 4894,
+      "stay": "Delhi NCR (hotel)",
       "tips": [
         "Heavy traffic into Delhi at evening; watch for fatigue"
       ],
       "spots": [
         "Long descent back to the plains"
-      ],
-      "spend": 4894,
-      "hours": 13.5,
-      "stay_cost": 2200,
-      "stay": "Delhi NCR (hotel)"
+      ]
     },
     {
       "title": "Delhi to Nathdwara",
       "route": "Delhi → Behror → Jaipur → Ajmer → Nathdwara",
       "km": 623,
+      "hours": 13,
+      "stay_cost": 1500,
+      "spend": 4427,
+      "stay": "Nathdwara (budget hotel)",
       "tips": [
         "Start by 6 AM and take a proper lunch break at Jaipur"
       ],
       "spots": [
         "Heaviest return day (~620 km)"
-      ],
-      "spend": 4427,
-      "hours": 13,
-      "stay_cost": 1500,
-      "stay": "Nathdwara (budget hotel)"
+      ]
     },
     {
       "title": "Nathdwara to Navsari",
       "route": "Nathdwara → Udaipur → Kherwara → Godhra → Navsari",
       "km": 553,
+      "hours": 11,
+      "stay_cost": 1500,
+      "spend": 4149,
+      "stay": "Navsari (budget hotel)",
       "tips": [
         "Rain and truck traffic on NH48 after Godhra"
       ],
       "spots": [
         "Retraces Day 2 in reverse"
-      ],
-      "spend": 4149,
-      "hours": 11,
-      "stay_cost": 1500,
-      "stay": "Navsari (budget hotel)"
+      ]
     },
     {
       "title": "Navsari to Kalyan (home)",
       "route": "Navsari → Vapi → Talasari → Usgaon → Bhiwandi → Kalyan (home)",
       "km": 230,
+      "hours": 5,
+      "spend": 1361,
+      "stay": "Home",
       "tips": [
         "Sunday traffic is usually light on NH48"
       ],
       "spots": [
         "Home by about 1 PM on Sunday 17 Sep"
-      ],
-      "spend": 1361,
-      "hours": 5,
-      "stay": "Home"
+      ]
     }
   ],
   "budget": [
