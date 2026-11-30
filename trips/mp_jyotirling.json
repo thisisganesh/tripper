@@ -1,32 +1,17 @@
 {
-  "schema_version": 1,
   "id": "mahadev-ka-bulawa",
   "title": "Mahadev Ka Bulawa",
-  "subtitle": "Kalyan · Ujjain · Omkareshwar · Kalyan | 25–27 Dec 2026",
-  "created_at": "2026-11-30T00:00:00+05:30",
-  "updated_at": "2026-11-30T00:00:00+05:30",
+  "subtitle": "Kalyan · Ujjain · Omkareshwar · 25–27 Dec 2026",
+  "created_at": "2026-11-30T23:49:00+05:30",
+  "updated_at": "2026-11-30T23:49:00+05:30",
   "emoji": "🕉️",
   "colors": [
     "#f4b942",
     "#e87532",
     "#8c3b2f"
   ],
-  "season": "Winter",
-  "vehicle": {
-    "type": "car",
-    "make_model": "Tata Nexon Petrol",
-    "fuel": "Petrol",
-    "travellers": 4,
-    "assumed_highway_mileage_kmpl": 13.5,
-    "fuel_price_assumption_inr_per_litre": 114.5
-  },
-  "bike": null,
-  "dates": {
-    "start": "2026-12-25",
-    "end": "2026-12-27",
-    "duration_days": 3,
-    "nights": 2
-  },
+  "season": "Winter · 25–27 Dec 2026",
+  "bike": "Tata Nexon Petrol (4 pax)",
   "map": [
     {
       "name": "Kalyan",
@@ -35,16 +20,51 @@
       "leg": "out"
     },
     {
-      "name": "Mahakaleshwar Jyotirlinga, Ujjain",
+      "name": "Nashik",
+      "lat": 19.9975,
+      "lng": 73.7898,
+      "leg": "out",
+      "minor": true
+    },
+    {
+      "name": "Dhule",
+      "lat": 20.9042,
+      "lng": 74.7749,
+      "leg": "out",
+      "minor": true
+    },
+    {
+      "name": "Indore",
+      "lat": 22.7196,
+      "lng": 75.8577,
+      "leg": "out",
+      "minor": true
+    },
+    {
+      "name": "Ujjain",
       "lat": 23.1765,
       "lng": 75.7885,
       "leg": "out"
     },
     {
-      "name": "Omkareshwar Jyotirlinga",
+      "name": "Omkareshwar",
       "lat": 22.2468,
       "lng": 76.1511,
       "leg": "out"
+    },
+    {
+      "name": "Burhanpur",
+      "lat": 21.3102,
+      "lng": 76.2295,
+      "leg": "back",
+      "minor": true
+    },
+    {
+      "name": "Dhule",
+      "lat": 20.9042,
+      "lng": 74.7749,
+      "leg": "back",
+      "minor": true
     },
     {
       "name": "Kalyan",
@@ -55,78 +75,56 @@
   ],
   "days": [
     {
-      "date": "2026-12-25",
-      "title": "Day 1 – Kalyan to Ujjain",
-      "route": "Kalyan → Ujjain",
+      "title": "Kalyan → Ujjain (25 Dec)",
+      "route": "NH 160 · Kasara Ghat · Nashik · Dhule · Sendhwa · Indore",
       "km": 639,
-      "hours": "10–12 hours driving, excluding extended breaks",
+      "hours": 11,
       "stay_cost": 3000,
-      "stay": "Ujjain – budget accommodation for 4 people (2 double-occupancy rooms)",
+      "spend": 12150,
+      "stay": "Ujjain · 2 double rooms for 4 pax",
       "tips": [
-        "Depart around 3:30–4:00 AM.",
-        "Plan breakfast, lunch and regular rest breaks.",
-        "Reach Ujjain, check in and rest; avoid adding major sightseeing after the long drive."
+        "Depart Kalyan by 3:30–4:00 AM to clear Kasara Ghat and Nashik before morning traffic.",
+        "Plan breakfast near Malegaon/Dhule and lunch around Sendhwa or Indore bypass.",
+        "Keep arrival evening light—rest after the 11-hour drive and save main darshan for morning."
       ],
       "spots": [
-        "Mahakaleshwar Jyotirlinga",
-        "Mahakal Lok",
-        "Ram Ghat (only if time and energy permit)"
-      ],
-      "expense_estimate_group_inr": {
-        "fuel": 5450,
-        "tolls": 1700,
-        "food": 2000,
-        "stay": 3000
-      }
+        "Mahakal Lok evening walk",
+        "Ram Ghat Shipra Aarti (if energy permits)"
+      ]
     },
     {
-      "date": "2026-12-26",
-      "title": "Day 2 – Ujjain to Omkareshwar",
-      "route": "Ujjain → Omkareshwar",
+      "title": "Ujjain → Omkareshwar (26 Dec)",
+      "route": "Ujjain · Indore · Choral Ghat · Barwaha · Omkareshwar",
       "km": 135,
-      "hours": "3–4 hours including a break",
+      "hours": 3.5,
       "stay_cost": 3000,
-      "stay": "Omkareshwar – budget accommodation for 4 people (2 double-occupancy rooms)",
+      "spend": 6390,
+      "stay": "Omkareshwar · 2 double rooms for 4 pax",
       "tips": [
-        "Keep Mahakaleshwar darshan early and allow for queues.",
-        "Visit Mahakal Lok only if darshan timing allows.",
-        "Depart for Omkareshwar by approximately 10:00–10:30 AM.",
-        "Visit Omkareshwar and Mamleshwar temples; keep the parikrama optional."
+        "Queue early for Mahakaleshwar Jyotirlinga darshan; year-end winter rush is heavy.",
+        "Leave Ujjain by 10:30 AM so you reach Omkareshwar well before afternoon traffic on Choral Ghat.",
+        "Keep the Narmada parikrama optional depending on crowd and energy."
       ],
       "spots": [
         "Mahakaleshwar Jyotirlinga",
-        "Mahakal Lok",
         "Omkareshwar Jyotirlinga",
         "Mamleshwar Temple"
-      ],
-      "expense_estimate_group_inr": {
-        "fuel": 1150,
-        "tolls": 240,
-        "food": 2000,
-        "stay": 3000
-      }
+      ]
     },
     {
-      "date": "2026-12-27",
-      "title": "Day 3 – Omkareshwar to Kalyan",
-      "route": "Omkareshwar → Kalyan",
+      "title": "Omkareshwar → Kalyan (27 Dec)",
+      "route": "Sanawad · Khandwa · Burhanpur · Dhule · Nashik · Kalyan",
       "km": 615,
-      "hours": "11–13 hours including breaks; traffic dependent",
-      "stay_cost": 0,
-      "stay": "Return home",
+      "hours": 12,
+      "spend": 8830,
+      "stay": "Home (Kalyan)",
       "tips": [
-        "Depart around 4:30–5:00 AM.",
-        "Take regular breaks and rotate drivers if possible.",
-        "Do not add sightseeing to the return day.",
-        "Treat the arrival time as an estimate, not a deadline."
+        "Start by 4:30–5:00 AM and rotate drivers every 2.5–3 hours.",
+        "Skip sightseeing on the return leg; treat ETA as an estimate due to NH 160 evening bottlenecks."
       ],
-      "spots": [],
-      "expense_estimate_group_inr": {
-        "fuel": 5400,
-        "tolls": 1430,
-        "food": 2000,
-        "stay": 0
-      }
+      "spots": [
+        "Drive home"
+      ]
     }
   ],
   "budget": [
@@ -136,22 +134,22 @@
       "max": 3200
     },
     {
-      "label": "Tolls",
+      "label": "Tolls (FASTag)",
       "min": 800,
       "max": 950
     },
     {
-      "label": "Food",
+      "label": "Food and water",
       "min": 1500,
       "max": 1800
     },
     {
-      "label": "Accommodation (2 nights)",
+      "label": "Stay (2 nights · 2 rooms)",
       "min": 1500,
       "max": 1800
     },
     {
-      "label": "Parking and miscellaneous",
+      "label": "Parking and misc",
       "min": 300,
       "max": 500
     },
@@ -161,12 +159,10 @@
       "max": 750
     }
   ],
-  "budget_currency": "INR",
-  "budget_basis": "Per person, assuming 4 travellers sharing vehicle, tolls and two rooms.",
-  "budget_note": "Planning estimate: approximately ₹7,200 per person expected spend and ₹8,000 per person recommended budget. Group budget approximately ₹28,870 expected and ₹32,000 including contingency. Distances, fuel price, mileage, tolls and hotel rates are estimates; verify route, tolls and bookings closer to departure.",
+  "budget_note": "Per person (4 sharing Tata Nexon Petrol at 13.5 km/l, ₹114.5/L, and 2 rooms). Group total: ~₹28,870 expected (₹32,000 with contingency).",
   "gear": [
     {
-      "title": "Vehicle documents",
+      "title": "📄 Vehicle documents",
       "items": [
         "Driving licence",
         "Vehicle RC",
@@ -176,22 +172,22 @@
       ]
     },
     {
-      "title": "Car checks",
+      "title": "🚗 Car checks",
       "items": [
-        "Tyre condition and pressure, including spare",
-        "Engine oil and coolant",
-        "Brakes, lights and wipers",
+        "Tyre condition and pressure (including spare)",
+        "Engine oil and coolant levels",
+        "Brakes, headlights, fog lamps and wipers",
         "Jack, wheel spanner and warning triangle"
       ]
     },
     {
-      "title": "Trip essentials",
+      "title": "🎒 Trip essentials",
       "items": [
         "Hotel booking confirmations",
-        "Offline maps",
-        "Phone chargers and power bank",
-        "Water and highway snacks",
-        "Basic first-aid kit and personal medicines",
+        "Offline Google Maps downloaded",
+        "Car charger and power bank",
+        "Water bottles and highway snacks",
+        "First-aid kit and personal medicines",
         "Emergency cash"
       ]
     }
