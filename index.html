@@ -228,14 +228,20 @@ function initLeafletMap(P, accentColor){
 function home(){
   if(activeMap){activeMap.remove();activeMap=null}
   document.documentElement.style.removeProperty("--accent");document.title="Our road trips";
-  var sorted=T.slice().sort(function(a,b){
-    var da=parseLocalDate(a.start_date);
-    var db=parseLocalDate(b.start_date);
-    if(da&&db)return db-da;
-    if(da)return -1;
-    if(db)return 1;
-    return 0;
-  });
+  var today = new Date().setHours(0, 0, 0, 0);
+var sorted = T.slice().sort(function(a, b) {
+  var da = parseLocalDate(a.start_date);
+  var db = parseLocalDate(b.start_date);
+  if (da && db) {
+    var diffA = Math.abs(da - today);
+    var diffB = Math.abs(db - today);
+    if (diffA !== diffB) return diffA - diffB; // Closest to today first
+    return db - da; // Tie-breaker: upcoming trip over past trip of equal distance
+  }
+  if (da) return -1; // Scheduled trips before unscheduled
+  if (db) return 1;
+  return 0;
+});
   app.innerHTML='<header class="hero"><div class="sun"></div><div class="in"><div class="eyebrow">Trip planner</div><h1>Our road trips</h1><div class="tag"><span>'+T.length+' trips</span><span>Tap a trip to open it</span><a class="btn btn-sm" href="admin.html">+ Add new trip</a></div></div>'+DUN+'</header><main class="wrap"><section class="tcs">'+
   sorted.map(function(t){
     var s=sum(t),td=getTripDates(t);
