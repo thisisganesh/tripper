@@ -113,17 +113,58 @@ var inr=function(n){return "₹"+n.toLocaleString("en-IN")};
 var kk=function(n){return n>=1000?+(n/1000).toFixed(1)+"k":String(n)};
 var money=function(a,b){return a===b?inr(a):inr(a)+"–"+inr(b)};
 var short=function(a,b){return a===b?"₹"+kk(a):"₹"+kk(a)+"–"+kk(b)};
+
+var parseLocalDate=function(str){
+  if(!str)return null;
+  var d=new Date(/^\d{4}-\d{2}-\d{2}$/.test(str)?str+"T00:00:00":str);
+  return isNaN(d.getTime())?null:d;
+};
+
 var fmtDate=function(iso,withTime){
-  if(!iso)return "";
-  var d=new Date(iso);
-  if(isNaN(d.getTime()))return "";
+  var d=parseLocalDate(iso);
+  if(!d)return "";
   var opts={day:"numeric",month:"short",year:"numeric"};
   if(withTime){opts.hour="numeric";opts.minute="2-digit"}
   return d.toLocaleDateString("en-IN",opts);
 };
+
+var getTripDates=function(t){
+  var start=parseLocalDate(t.start_date);
+  var end=parseLocalDate(t.end_date);
+  var numDays=(t.days||[]).length||1;
+
+  if(start&&!end){
+    end=new Date(start);
+    end.setDate(start.getDate()+numDays-1);
+  }
+  if(!start)return{startStr:"",endStr:"",rangeStr:t.dates||""};
+
+  var startStr=start.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+  if(!end||start.getTime()===end.getTime()){
+    return{startStr:startStr,endStr:startStr,rangeStr:startStr};
+  }
+
+  var endStr=end.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+  var sShortOpts={day:"numeric",month:"short"};
+  if(start.getFullYear()!==end.getFullYear())sShortOpts.year="numeric";
+  var rangeStr=start.toLocaleDateString("en-IN",sShortOpts)+" – "+endStr;
+
+  return{startStr:startStr,endStr:endStr,rangeStr:rangeStr};
+};
+
 var PAL=["#d9552b","#f2a03d","#8a2f4a","#6b7a8f","#3f9d8a"];
 var DUN='<svg class="dunes" viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C120 20 220 100 360 60 C500 20 620 90 800 40 L800 120 L0 120Z" fill="#a9433f" opacity=".55"/><path d="M0 95 C140 55 260 115 420 85 C560 60 680 110 800 80 L800 120 L0 120Z" fill="#5b2a45"/></svg>';
-function sum(t){var km=0,lo=0,hi=0;(t.days||[]).forEach(function(d){km+=d.km||0});(t.budget||[]).forEach(function(b){lo+=b.min;hi+=b.max});return{km:km,lo:lo,hi:hi,n:(t.days||[]).length||1}}
+function sum(t){
+  var km=0,lo=0,hi=0;
+  (t.days||[]).forEach(function(d){km+=d.km||0});
+  (t.budget||[]).forEach(function(b){lo+=b.min;hi+=b.max});
+  var n=(t.days||[]).length||1;
+  var s=parseLocalDate(t.start_date),en=parseLocalDate(t.end_date);
+  if(!(t.days&&t.days.length)&&s&&en&&en>=s){
+    n=Math.round((en-s)/86400000)+1;
+  }
+  return{km:km,lo:lo,hi:hi,n:n};
+}
 
 function initLeafletMap(P, accentColor){
   if(activeMap){activeMap.remove();activeMap=null}
@@ -188,39 +229,54 @@ function home(){
   if(activeMap){activeMap.remove();activeMap=null}
   document.documentElement.style.removeProperty("--accent");document.title="Our road trips";
   var sorted=T.slice().sort(function(a,b){
-    var da=new Date(a.updated_at||a.created_at||0).getTime()||0;
-    var db=new Date(b.updated_at||b.created_at||0).getTime()||0;
+    var da=new Date(a.start_date||a.updated_at||a.created_at||0).getTime()||0;
+    var db=new Date(b.start_date||b.updated_at||b.created_at||0).getTime()||0;
     return db-da;
   });
   app.innerHTML='<header class="hero"><div class="sun"></div><div class="in"><div class="eyebrow">Trip planner</div><h1>Our road trips</h1><div class="tag"><span>'+T.length+' trips</span><span>Tap a trip to open it</span><a class="btn btn-sm" href="admin.html">+ Add new trip</a></div></div>'+DUN+'</header><main class="wrap"><section class="tcs">'+
   sorted.map(function(t){
-    var s=sum(t),upd=fmtDate(t.updated_at||t.created_at);
-    return '<a class="tc" href="#'+e(t.id)+'" style="background:linear-gradient(160deg,'+t.colors.join(",")+')"><div class="em">'+e(t.emoji)+'</div><h3>'+e(t.title)+'</h3><p>'+e(t.subtitle)+'</p><div class="pills"><span>'+s.n+' days</span><span>'+s.km.toLocaleString("en-IN")+' km</span><span>'+short(s.lo,s.hi)+'</span>'+(upd?'<span>🕒 '+e(upd)+'</span>':'')+'</div></a>';
+    var s=sum(t),td=getTripDates(t);
+    return '<a class="tc" href="#'+e(t.id)+'" style="background:linear-gradient(160deg,'+t.colors.join(",")+')"><div class="em">'+e(t.emoji)+'</div><h3>'+e(t.title)+'</h3><p>'+e(t.subtitle)+'</p><div class="pills">'+(td.startStr?'<span>📅 '+e(td.startStr)+'</span>':'')+'<span>'+s.n+(s.n===1?' day':' days')+'</span><span>'+s.km.toLocaleString("en-IN")+' km</span><span>'+short(s.lo,s.hi)+'</span></div></a>';
   }).join("")+'</section></main>';
 }
+
 function trip(t){
   var s=sum(t),c=t.colors,days=t.days||[],mx=Math.max.apply(null,days.map(function(d){return d.km||0}).concat([1]));
+  var td=getTripDates(t);
+  var tripStart=parseLocalDate(t.start_date);
   var created=fmtDate(t.created_at),updated=fmtDate(t.updated_at);
   var isEdited=t.created_at&&t.updated_at&&t.created_at!==t.updated_at;
   document.documentElement.style.setProperty("--accent",c[1]);document.title=t.title;
 
   var tags=[];
+  if(td.rangeStr)tags.push('<span>📅 '+e(td.rangeStr)+'</span>');
   if(t.season)tags.push('<span>'+e(t.season)+'</span>');
   if(isEdited&&updated)tags.push('<span>✏️ Updated '+e(updated)+'</span>');
   else if(created)tags.push('<span>🗓️ Added '+e(created)+'</span>');
 
   var h='<header class="hero" style="background:linear-gradient(175deg,'+c.join(",")+')"><div class="sun"></div><div class="in"><a class="back" href="#">← All trips</a><div class="eyebrow">'+e(t.emoji)+' '+e(t.subtitle)+'</div><h1>'+e(t.title)+'</h1><div class="tag">'+tags.join("")+'</div><button class="btn" id="share">Share this trip</button></div>'+DUN+'</header><main class="wrap">';
-  h+='<section class="stats"><div class="stat"><b>'+s.n+'</b><small>days</small></div><div class="stat"><b>'+s.km.toLocaleString("en-IN")+' km</b><small>total distance</small></div><div class="stat"><b>'+short(s.lo,s.hi)+'</b><small>estimated spend</small></div><div class="stat"><b>'+e(t.bike||"Motorcycle")+'</b><small>ride</small></div></section>';
+  h+='<section class="stats"><div class="stat"><b>'+s.n+'</b><small>'+(s.n===1?'day':'days')+(td.startStr?' · Starts '+e(td.startStr):'')+'</small></div><div class="stat"><b>'+s.km.toLocaleString("en-IN")+' km</b><small>total distance</small></div><div class="stat"><b>'+short(s.lo,s.hi)+'</b><small>estimated spend</small></div><div class="stat"><b>'+e(t.bike||"Motorcycle")+'</b><small>ride</small></div></section>';
   if(t.map&&t.map.length>1){var hb=t.map.some(function(p){return p.leg==="back"});
     h+='<h2>The route</h2><section class="card mapbox"><div id="routeMap"></div><div class="leg"><div><span class="dot"></span>Solid line: the way out</div>'+(hb?'<div><span class="dot" style="background:#8a2f4a"></span>Dashed line: the way back</div>':'')+'<div style="color:var(--muted);font-size:.85rem">Zoom or drag to explore waypoints.</div></div></section>'}
   h+='<h2>Day by day</h2><section class="tl">'+days.map(function(d,i){
+    var dayDate="";
+    if(d.date){
+      var explicit=parseLocalDate(d.date);
+      dayDate=explicit?explicit.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})+" · ":d.date+" · ";
+    }else if(tripStart){
+      var dt=new Date(tripStart);
+      dt.setDate(tripStart.getDate()+i);
+      dayDate=dt.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})+" · ";
+    }
     var tips=(d.tips||[]).map(function(x){return '<div class="tip">⚠️ '+e(x)+'</div>'}).join(""),sp=(d.spots||[]).map(function(x){return '<div class="spot">'+e(x)+'</div>'}).join(""),st=d.stay?'<div class="spot" style="margin-top:8px">🛏️ '+e(d.stay)+'</div>':"";
-    return '<article class="card day" style="animation-delay:'+Math.min(i,10)*60+'ms"><div class="num">'+(i+1)+'</div><h3>'+e(d.title)+'</h3><div class="sub">'+e(d.route)+'</div><div class="pills">'+(d.km?'<span>🛣️ '+d.km+' km</span>':'<span>🛌 Rest day</span>')+(d.hours?'<span>⏱️ '+d.hours+' h</span>':'')+(d.stay_cost?'<span>🛏️ '+inr(d.stay_cost)+'</span>':'')+(d.spend?'<span>💸 '+inr(d.spend)+'</span>':'')+'</div>'+(d.km?'<div class="bar"><i style="width:'+Math.max(4,Math.round(d.km/mx*100))+'%"></i></div>':'')+((tips||sp||st)?'<details><summary>Tips and spots</summary>'+tips+sp+st+'</details>':'')+'</article>'}).join("")+'</section>';
+    return '<article class="card day" style="animation-delay:'+Math.min(i,10)*60+'ms"><div class="num">'+(i+1)+'</div><h3>'+e(d.title)+'</h3><div class="sub">'+e(dayDate+d.route)+'</div><div class="pills">'+(d.km?'<span>🛣️ '+d.km+' km</span>':'<span>🛌 Rest day</span>')+(d.hours?'<span>⏱️ '+d.hours+' h</span>':'')+(d.stay_cost?'<span>🛏️ '+inr(d.stay_cost)+'</span>':'')+(d.spend?'<span>💸 '+inr(d.spend)+'</span>':'')+'</div>'+(d.km?'<div class="bar"><i style="width:'+Math.max(4,Math.round(d.km/mx*100))+'%"></i></div>':'')+((tips||sp||st)?'<details><summary>Tips and spots</summary>'+tips+sp+st+'</details>':'')+'</article>'}).join("")+'</section>';
   var B=t.budget||[];
   h+='<h2>Budget</h2><section class="card"><div class="seg">'+B.map(function(b,i){return '<i style="width:'+(b.max/(s.hi||1)*100)+'%;background:'+PAL[i%PAL.length]+'"></i>'}).join("")+'</div>'+B.map(function(b,i){return '<div class="row"><span><span style="color:'+PAL[i%PAL.length]+'">●</span> '+e(b.label)+'</span><span>'+money(b.min,b.max)+'</span></div>'}).join("")+'<div class="big">'+money(s.lo,s.hi)+'</div><div style="color:var(--muted);font-size:.9rem">About '+money(Math.round(s.lo/s.n),Math.round(s.hi/s.n))+' per day. '+e(t.budget_note||"")+'</div></section>';
   if(t.gear&&t.gear.length)h+='<h2>Pack list</h2><section style="display:grid;gap:10px">'+t.gear.map(function(g){return '<details class="card"><summary>'+e(g.title)+'</summary><div class="chips">'+g.items.map(function(x){return '<span>'+e(x)+'</span>'}).join("")+'</div></details>'}).join("")+'</section>';
 
   var metaParts=[];
+  if(td.startStr)metaParts.push("Starts "+e(td.startStr));
+  if(td.endStr&&td.endStr!==td.startStr)metaParts.push("Ends "+e(td.endStr));
   if(t.created_at)metaParts.push("Created "+e(fmtDate(t.created_at,true)));
   if(t.updated_at&&t.updated_at!==t.created_at)metaParts.push("Last updated "+e(fmtDate(t.updated_at,true)));
   h+='<footer><div>Estimates only. Check road and weather before you ride.</div>'+(metaParts.length?'<div class="meta-dates">'+metaParts.join(" · ")+'</div>':'')+'</footer></main>';
@@ -230,6 +286,7 @@ function trip(t){
   var sh=document.getElementById("share");
   sh.onclick=function(){var u=location.href;try{if(navigator.share){navigator.share({title:document.title,url:u});return}}catch(x){}try{navigator.clipboard.writeText(u).then(function(){sh.textContent="Link copied ✓"})}catch(x){sh.textContent="Copy the page address to share"}};
 }
+
 function render(){var id=location.hash.slice(1),t=T.filter(function(x){return x.id===id})[0];if(t)trip(t);else home();window.scrollTo(0,0)}
 fetch("trips/trips.json").then(function(r){return r.json()}).then(function(list){return Promise.all(list.map(function(f){return fetch("trips/"+f).then(function(r){return r.json()})}))}).then(function(a){T=a;render();window.onhashchange=render}).catch(function(){app.innerHTML='<div class="msg">Couldn’t load the trip files.<br>If you opened this file straight from your computer, host the folder on GitHub Pages, or run <code>python3 -m http.server</code> inside it and open localhost:8000.</div>'});
 </script>
