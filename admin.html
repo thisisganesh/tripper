@@ -4,155 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ride Itinerary Admin</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-hover: #0284c7;
-      --danger: #ef4444;
-      --success: #22c55e;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 0.9rem 1.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    header h1 { margin: 0; font-size: 1.15rem; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
-    button, .file-btn {
-      background: #334155;
-      color: var(--text);
-      border: 1px solid #475569;
-      padding: 0.45rem 0.8rem;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 500;
-    }
-    button:hover, .file-btn:hover { background: #475569; }
-    button.primary { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 600; }
-    button.primary:hover { background: var(--accent-hover); color: #fff; }
-    button.success { background: var(--success); color: #052e16; border-color: var(--success); font-weight: 600; }
-    button.danger { background: transparent; color: var(--danger); border-color: var(--danger); padding: 0.25rem 0.55rem; }
-    button.danger:hover { background: var(--danger); color: #fff; }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 1.5rem;
-      padding: 1.5rem;
-      max-width: 1600px;
-      margin: 0 auto;
-    }
-    @media (max-width: 1024px) {
-      .layout { grid-template-columns: 1fr; }
-    }
-
-    section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem;
-      margin-bottom: 1.25rem;
-    }
-    h2 {
-      margin: 0 0 1rem 0;
-      font-size: 0.95rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
-    .field { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 0.75rem; }
-    label { font-size: 0.78rem; color: var(--muted); }
-    input, select, textarea {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.45rem 0.65rem;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-family: inherit;
-      width: 100%;
-    }
-    input[type="color"] { padding: 0.15rem; height: 36px; cursor: pointer; }
-    textarea { resize: vertical; min-height: 60px; }
-
-    .item-card {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.9rem;
-      margin-bottom: 0.75rem;
-    }
-    .item-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.65rem;
-      font-weight: 600;
-      font-size: 0.875rem;
-      color: #cbd5e1;
-    }
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding-top: 1.4rem;
-    }
-    .checkbox-row input { width: auto; }
-
-    .preview-pane {
-      position: sticky;
-      top: 5rem;
-      height: calc(100vh - 6.5rem);
-      display: flex;
-      flex-direction: column;
-    }
-    pre {
-      background: #090d16;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem;
-      overflow: auto;
-      font-size: 0.8rem;
-      flex: 1;
-      margin: 0;
-      color: #a5f3fc;
-    }
-    .gradient-bar {
-      height: 10px;
-      border-radius: 5px;
-      margin-top: 0.4rem;
-      border: 1px solid var(--border);
-    }
-  </style>
 </head>
+
 <body>
 
 <header>
@@ -203,15 +56,26 @@
         </div>
         <div class="field">
           <label>Subtitle</label>
-          <input id="subtitle" placeholder="Srinagar in, Manali out · 1–17 Sep 2028" oninput="sync()" />
+          <input id="subtitle" placeholder="Srinagar in, Manali out" oninput="sync()" />
         </div>
       </div>
 
-      <div class="grid-2">
+      <div class="grid-3">
+        <div class="field">
+          <label>Start Date</label>
+          <input type="date" id="startDate" oninput="onStartDateChange()" />
+        </div>
+        <div class="field">
+          <label>End Date</label>
+          <input type="date" id="endDate" oninput="sync()" />
+        </div>
         <div class="field">
           <label>Season</label>
           <input id="season" placeholder="Best Oct to Feb" oninput="sync()" />
         </div>
+      </div>
+
+      <div class="grid-3">
         <div class="field">
           <label>Theme Colors (3 gradient stops)</label>
           <div class="grid-3">
@@ -221,14 +85,11 @@
           </div>
           <div id="gradientPreview" class="gradient-bar"></div>
         </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="field" style="margin-bottom:0">
+        <div class="field">
           <label>Created At (ISO timestamp)</label>
           <input id="createdAt" placeholder="YYYY-MM-DDTHH:mm:ss+05:30" oninput="sync()" />
         </div>
-        <div class="field" style="margin-bottom:0">
+        <div class="field">
           <label>Updated At (auto-updates on Save / Download)</label>
           <input id="updatedAt" placeholder="YYYY-MM-DDTHH:mm:ss+05:30" oninput="sync()" />
         </div>
@@ -297,6 +158,15 @@
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}${sign}${tzH}:${tzM}`;
   }
 
+  function addDaysToIso(isoDate, offsetDays) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return "";
+    const d = new Date(isoDate + "T00:00:00");
+    if (isNaN(d.getTime())) return "";
+    d.setDate(d.getDate() + offsetDays);
+    const pad = n => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  }
+
   function createFreshTemplate() {
     const now = localIsoNow();
     return {
@@ -305,6 +175,8 @@
       subtitle: "Bengaluru → Hampi",
       created_at: now,
       updated_at: now,
+      start_date: "",
+      end_date: "",
       emoji: "🛕",
       colors: ["#f6c667", "#d98c3a", "#6b3a2a"],
       season: "Best Oct to Feb",
@@ -423,10 +295,22 @@
       ...parsed,
       created_at: treatAsNew ? now : (parsed.created_at || now),
       updated_at: treatAsNew ? now : (parsed.updated_at || parsed.created_at || now),
+      start_date: parsed.start_date || "",
+      end_date: parsed.end_date || "",
       map: (parsed.map || []).map(m => ({ minor: false, ...m })),
       days: (parsed.days || []).map(d => ({ hours: "", stay_cost: "", spend: "", stay: "", tips: [], spots: [], ...d }))
     };
     renderForm();
+  }
+
+  function onStartDateChange() {
+    const startVal = document.getElementById("startDate").value;
+    const endEl = document.getElementById("endDate");
+    if (startVal && (!endEl.value || endEl.value < startVal)) {
+      const span = Math.max(0, (state.days || []).length - 1);
+      endEl.value = addDaysToIso(startVal, span);
+    }
+    sync();
   }
 
   function stampBeforeSave() {
@@ -445,6 +329,8 @@
     document.getElementById("tripId").value = state.id || "";
     document.getElementById("title").value = state.title || "";
     document.getElementById("subtitle").value = state.subtitle || "";
+    document.getElementById("startDate").value = state.start_date || "";
+    document.getElementById("endDate").value = state.end_date || "";
     document.getElementById("emoji").value = state.emoji || "";
     document.getElementById("season").value = state.season || "";
     document.getElementById("bike").value = state.bike || "";
@@ -587,6 +473,8 @@
       state.id = document.getElementById("tripId").value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
       state.title = document.getElementById("title").value;
       state.subtitle = document.getElementById("subtitle").value;
+      state.start_date = document.getElementById("startDate").value;
+      state.end_date = document.getElementById("endDate").value;
       state.emoji = document.getElementById("emoji").value;
       state.season = document.getElementById("season").value;
       state.bike = document.getElementById("bike").value;
@@ -617,6 +505,8 @@
     };
     if (state.created_at) out.created_at = state.created_at;
     if (state.updated_at) out.updated_at = state.updated_at;
+    if (state.start_date) out.start_date = state.start_date;
+    if (state.end_date) out.end_date = state.end_date;
 
     out.emoji = state.emoji;
     out.colors = state.colors;
