@@ -75,6 +75,21 @@
         </div>
       </div>
 
+      <div class="field">
+        <label>Cover Image (path like <code>images/hampi.jpg</code>, URL, or upload)</label>
+        <div style="display:flex; gap:0.5rem; align-items:center;">
+          <input id="imagePath" placeholder="images/hampi.jpg (leave blank for gradient)" oninput="onImagePathInput()" />
+          <label class="file-btn" style="white-space:nowrap;">
+            📤 Upload
+            <input type="file" id="imageFileInput" accept="image/*" style="display:none" onchange="handleImageUpload(event)" />
+          </label>
+          <button type="button" class="danger" id="clearImgBtn" style="display:none; padding:0.45rem 0.65rem;" onclick="clearImage()" title="Clear image">✕</button>
+        </div>
+        <div id="imagePreviewBox" style="display:none; margin-top:0.5rem; height:90px; border-radius:8px; border:1px solid var(--border); position:relative; overflow:hidden; align-items:flex-end; padding:0.5rem 0.75rem;">
+          <span id="imagePreviewLabel" style="font-size:0.75rem; color:#fff; background:rgba(0,0,0,.55); padding:2px 8px; border-radius:999px;"></span>
+        </div>
+      </div>
+
       <div class="grid-3">
         <div class="field">
           <label>Theme Colors (3 gradient stops)</label>
@@ -177,6 +192,7 @@
       updated_at: now,
       start_date: "",
       end_date: "",
+      image: "",
       emoji: "🛕",
       colors: ["#f6c667", "#d98c3a", "#6b3a2a"],
       season: "Best Oct to Feb",
@@ -211,6 +227,7 @@
 
   let state = createFreshTemplate();
   let isNewDraft = true;
+  let pendingImage = null; // { path: "images/foo.jpg", base64: "...", dataUrl: "..." }
 
   window.addEventListener("DOMContentLoaded", () => {
     document.getElementById("ghOwner").value = localStorage.getItem("ghOwner") || "";
@@ -224,6 +241,64 @@
     localStorage.setItem("ghOwner", document.getElementById("ghOwner").value.trim());
     localStorage.setItem("ghRepo", document.getElementById("ghRepo").value.trim());
     localStorage.setItem("ghToken", document.getElementById("ghToken").value.trim());
+  }
+
+  function handleImageUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+    const safeId = (document.getElementById("tripId").value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "")) || "trip";
+    const targetPath = `images/${safeId}.${ext}`;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = reader.result;
+      const base64 = dataUrl.split(",")[1];
+      pendingImage = { path: targetPath, base64, dataUrl };
+      document.getElementById("imagePath").value = targetPath;
+      state.image = targetPath;
+      updateImagePreview();
+      sync(false);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function onImagePathInput() {
+    pendingImage = null;
+    document.getElementById("imageFileInput").value = "";
+    sync();
+    updateImagePreview();
+  }
+
+  function clearImage() {
+    pendingImage = null;
+    state.image = "";
+    document.getElementById("imagePath").value = "";
+    document.getElementById("imageFileInput").value = "";
+    updateImagePreview();
+    sync(false);
+  }
+
+  function updateImagePreview() {
+    const box = document.getElementById("imagePreviewBox");
+    const label = document.getElementById("imagePreviewLabel");
+    const clearBtn = document.getElementById("clearImgBtn");
+    const val = document.getElementById("imagePath").value.trim();
+
+    if (!val && !pendingImage) {
+      box.style.display = "none";
+      clearBtn.style.display = "none";
+      return;
+    }
+
+    const src = pendingImage ? pendingImage.dataUrl : val;
+    const safeSrc = src.replace(/"/g, "%22").replace(/\)/g, "%29");
+    box.style.display = "flex";
+    clearBtn.style.display = "inline-block";
+    box.style.background = `linear-gradient(180deg, rgba(10,15,12,.58) 0%, rgba(10,15,12,.92) 100%), url("${safeSrc}") center/cover no-repeat`;
+    label.textContent = pendingImage
+      ? `Ready to upload → ${pendingImage.path} (will commit on Save to GitHub)`
+      : `Preview: ${val}`;
   }
 
   async function refreshTripList() {
@@ -291,12 +366,15 @@
   function applyLoadedTrip(parsed, treatAsNew = false) {
     const now = localIsoNow();
     isNewDraft = treatAsNew;
+    pendingImage = null;
+    document.getElementById("imageFileInput").value = "";
     state = {
       ...parsed,
       created_at: treatAsNew ? now : (parsed.created_at || now),
       updated_at: treatAsNew ? now : (parsed.updated_at || parsed.created_at || now),
       start_date: parsed.start_date || "",
       end_date: parsed.end_date || "",
+      image: parsed.image || "",
       map: (parsed.map || []).map(m => ({ minor: false, ...m })),
       days: (parsed.days || []).map(d => ({ hours: "", stay_cost: "", spend: "", stay: "", tips: [], spots: [], ...d }))
     };
@@ -331,6 +409,7 @@
     document.getElementById("subtitle").value = state.subtitle || "";
     document.getElementById("startDate").value = state.start_date || "";
     document.getElementById("endDate").value = state.end_date || "";
+    document.getElementById("imagePath").value = state.image || "";
     document.getElementById("emoji").value = state.emoji || "";
     document.getElementById("season").value = state.season || "";
     document.getElementById("bike").value = state.bike || "";
@@ -340,6 +419,8 @@
     document.getElementById("createdAt").value = state.created_at || "";
     document.getElementById("updatedAt").value = state.updated_at || "";
     document.getElementById("budgetNote").value = state.budget_note || "";
+
+    updateImagePreview();
 
     document.getElementById("mapList").innerHTML = state.map.map((m, i) => `
       <div class="item-card">
@@ -475,6 +556,7 @@
       state.subtitle = document.getElementById("subtitle").value;
       state.start_date = document.getElementById("startDate").value;
       state.end_date = document.getElementById("endDate").value;
+      state.image = document.getElementById("imagePath").value.trim();
       state.emoji = document.getElementById("emoji").value;
       state.season = document.getElementById("season").value;
       state.bike = document.getElementById("bike").value;
@@ -507,6 +589,7 @@
     if (state.updated_at) out.updated_at = state.updated_at;
     if (state.start_date) out.start_date = state.start_date;
     if (state.end_date) out.end_date = state.end_date;
+    if (state.image) out.image = state.image;
 
     out.emoji = state.emoji;
     out.colors = state.colors;
@@ -562,6 +645,8 @@
   function loadTemplate() {
     if (!confirm("Start a blank new trip from template?")) return;
     document.getElementById("repoTripSelect").value = "";
+    pendingImage = null;
+    document.getElementById("imageFileInput").value = "";
     state = createFreshTemplate();
     isNewDraft = true;
     renderForm();
@@ -619,6 +704,25 @@
         }
       ];
 
+      if (pendingImage) {
+        const blobRes = await fetch(`${apiBase}/git/blobs`, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            content: pendingImage.base64,
+            encoding: "base64"
+          })
+        });
+        if (!blobRes.ok) throw new Error("Failed to upload image blob to GitHub.");
+        const blobData = await blobRes.json();
+        treeEntries.push({
+          path: pendingImage.path,
+          mode: "100644",
+          type: "blob",
+          sha: blobData.sha
+        });
+      }
+
       if (!filename.startsWith("_")) {
         const tripsRes = await fetch(`${apiBase}/contents/trips/trips.json`, { headers });
         let tripsList = [];
@@ -662,9 +766,14 @@
       });
       if (!updateRefRes.ok) throw new Error("Failed to push commit to branch.");
 
+      const uploadedImgPath = pendingImage ? pendingImage.path : null;
+      pendingImage = null;
+      document.getElementById("imageFileInput").value = "";
+      updateImagePreview();
+
       await refreshTripList();
       document.getElementById("repoTripSelect").value = filename;
-      alert(`Saved trips/${filename} in 1 single commit! GitHub Pages will update in ~30 seconds.`);
+      alert(`Saved trips/${filename}${uploadedImgPath ? ` + ${uploadedImgPath}` : ""} in 1 single commit! GitHub Pages will update in ~30 seconds.`);
     } catch (err) {
       alert("GitHub Save Error: " + err.message);
     } finally {
