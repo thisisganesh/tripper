@@ -229,9 +229,12 @@ function home(){
   if(activeMap){activeMap.remove();activeMap=null}
   document.documentElement.style.removeProperty("--accent");document.title="Our road trips";
   var sorted=T.slice().sort(function(a,b){
-    var da=new Date(a.start_date||a.updated_at||a.created_at||0).getTime()||0;
-    var db=new Date(b.start_date||b.updated_at||b.created_at||0).getTime()||0;
-    return db-da;
+    var da=parseLocalDate(a.start_date);
+    var db=parseLocalDate(b.start_date);
+    if(da&&db)return db-da;
+    if(da)return -1;
+    if(db)return 1;
+    return 0;
   });
   app.innerHTML='<header class="hero"><div class="sun"></div><div class="in"><div class="eyebrow">Trip planner</div><h1>Our road trips</h1><div class="tag"><span>'+T.length+' trips</span><span>Tap a trip to open it</span><a class="btn btn-sm" href="admin.html">+ Add new trip</a></div></div>'+DUN+'</header><main class="wrap"><section class="tcs">'+
   sorted.map(function(t){
