@@ -1,0 +1,95 @@
+{
+  "id": "tamhini",
+  "title": "Tamhini Ghat Breakfast Ride",
+  "subtitle": "Kalyan → Mulshi → Tamhini Ghat → Kalyan",
+  "created_at": "2026-12-01T22:57:00+05:30",
+  "updated_at": "2026-12-01T22:57:00+05:30",
+  "start_date": "2026-12-06",
+  "end_date": "2026-12-06",
+  "emoji": "🌄",
+  "colors": [
+    "#2c5e4f",
+    "#4d8b6f",
+    "#c97a40"
+  ],
+  "season": "Best Jun to Feb",
+  "bike": "Suzuki Gixxer 250",
+  "map": [
+    {
+      "name": "Kalyan",
+      "lat": 19.2218,
+      "lng": 73.1389,
+      "leg": "out",
+      "minor": false
+    },
+    {
+      "name": "Sunset Point (Mulshi)",
+      "lat": 18.4948,
+      "lng": 73.5077,
+      "leg": "out",
+      "minor": false
+    },
+    {
+      "name": "Tamhini Ghat Viewpoint",
+      "lat": 18.461,
+      "lng": 73.4117,
+      "leg": "out",
+      "minor": false
+    },
+    {
+      "name": "Kalyan",
+      "lat": 19.2218,
+      "lng": 73.1389,
+      "leg": "back",
+      "minor": false
+    }
+  ],
+  "days": [
+    {
+      "title": "Kalyan → Tamhini Ghat → Kalyan",
+      "route": "Kalyan · Karjat · Khopoli · Lonavala/Mulshi · Tamhini Ghat · Pali · Kalyan",
+      "km": 318,
+      "hours": 8,
+      "tips": [
+        "Start by 5:30 AM to beat Mumbai–Pune highway and Lonavala weekend traffic",
+        "Watch out for blind hairpins and damp patches in the ghat section"
+      ],
+      "spots": [
+        "Sunset Point at Tata Talav (Mulshi backwaters)",
+        "Tamhini Ghat Viewpoint"
+      ]
+    }
+  ],
+  "budget": [
+    {
+      "label": "Fuel",
+      "min": 750,
+      "max": 950
+    },
+    {
+      "label": "Breakfast & Chai",
+      "min": 250,
+      "max": 450
+    }
+  ],
+  "budget_note": "Single-day loop estimate per rider.",
+  "gear": [
+    {
+      "title": "📄 Documents",
+      "items": [
+        "Driving Licence",
+        "RC",
+        "Insurance",
+        "PUC"
+      ]
+    },
+    {
+      "title": "🧥 Riding Gear",
+      "items": [
+        "Full-face Helmet",
+        "Riding Jacket & Gloves",
+        "Riding Boots"
+      ]
+    }
+  ]
+}
