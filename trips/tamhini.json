@@ -2,11 +2,11 @@
   "id": "tamhini",
   "title": "Tamhini Ghat Breakfast Ride",
   "subtitle": "Kalyan → Mulshi → Tamhini Ghat → Kalyan",
-  "image": "images/tamhini.jpg",
   "created_at": "2026-12-01T22:57:00+05:30",
-  "updated_at": "2026-12-01T23:39:58+05:30",
+  "updated_at": "2026-12-01T23:49:31+05:30",
   "start_date": "2026-12-12",
   "end_date": "2026-12-12",
+  "image": "images/tamhini.jpg",
   "emoji": "🌄",
   "colors": [
     "#2c5e4f",
@@ -14,7 +14,7 @@
     "#c97a40"
   ],
   "season": "Best Jun to Feb",
-  "bike": "Suzuki Gixxer 250",
+  "bike": "Bike",
   "map": [
     {
       "name": "Kalyan",
