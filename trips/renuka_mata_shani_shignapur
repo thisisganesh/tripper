@@ -1,0 +1,171 @@
+{
+  "id": "chandwad-shani-shingnapur",
+  "title": "Renuka Mata Temple & Shani Shingnapur",
+  "subtitle": "Kalyan → Chandwad → Shani Shingnapur → Kalyan",
+  "image": "images/shani-shingnapur.jpg",
+  "created_at": "2026-12-08T22:27:00+05:30",
+  "updated_at": "2026-12-08T22:27:00+05:30",
+  "start_date": "2026-12-19",
+  "end_date": "2026-12-20",
+  "emoji": "🛕",
+  "colors": [
+    "#f4a261",
+    "#e76f51",
+    "#5c2a1d"
+  ],
+  "season": "Best Oct to Feb",
+  "bike": "Motorcycle",
+  "map": [
+    {
+      "name": "Kalyan",
+      "lat": 19.2218,
+      "lng": 73.1389,
+      "leg": "out"
+    },
+    {
+      "name": "Nashik",
+      "lat": 19.9975,
+      "lng": 73.7898,
+      "leg": "out",
+      "minor": true
+    },
+    {
+      "name": "Chandwad (Renuka Mata)",
+      "lat": 20.3456,
+      "lng": 74.2502,
+      "leg": "out"
+    },
+    {
+      "name": "Dharangaon (Sonari)",
+      "lat": 19.9448,
+      "lng": 74.4109,
+      "leg": "out",
+      "minor": true
+    },
+    {
+      "name": "Shani Shingnapur",
+      "lat": 19.3809,
+      "lng": 74.8582,
+      "leg": "out"
+    },
+    {
+      "name": "Ahilyanagar (Ahmednagar)",
+      "lat": 19.0948,
+      "lng": 74.7480,
+      "leg": "back",
+      "minor": true
+    },
+    {
+      "name": "Malshej Ghat",
+      "lat": 19.3404,
+      "lng": 73.7751,
+      "leg": "back",
+      "minor": true
+    },
+    {
+      "name": "Murbad",
+      "lat": 19.2530,
+      "lng": 73.3980,
+      "leg": "back",
+      "minor": true
+    },
+    {
+      "name": "Kalyan",
+      "lat": 19.2218,
+      "lng": 73.1389,
+      "leg": "back"
+    }
+  ],
+  "days": [
+    {
+      "title": "Kalyan → Chandwad → Dharangaon → Shani Shingnapur",
+      "route": "NH 160 · Kasara Ghat · Nashik · NH 60 · Chandwad · Yeola · Shani Shingnapur",
+      "km": 365,
+      "hours": 7.5,
+      "stay_cost": 1200,
+      "stay": "Hotel near Shani Shingnapur or Shirdi",
+      "tips": [
+        "Start by 05:00 AM from Kalyan to clear Kasara Ghat and Nashik before midday",
+        "Shri Renuka Mata Temple in Chandwad opens at 07:00 AM; great morning darshan stop right off the highway",
+        "Watch for speed breakers and rural intersections on the Chandwad–Dharangaon–Yeola connector"
+      ],
+      "spots": [
+        "Kasara Ghat",
+        "Shri Renuka Mata Temple, Chandwad",
+        "Dharangaon, Sonari",
+        "Shani Shingnapur Temple"
+      ]
+    },
+    {
+      "title": "Shani Shingnapur → Malshej Ghat → Kalyan",
+      "route": "NH 61 · Ahilyanagar · Alephata · Malshej Ghat · Murbad · Kalyan",
+      "km": 235,
+      "hours": 5.5,
+      "stay_cost": 0,
+      "stay": "Return home",
+      "tips": [
+        "Take the NH 61 return via Alephata and Malshej Ghat for scenic Sahyadri views instead of backtracking via Nashik",
+        "Stop at Malshej Ghat viewpoints for tea and photos",
+        "Be cautious of heavy vehicles on the Malshej–Murbad stretch"
+      ],
+      "spots": [
+        "Malshej Ghat",
+        "Pimpalgaon Joga Dam"
+      ]
+    }
+  ],
+  "budget": [
+    {
+      "label": "Fuel",
+      "min": 1500,
+      "max": 1900
+    },
+    {
+      "label": "Stay",
+      "min": 1000,
+      "max": 1600
+    },
+    {
+      "label": "Food",
+      "min": 1000,
+      "max": 1500
+    },
+    {
+      "label": "Miscellaneous",
+      "min": 300,
+      "max": 500
+    }
+  ],
+  "budget_note": "Estimates per rider for the complete 2-day (~600 km) circuit. Fuel assumes approximately 35–40 km/l and petrol around ₹100–₹106/litre.",
+  "gear": [
+    {
+      "title": "Documents",
+      "items": [
+        "Driving Licence",
+        "RC",
+        "Insurance",
+        "PUC"
+      ]
+    },
+    {
+      "title": "Riding Gear",
+      "items": [
+        "Helmet",
+        "Riding Jacket",
+        "Gloves",
+        "Riding Boots",
+        "Riding Pants"
+      ]
+    },
+    {
+      "title": "Bike Essentials",
+      "items": [
+        "Puncture Repair Kit",
+        "Portable Tyre Inflator",
+        "Basic Tool Kit",
+        "Chain Lubricant",
+        "First Aid Kit"
+      ]
+    }
+  ]
+}
