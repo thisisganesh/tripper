@@ -6,6 +6,10 @@
 <title>Our road trips</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
 <link rel="stylesheet" href="style.css">
+<style>
+  main.wrap > h2 { position: relative; z-index: 5; margin: 32px 0 16px; }
+  main.wrap > section.tcs { margin-top: 0; }
+</style>
 </head>
 <body>
 <div id="app"><div class="msg">Loading trips…</div></div>
@@ -144,6 +148,11 @@ function initLeafletMap(P, accentColor){
   if(bounds.length)map.fitBounds(bounds,{padding:[35,45]});
 }
 
+var isTripCompleted=function(t){
+  var v=String(t.completed||"").trim().toLowerCase();
+  return v==="yes"||v==="true";
+};
+
 function home(){
   if(activeMap){activeMap.remove();activeMap=null}
   document.documentElement.style.removeProperty("--accent");document.title="Our road trips";
@@ -161,11 +170,22 @@ function home(){
     if(db)return 1;
     return 0;
   });
-  app.innerHTML='<header class="hero"><div class="sun"></div><div class="in"><div class="eyebrow">Trip planner</div><h1>Our road trips</h1><div class="tag"><span>'+T.length+' trips</span><span>Tap a trip to open it</span><a class="btn btn-sm" href="admin.html">+ Add new trip</a></div></div>'+DUN+'</header><main class="wrap"><section class="tcs">'+
-  sorted.map(function(t){
-    var s=sum(t),td=getTripDates(t);
-    return '<a class="tc'+(t.image?' has-img':'')+'" href="#'+e(t.id)+'" style="background:'+e(cardBg(t,160))+'"><div class="em">'+e(t.emoji)+'</div><h3>'+e(t.title)+'</h3><p>'+e(t.subtitle)+'</p><div class="pills">'+(td.startStr?'<span>📅 '+e(td.startStr)+'</span>':'')+'<span>'+s.n+(s.n===1?' day':' days')+'</span><span>'+s.km.toLocaleString("en-IN")+' km</span><span>'+short(s.lo,s.hi)+'</span></div></a>';
-  }).join("")+'</section></main>';
+  var pending=sorted.filter(function(t){return !isTripCompleted(t)});
+  var completed=sorted.filter(function(t){return isTripCompleted(t)});
+  var renderCards=function(list){
+    return list.map(function(t){
+      var s=sum(t),td=getTripDates(t);
+      return '<a class="tc'+(t.image?' has-img':'')+'" href="#'+e(t.id)+'" style="background:'+e(cardBg(t,160))+'"><div class="em">'+e(t.emoji)+'</div><h3>'+e(t.title)+'</h3><p>'+e(t.subtitle)+'</p><div class="pills">'+(td.startStr?'<span>📅 '+e(td.startStr)+'</span>':'')+'<span>'+s.n+(s.n===1?' day':' days')+'</span><span>'+s.km.toLocaleString("en-IN")+' km</span><span>'+short(s.lo,s.hi)+'</span></div></a>';
+    }).join("");
+  };
+  var sections="";
+  if(pending.length){
+    sections+='<h2>Pending ('+pending.length+')</h2><section class="tcs">'+renderCards(pending)+'</section>';
+  }
+  if(completed.length){
+    sections+='<h2>Completed ('+completed.length+')</h2><section class="tcs">'+renderCards(completed)+'</section>';
+  }
+  app.innerHTML='<header class="hero"><div class="sun"></div><div class="in"><div class="eyebrow">Trip planner</div><h1>Our road trips</h1><div class="tag"><span>'+pending.length+' pending · '+completed.length+' completed</span><span>Tap a trip to open it</span><a class="btn btn-sm" href="admin.html">+ Add new trip</a></div></div>'+DUN+'</header><main class="wrap">'+sections+'</main>';
 }
 
 function trip(t){
@@ -176,7 +196,9 @@ function trip(t){
   var isEdited=t.created_at&&t.updated_at&&t.created_at!==t.updated_at;
   document.documentElement.style.setProperty("--accent",c[1]);document.title=t.title;
 
-  var tags=[];
+  var tags=[
+    '<span>'+(isTripCompleted(t)?'✅ Completed':'⏳ Pending')+'</span>'
+  ];
   if(td.rangeStr)tags.push('<span>📅 '+e(td.rangeStr)+'</span>');
   if(t.season)tags.push('<span>'+e(t.season)+'</span>');
   if(isEdited&&updated)tags.push('<span>✏️ Updated '+e(updated)+'</span>');

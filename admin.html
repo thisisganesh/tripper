@@ -34,10 +34,18 @@
   <div id="editor">
     <section>
       <h2>Trip Overview</h2>
-      <div class="grid-3">
+      <div class="grid-4">
         <div class="field">
           <label>Trip ID (filename: <code>trips/&lt;id&gt;.json</code>)</label>
           <input id="tripId" placeholder="e.g. ladakh" oninput="sync()" />
+        </div>
+        <div class="field">
+          <label>Status</label>
+          <select id="tripStatus" onchange="sync()">
+            <option value="">Auto (by end date)</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+          </select>
         </div>
         <div class="field">
           <label>Emoji</label>
@@ -186,6 +194,7 @@
     const now = localIsoNow();
     return {
       id: "hampi",
+      status: "",
       title: "Hampi weekend ride",
       subtitle: "Bengaluru → Hampi",
       created_at: now,
@@ -370,6 +379,7 @@
     document.getElementById("imageFileInput").value = "";
     state = {
       ...parsed,
+      status: parsed.status || "",
       created_at: treatAsNew ? now : (parsed.created_at || now),
       updated_at: treatAsNew ? now : (parsed.updated_at || parsed.created_at || now),
       start_date: parsed.start_date || "",
@@ -405,6 +415,7 @@
 
   function renderForm() {
     document.getElementById("tripId").value = state.id || "";
+    document.getElementById("tripStatus").value = state.status || "";
     document.getElementById("title").value = state.title || "";
     document.getElementById("subtitle").value = state.subtitle || "";
     document.getElementById("startDate").value = state.start_date || "";
@@ -552,6 +563,7 @@
   function sync(fromTopInputs = true) {
     if (fromTopInputs) {
       state.id = document.getElementById("tripId").value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
+      state.status = document.getElementById("tripStatus").value;
       state.title = document.getElementById("title").value;
       state.subtitle = document.getElementById("subtitle").value;
       state.start_date = document.getElementById("startDate").value;
@@ -585,6 +597,7 @@
       title: state.title,
       subtitle: state.subtitle
     };
+    if (state.status) out.status = state.status;
     if (state.created_at) out.created_at = state.created_at;
     if (state.updated_at) out.updated_at = state.updated_at;
     if (state.start_date) out.start_date = state.start_date;

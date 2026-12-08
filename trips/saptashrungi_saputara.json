@@ -5,8 +5,9 @@
   "image": "images/saptashrungi-saputara.jpg",
   "created_at": "2026-12-08T22:18:00+05:30",
   "updated_at": "2026-12-08T22:18:00+05:30",
-  "start_date": "2026-12-19",
-  "end_date": "2026-12-20",
+  "start_date": "2026-12-11",
+  "end_date": "2026-12-12",
+  "completed": "No",
   "emoji": "⛰️",
   "colors": [
     "#7ec8a3",
