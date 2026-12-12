@@ -1,13 +1,13 @@
 {
-  "id": "saptashrungi-saputara",
-  "title": "Saptashrungi & Saputara Loop",
-  "subtitle": "Kalyan → Saptashrungi → Saputara → Kalyan",
+  "id": "saptashrungi-dharangaon",
+  "title": "Saptashrungi & Dharangaon Loop",
+  "subtitle": "Kalyan → Ozarkhed Dam → Saptashrungi → Aghav Vasti → Kalyan",
   "image": "images/saptashrungi-saputara.jpg",
   "created_at": "2026-12-08T22:18:00+05:30",
-  "updated_at": "2026-12-08T22:18:00+05:30",
+  "updated_at": "2026-12-13T12:00:00+05:30",
   "start_date": "2026-12-11",
   "end_date": "2026-12-12",
-  "completed": "No",
+  "completed": "Yes",
   "emoji": "⛰️",
   "colors": [
     "#7ec8a3",
@@ -18,150 +18,116 @@
   "bike": "Motorcycle",
   "map": [
     {
-      "name": "Kalyan",
-      "lat": 19.2403,
-      "lng": 73.1305,
+      "name": "Kalyan (Sai Ganesh Vihar, Vijay Nagar)",
+      "lat": 19.2218462,
+      "lng": 73.138879,
       "leg": "out"
     },
     {
-      "name": "Igatpuri",
-      "lat": 19.6967,
-      "lng": 73.5626,
-      "leg": "out",
-      "minor": true
-    },
-    {
-      "name": "Nashik",
-      "lat": 19.9975,
-      "lng": 73.7898,
-      "leg": "out",
-      "minor": true
-    },
-    {
-      "name": "Dindori",
-      "lat": 20.2054,
-      "lng": 73.8409,
-      "leg": "out",
-      "minor": true
+      "name": "Ozarkhed Dam",
+      "lat": 20.2797375,
+      "lng": 73.8753594,
+      "leg": "out"
     },
     {
       "name": "Saptashrungi Gad",
-      "lat": 20.3886,
-      "lng": 73.9061,
+      "lat": 20.3914461,
+      "lng": 73.9069384,
       "leg": "out"
     },
     {
-      "name": "Hatgad",
-      "lat": 20.5691,
-      "lng": 73.7547,
-      "leg": "out",
-      "minor": true
-    },
-    {
-      "name": "Saputara",
-      "lat": 20.5761,
-      "lng": 73.7484,
+      "name": "Hotel Rajasthan Dhaba (Pure Veg), Yesgaon",
+      "lat": 19.940187,
+      "lng": 74.487289,
       "leg": "out"
     },
     {
-      "name": "Saputara",
-      "lat": 20.5761,
-      "lng": 73.7484,
+      "name": "Aghav Vasti, Dharangaon (Sonari)",
+      "lat": 19.9447523,
+      "lng": 74.4109223,
+      "leg": "out"
+    },
+    {
+      "name": "Aghav Vasti, Dharangaon (Sonari)",
+      "lat": 19.9447523,
+      "lng": 74.4109223,
       "leg": "back"
     },
     {
-      "name": "Dharampur",
-      "lat": 20.5335,
-      "lng": 73.1782,
-      "leg": "back",
-      "minor": true
+      "name": "Kumbhari–Dharangaon Bridge",
+      "lat": 19.9043669,
+      "lng": 74.4155774,
+      "leg": "back"
     },
     {
-      "name": "Vapi",
-      "lat": 20.3893,
-      "lng": 72.9106,
-      "leg": "back",
-      "minor": true
-    },
-    {
-      "name": "Manor",
-      "lat": 19.7289,
-      "lng": 72.9056,
-      "leg": "back",
-      "minor": true
-    },
-    {
-      "name": "Kalyan",
-      "lat": 19.2403,
-      "lng": 73.1305,
+      "name": "Kalyan (Sai Ganesh Vihar, Vijay Nagar)",
+      "lat": 19.2218462,
+      "lng": 73.138879,
       "leg": "back"
     }
   ],
   "days": [
     {
-      "title": "Kalyan → Saptashrungi → Saputara",
-      "route": "NH 160 · Kasara Ghat · Nashik · Dindori · Saptashrungi Gad · Hatgad · Saputara",
-      "km": 230,
-      "hours": 6,
-      "stay_cost": 1500,
-      "stay": "Hotel near Saputara Lake with secure parking",
+      "title": "Kalyan → Ozarkhed Dam → Saptashrungi → Aghav Vasti",
+      "route": "Kasara Ghat · Nashik · Ozarkhed Dam · Saptashrungi Gad · Hotel Rajasthan Dhaba (MH SH 7, Yesgaon) · Aghav Vasti, Dharangaon",
+      "km": 340,
+      "hours": 8,
+      "stay_cost": 0,
+      "stay": "Friend's place at Aghav Vasti, Dharangaon (Sonari)",
       "tips": [
-        "Depart Kalyan by 05:30 AM to beat Bhiwandi truck traffic and catch sunrise in Kasara Ghat",
-        "Use the Nashik Freeway flyover to bypass city congestion",
-        "Stick to the main Nanduri–Abhona–Hatgad corridor instead of village shortcuts for reliable tarmac",
-        "Carry a thermal or windproof liner for chilly early mornings and Saputara evenings"
+        "Depart Kalyan early to beat Bhiwandi truck traffic and catch the morning light in Kasara Ghat",
+        "Ozarkhed Dam is a good scenic breather on the way to Saptashrungi",
+        "Hotel Rajasthan Dhaba (Pure Veg) on MH SH 7 at Yesgaon works well as the meal stop before the final stretch",
+        "Staying with a friend at Aghav Vasti meant zero accommodation cost"
       ],
       "spots": [
         "Kasara Ghat",
+        "Ozarkhed Dam",
         "Shree Saptashrungi Nivasini Devi Shaktipeeth",
-        "Saptashrungi Valley Viewpoint",
-        "Sunset Point (Gandhi Shikhar)",
-        "Saputara Lake"
+        "Hotel Rajasthan Dhaba (Pure Veg), Yesgaon",
+        "Aghav Vasti, Dharangaon"
       ]
     },
     {
-      "title": "Saputara → Dharampur → Vapi → Kalyan",
-      "route": "NH 360 · Dang Forest Ghat · Dharampur · Vapi · NH 48 · Manor · Kalyan",
-      "km": 270,
-      "hours": 6,
+      "title": "Aghav Vasti → Kumbhari–Dharangaon Bridge → Kalyan",
+      "route": "Aghav Vasti · Kumbhari–Dharangaon Bridge · Kalyan",
+      "km": 290,
+      "hours": 7,
       "stay_cost": 0,
       "stay": "Return home",
       "tips": [
-        "Refuel in Saputara or Dharampur before riding through the Dang forest ghat stretch",
-        "Keep RC, insurance, PUC, and licence accessible for Maharashtra–Gujarat border checkposts",
-        "Stop at Vapi for a proper lunch break before merging onto NH 48",
+        "Cross the Kumbhari–Dharangaon Bridge early in the day for easy, traffic-free riding",
+        "Refuel before the Kasara Ghat section",
         "Aim to cross Thane/Bhiwandi before late-evening peak traffic"
       ],
       "spots": [
-        "Hatgad Fort",
-        "Dang Forest Ghat Road",
-        "Dharampur"
+        "Kumbhari–Dharangaon Bridge"
       ]
     }
   ],
   "budget": [
     {
       "label": "Fuel",
-      "min": 1300,
-      "max": 1600
+      "min": 1500,
+      "max": 1850
     },
     {
       "label": "Stay",
-      "min": 1200,
-      "max": 2000
+      "min": 0,
+      "max": 0
     },
     {
       "label": "Food",
-      "min": 1000,
-      "max": 1500
+      "min": 800,
+      "max": 1200
     },
     {
       "label": "Miscellaneous",
-      "min": 300,
-      "max": 600
+      "min": 200,
+      "max": 500
     }
   ],
-  "budget_note": "Estimates per rider for the complete 2-day (~500 km) scenic loop. Fuel assumes approximately 35–40 km/l and petrol around ₹100–₹106/litre. Miscellaneous covers Saptashrungi funicular ropeway tickets and parking.",
+  "budget_note": "Estimates per rider for the complete 2-day (~630 km) loop. Fuel assumes approximately 35–40 km/l and petrol around ₹100–₹106/litre. Stay was free at a friend's place in Aghav Vasti. Miscellaneous covers Saptashrungi parking and ropeway tickets.",
   "gear": [
     {
       "title": "Documents",
