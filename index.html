@@ -233,8 +233,33 @@ function trip(t){
 
   app.innerHTML=h;
   if(t.map&&t.map.length>1)initLeafletMap(t.map,c[1]);
+
   var sh=document.getElementById("share");
-  sh.onclick=function(){var u=location.href;try{if(navigator.share){navigator.share({title:document.title,url:u});return}}catch(x){}try{navigator.clipboard.writeText(u).then(function(){sh.textContent="Link copied ✓"})}catch(x){sh.textContent="Copy the page address to share"}};
+
+  sh.onclick=async function(){
+    var u=new URL("share/"+encodeURIComponent(t.id)+"/",location.href).href;
+
+    try{
+      if(navigator.share){
+        await navigator.share({
+          title:t.title,
+          text:"Check out this road trip itinerary!",
+          url:u
+        });
+        return;
+      }
+    }catch(x){
+      if(x.name==="AbortError")return;
+    }
+
+    try{
+      await navigator.clipboard.writeText(u);
+      sh.textContent="Link copied ✓";
+    }catch(x){
+      sh.textContent="Unable to copy. Share: "+u;
+    }
+  };
+
 }
 
 function render(){var id=location.hash.slice(1),t=T.filter(function(x){return x.id===id})[0];if(t)trip(t);else home();window.scrollTo(0,0)}
