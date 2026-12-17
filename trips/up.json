@@ -1,0 +1,422 @@
+
+{
+  "id": "prayagraj-ayodhya-jaunpur",
+  "title": "Prayagraj, Ayodhya & Jaunpur Expedition",
+  "subtitle": "Kalyan → Prayagraj → Ayodhya → Jaunpur → Kalyan",
+  "image": "images/prayagraj-ayodhya-jaunpur.jpg",
+  "created_at": "2026-12-17T21:00:00+05:30",
+  "updated_at": "2026-12-17T21:00:00+05:30",
+  "start_date": "2027-11-10",
+  "end_date": "2027-11-21",
+  "completed": "No",
+  "emoji": "🛕",
+  "colors": [
+    "#e8b77b",
+    "#b87535",
+    "#59351f"
+  ],
+  "season": "Best October to February",
+  "bike": "Suzuki Gixxer 250",
+  "map": [
+    {
+      "name": "Kalyan",
+      "lat": 19.2218462,
+      "lng": 73.138879,
+      "leg": "out"
+    },
+    {
+      "name": "Dhule",
+      "lat": 20.9042,
+      "lng": 74.7749,
+      "leg": "out"
+    },
+    {
+      "name": "Bhopal",
+      "lat": 23.2599,
+      "lng": 77.4126,
+      "leg": "out"
+    },
+    {
+      "name": "Jabalpur",
+      "lat": 23.1815,
+      "lng": 79.9864,
+      "leg": "out"
+    },
+    {
+      "name": "Prayagraj",
+      "lat": 25.4358,
+      "lng": 81.8463,
+      "leg": "out"
+    },
+    {
+      "name": "Ayodhya",
+      "lat": 26.7922,
+      "lng": 82.1998,
+      "leg": "out"
+    },
+    {
+      "name": "Jaunpur",
+      "lat": 25.7464,
+      "lng": 82.6837,
+      "leg": "out"
+    },
+    {
+      "name": "Rewa",
+      "lat": 24.5362,
+      "lng": 81.3037,
+      "leg": "back"
+    },
+    {
+      "name": "Bhopal",
+      "lat": 23.2599,
+      "lng": 77.4126,
+      "leg": "back"
+    },
+    {
+      "name": "Dhule",
+      "lat": 20.9042,
+      "lng": 74.7749,
+      "leg": "back"
+    },
+    {
+      "name": "Kalyan",
+      "lat": 19.2218462,
+      "lng": 73.138879,
+      "leg": "back"
+    }
+  ],
+  "days": [
+    {
+      "title": "Kalyan → Dhule",
+      "route": "Kalyan · Bhiwandi · Nashik · Malegaon · Dhule",
+      "km": 310,
+      "hours": 6,
+      "stay_cost": 900,
+      "stay": "Budget hotel in Dhule",
+      "tips": [
+        "Start around 5 AM to avoid Bhiwandi traffic",
+        "Take the Nashik highway towards Malegaon and Dhule",
+        "Refuel around Nashik if necessary",
+        "Keep the first day comfortable",
+        "Reach Dhule before sunset"
+      ],
+      "spots": [
+        "Nashik",
+        "Malegaon",
+        "Dhule"
+      ]
+    },
+    {
+      "title": "Dhule → Bhopal",
+      "route": "Dhule · Indore · Dewas · Sehore · Bhopal",
+      "km": 430,
+      "hours": 8,
+      "stay_cost": 900,
+      "stay": "Budget hotel in Bhopal",
+      "tips": [
+        "Depart early around 6 AM",
+        "Use the Indore bypass to avoid city traffic",
+        "Take a proper breakfast and lunch break",
+        "Watch for traffic around Indore",
+        "Reach Bhopal before dark"
+      ],
+      "spots": [
+        "Indore",
+        "Dewas",
+        "Sehore",
+        "Bhopal"
+      ]
+    },
+    {
+      "title": "Bhopal → Jabalpur",
+      "route": "Bhopal · Narmadapuram · Itarsi · Pipariya · Jabalpur",
+      "km": 330,
+      "hours": 6,
+      "stay_cost": 900,
+      "stay": "Budget hotel in Jabalpur",
+      "tips": [
+        "Start after breakfast",
+        "Enjoy a comparatively relaxed riding day",
+        "Check road conditions around Itarsi and Pipariya",
+        "Take breaks for hydration",
+        "Rest properly before the next day's ride"
+      ],
+      "spots": [
+        "Narmadapuram",
+        "Itarsi",
+        "Pipariya",
+        "Jabalpur"
+      ]
+    },
+    {
+      "title": "Jabalpur → Prayagraj",
+      "route": "Jabalpur · Katni · Maihar · Rewa · Sohagi · Prayagraj",
+      "km": 390,
+      "hours": 7,
+      "stay_cost": 1000,
+      "stay": "Budget hotel in Prayagraj",
+      "tips": [
+        "Start early to reach Prayagraj during daylight",
+        "Take the Katni and Rewa corridor",
+        "Check road conditions around Sohagi",
+        "Watch for cattle and slower traffic near settlements",
+        "Check into the hotel and rest"
+      ],
+      "spots": [
+        "Katni",
+        "Maihar",
+        "Rewa",
+        "Sohagi",
+        "Prayagraj"
+      ]
+    },
+    {
+      "title": "Explore Prayagraj",
+      "route": "Triveni Sangam · Bade Hanuman Ji Temple · Anand Bhavan · Khusro Bagh",
+      "km": 40,
+      "hours": 5,
+      "stay_cost": 1000,
+      "stay": "Budget hotel in Prayagraj",
+      "tips": [
+        "Visit Triveni Sangam early in the morning",
+        "Visit Bade Hanuman Ji Temple",
+        "Explore Anand Bhavan",
+        "Visit Khusro Bagh",
+        "Spend some time along the Sangam ghats",
+        "Check local parking and boat arrangements",
+        "Keep this day free from long-distance riding"
+      ],
+      "spots": [
+        "Triveni Sangam",
+        "Bade Hanuman Ji Temple",
+        "Anand Bhavan",
+        "Khusro Bagh"
+      ]
+    },
+    {
+      "title": "Prayagraj → Ayodhya",
+      "route": "Prayagraj · Pratapgarh · Sultanpur · Ayodhya",
+      "km": 165,
+      "hours": 4,
+      "stay_cost": 1000,
+      "stay": "Budget hotel in Ayodhya",
+      "tips": [
+        "Start after breakfast",
+        "Take the Sultanpur corridor",
+        "Expect traffic near Ayodhya",
+        "Check into the hotel",
+        "Visit Ram Janmabhoomi if darshan timings permit",
+        "Use authorised motorcycle parking"
+      ],
+      "spots": [
+        "Pratapgarh",
+        "Sultanpur",
+        "Shri Ram Janmabhoomi Mandir",
+        "Ayodhya"
+      ]
+    },
+    {
+      "title": "Explore Ayodhya",
+      "route": "Ram Janmabhoomi · Hanuman Garhi · Kanak Bhawan · Ram Ki Paidi · Saryu Ghat",
+      "km": 40,
+      "hours": 6,
+      "stay_cost": 1000,
+      "stay": "Budget hotel in Ayodhya",
+      "tips": [
+        "Visit Shri Ram Janmabhoomi Mandir according to current darshan arrangements",
+        "Visit Hanuman Garhi",
+        "Explore Kanak Bhawan",
+        "Visit Ram Ki Paidi",
+        "Spend the evening at Saryu Ghat",
+        "Check security restrictions and vehicle access beforehand",
+        "Keep sufficient time for temple queues"
+      ],
+      "spots": [
+        "Shri Ram Janmabhoomi Mandir",
+        "Hanuman Garhi",
+        "Kanak Bhawan",
+        "Ram Ki Paidi",
+        "Saryu Ghat"
+      ]
+    },
+    {
+      "title": "Ayodhya → Jaunpur",
+      "route": "Ayodhya · Sultanpur · Shahganj · Jaunpur",
+      "km": 190,
+      "hours": 4,
+      "stay_cost": 900,
+      "stay": "Budget hotel in Jaunpur",
+      "tips": [
+        "Start after breakfast",
+        "Ride through Sultanpur and Shahganj",
+        "Reach Jaunpur around lunchtime",
+        "Explore historic monuments in the afternoon",
+        "Visit Shahi Qila and Atala Masjid",
+        "Stay overnight in Jaunpur"
+      ],
+      "spots": [
+        "Sultanpur",
+        "Shahganj",
+        "Shahi Qila",
+        "Atala Masjid",
+        "Jaunpur"
+      ]
+    },
+    {
+      "title": "Jaunpur → Rewa",
+      "route": "Jaunpur · Mirzapur · Prayagraj Bypass · Mangawan · Rewa",
+      "km": 350,
+      "hours": 7,
+      "stay_cost": 900,
+      "stay": "Budget hotel in Rewa",
+      "tips": [
+        "Begin the return journey early",
+        "Take the Mirzapur and Prayagraj bypass corridor",
+        "Avoid unnecessary entry into Prayagraj city",
+        "Check the condition of roads around Mirzapur and Rewa",
+        "Reach Rewa before dark",
+        "Rest well before the next day's longer ride"
+      ],
+      "spots": [
+        "Mirzapur",
+        "Prayagraj Bypass",
+        "Mangawan",
+        "Rewa"
+      ]
+    },
+    {
+      "title": "Rewa → Bhopal",
+      "route": "Rewa · Maihar · Katni · Jabalpur · Narmadapuram · Bhopal",
+      "km": 500,
+      "hours": 9,
+      "stay_cost": 900,
+      "stay": "Budget hotel in Bhopal",
+      "tips": [
+        "Start around 5:30 AM",
+        "This is the longest planned riding day",
+        "Take a proper meal break around Jabalpur",
+        "Refuel before entering longer highway sections",
+        "Watch for fatigue and do not rush",
+        "If road conditions are poor, stop earlier and extend the itinerary by a day",
+        "Avoid riding at night"
+      ],
+      "spots": [
+        "Maihar",
+        "Katni",
+        "Jabalpur",
+        "Narmadapuram",
+        "Bhopal"
+      ]
+    },
+    {
+      "title": "Bhopal → Dhule",
+      "route": "Bhopal · Sehore · Dewas · Indore · Sendhwa · Shirpur · Dhule",
+      "km": 430,
+      "hours": 8,
+      "stay_cost": 900,
+      "stay": "Budget hotel in Dhule",
+      "tips": [
+        "Depart early",
+        "Use the Indore bypass",
+        "Refuel before the longer stretches",
+        "Take breaks around Sendhwa or Shirpur",
+        "Reach Dhule before dark"
+      ],
+      "spots": [
+        "Dewas",
+        "Indore",
+        "Sendhwa",
+        "Shirpur",
+        "Dhule"
+      ]
+    },
+    {
+      "title": "Dhule → Kalyan",
+      "route": "Dhule · Malegaon · Nashik · Bhiwandi · Kalyan",
+      "km": 300,
+      "hours": 6,
+      "stay_cost": 0,
+      "stay": "Return home",
+      "tips": [
+        "Start early to avoid Nashik and Bhiwandi traffic",
+        "Take a break around Nashik",
+        "Expect traffic closer to Kalyan",
+        "Complete the final stretch without rushing",
+        "Finish the expedition safely"
+      ],
+      "spots": [
+        "Malegaon",
+        "Nashik",
+        "Bhiwandi",
+        "Kalyan"
+      ]
+    }
+  ],
+  "budget": [
+    {
+      "label": "Fuel",
+      "min": 9500,
+      "max": 11000
+    },
+    {
+      "label": "Stay",
+      "min": 10000,
+      "max": 12000
+    },
+    {
+      "label": "Food",
+      "min": 6000,
+      "max": 8500
+    },
+    {
+      "label": "Miscellaneous",
+      "min": 3000,
+      "max": 5000
+    }
+  ],
+  "budget_note": "Estimated per rider for the complete 12-day expedition covering approximately 3,475 km including local sightseeing. Fuel assumes approximately 35–40 km/l on the Gixxer 250 and petrol averaging ₹105–₹110/litre. Accommodation assumes budget hotels averaging ₹900–₹1,000 per night for approximately 11 nights. Food assumes ₹500–₹700 per day. Miscellaneous covers parking, temple-related expenses, refreshments, minor repairs and other incidentals. Actual costs will vary.",
+  "gear": [
+    {
+      "title": "Documents",
+      "items": [
+        "Driving Licence",
+        "RC",
+        "Insurance",
+        "PUC",
+        "Aadhaar Card",
+        "Emergency Contact Details"
+      ]
+    },
+    {
+      "title": "Riding Gear",
+      "items": [
+        "Full Face Helmet",
+        "Riding Jacket with Thermal Liner",
+        "Gloves",
+        "Riding Boots",
+        "Riding Pants",
+        "Neck Warmer",
+        "Balaclava",
+        "Thermal Innerwear",
+        "Warm Socks"
+      ]
+    },
+    {
+      "title": "Bike Essentials",
+      "items": [
+        "Puncture Repair Kit",
+        "Portable Tyre Inflator",
+        "Basic Tool Kit",
+        "Chain Lubricant",
+        "Spare Fuses",
+        "First Aid Kit",
+        "Mobile Holder",
+        "Charging Cable",
+        "Power Bank",
+        "Bungee Cords",
+        "Microfiber Cloth",
+        "Tyre Pressure Gauge"
+      ]
+    }
+  ]
+}
