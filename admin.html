@@ -32,6 +32,21 @@
 
 <div class="layout">
   <div id="editor">
+    <section style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; background:rgba(56,189,248,.08); border-color:rgba(56,189,248,.35);">
+      <div style="flex:1; min-width:260px;">
+        <strong style="color:var(--accent); font-size:0.9rem;">⚡ Quick Add with AI (No Form Filling)</strong>
+        <p style="margin:0.25rem 0 0; font-size:0.82rem; color:var(--muted);">
+          Download the sample JSON, ask any AI (Gemini / ChatGPT) to generate a new trip using that exact structure, then upload the file here to auto-fill everything.
+        </p>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+        <button type="button" onclick="downloadSampleJson()">📄 Download Sample JSON</button>
+        <label class="file-btn primary" style="background:var(--accent); color:#0f172a; border-color:var(--accent); font-weight:600;">
+          📤 Upload AI JSON
+          <input type="file" accept=".json" style="display:none" onchange="loadExistingFile(event)" />
+        </label>
+      </div>
+    </section>
     <section>
       <h2>Trip Overview</h2>
       <div class="grid-4">
@@ -858,6 +873,15 @@
   function copyJson() {
     navigator.clipboard.writeText(document.getElementById("jsonOutput").textContent);
     alert("JSON copied to clipboard!");
+  }
+  function downloadSampleJson() {
+    const sample = createFreshTemplate();
+    const blob = new Blob([JSON.stringify(sample, null, 2) + "\n"], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "sample-trip.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
   }
 </script>
 </body>
