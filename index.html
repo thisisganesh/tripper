@@ -1,309 +1,888 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Our road trips</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
-<link rel="stylesheet" href="style.css">
-<style>
-  main.wrap > h2 { position: relative; z-index: 5; margin: 32px 0 16px; }
-  main.wrap > section.tcs { margin-top: 0; }
-  .riders { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-  .riders span { flex: 1; }
-  .riders button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid currentColor; background: transparent; color: inherit; font-size: 1.3rem; cursor: pointer; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ride Itinerary Admin</title>
+  <link rel="stylesheet" href="admin.css" />
 </head>
 <body>
-<div id="app"><div class="msg">Loading trips…</div></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+<header>
+  <div style="display:flex; align-items:center; gap:0.75rem;">
+    <a href="index.html" style="color:var(--muted); text-decoration:none; font-size:0.9rem;">← Site</a>
+    <h1>🏍️ Trip JSON Admin</h1>
+  </div>
+  <div class="toolbar">
+    <select id="repoTripSelect" style="width:170px" onchange="loadTripFromRepo(this.value)">
+      <option value="">-- Edit Existing Trip --</option>
+    </select>
+    <button type="button" onclick="refreshTripList()" title="Reload list from trips/trips.json">🔄</button>
+    <input id="ghOwner" placeholder="GitHub Username" style="width:130px" onchange="saveCreds()" />
+    <input id="ghRepo" placeholder="Repo Name" style="width:130px" onchange="saveCreds()" />
+    <input id="ghToken" type="password" placeholder="GitHub Token (PAT)" style="width:150px" onchange="saveCreds()" />
+    <label class="file-btn">
+      📂 Local File
+      <input type="file" accept=".json" style="display:none" onchange="loadExistingFile(event)" />
+    </label>
+    <button type="button" onclick="loadTemplate()">✨ New</button>
+    <button type="button" class="success" id="saveBtn" onclick="saveToGitHub()">🚀 Save to GitHub</button>
+  </div>
+</header>
+
+<div class="layout">
+  <div id="editor">
+    <section style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; background:rgba(56,189,248,.08); border-color:rgba(56,189,248,.35);">
+      <div style="flex:1; min-width:260px;">
+        <strong style="color:var(--accent); font-size:0.9rem;">⚡ Quick Add with AI (No Form Filling)</strong>
+        <p style="margin:0.25rem 0 0; font-size:0.82rem; color:var(--muted);">
+          Download the sample JSON, ask any AI (Gemini / ChatGPT) to generate a new trip using that exact structure, then upload the file here to auto-fill everything.
+        </p>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+        <button type="button" onclick="downloadSampleJson()">📄 Download Sample JSON</button>
+        <label class="file-btn primary" style="background:var(--accent); color:#0f172a; border-color:var(--accent); font-weight:600;">
+          📤 Upload AI JSON
+          <input type="file" accept=".json" style="display:none" onchange="loadExistingFile(event)" />
+        </label>
+      </div>
+    </section>
+    <section>
+      <h2>Trip Overview</h2>
+      <div class="grid-4">
+        <div class="field">
+          <label>Trip ID (filename: <code>trips/&lt;id&gt;.json</code>)</label>
+          <input id="tripId" placeholder="e.g. mahadev-ka-bulawa" oninput="sync()" />
+        </div>
+        <div class="field">
+          <label>Completed</label>
+          <select id="tripCompleted" onchange="sync()">
+            <option value="No">No (Pending)</option>
+            <option value="Yes">Yes (Completed)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Emoji</label>
+          <input id="emoji" placeholder="🕉️" oninput="sync()" />
+        </div>
+        <div class="field">
+          <label>Vehicle Type</label>
+          <select id="vehicle" onchange="sync()">
+            <option value="bike">Bike (up to 2/bike, fuel shared)</option>
+            <option value="car">Car (up to 5/car, fuel + toll shared)</option>
+            <option value="other">Other (no split controls)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Title</label>
+          <input id="title" placeholder="Mahadev Ka Bulawa" oninput="sync()" />
+        </div>
+        <div class="field">
+          <label>Subtitle</label>
+          <input id="subtitle" placeholder="Kalyan · Ujjain · Omkareshwar · 25–28 Dec 2026" oninput="sync()" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Bike / Car Name (display label)</label>
+          <input id="bike" placeholder="Tata Nexon Petrol (4 pax)" oninput="sync()" />
+        </div>
+        <div class="field">
+          <label>Persons (1–20)</label>
+          <input type="number" id="persons" min="1" max="20" value="1" oninput="sync()" />
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="field">
+          <label>Start Date</label>
+          <input type="date" id="startDate" oninput="onStartDateChange()" />
+        </div>
+        <div class="field">
+          <label>End Date</label>
+          <input type="date" id="endDate" oninput="sync()" />
+        </div>
+        <div class="field">
+          <label>Dates Fallback Label (optional)</label>
+          <input id="datesText" placeholder="e.g. Oct 2026" oninput="sync()" />
+        </div>
+        <div class="field">
+          <label>Season</label>
+          <input id="season" placeholder="Winter · 25–28 Dec 2026" oninput="sync()" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Cover Image (path like <code>images/mp_jyotirling.jpg</code>, URL, or upload)</label>
+        <div style="display:flex; gap:0.5rem; align-items:center;">
+          <input id="imagePath" placeholder="images/mp_jyotirling.jpg (leave blank for gradient)" oninput="onImagePathInput()" />
+          <label class="file-btn" style="white-space:nowrap;">
+            📤 Upload
+            <input type="file" id="imageFileInput" accept="image/*" style="display:none" onchange="handleImageUpload(event)" />
+          </label>
+          <button type="button" class="danger" id="clearImgBtn" style="display:none; padding:0.45rem 0.65rem;" onclick="clearImage()" title="Clear image">✕</button>
+        </div>
+        <div id="imagePreviewBox" style="display:none; margin-top:0.5rem; height:90px; border-radius:8px; border:1px solid var(--border); position:relative; overflow:hidden; align-items:flex-end; padding:0.5rem 0.75rem;">
+          <span id="imagePreviewLabel" style="font-size:0.75rem; color:#fff; background:rgba(0,0,0,.55); padding:2px 8px; border-radius:999px;"></span>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label>Theme Colors (3 gradient stops)</label>
+          <div class="grid-3">
+            <input type="color" id="color0" value="#f4b942" oninput="sync()" />
+            <input type="color" id="color1" value="#e87532" oninput="sync()" />
+            <input type="color" id="color2" value="#8c3b2f" oninput="sync()" />
+          </div>
+          <div id="gradientPreview" class="gradient-bar"></div>
+        </div>
+        <div class="field">
+          <label>Created At (ISO timestamp)</label>
+          <input id="createdAt" placeholder="YYYY-MM-DDTHH:mm:ss+05:30" oninput="sync()" />
+        </div>
+        <div class="field">
+          <label>Updated At (auto-updates on Save / Download)</label>
+          <input id="updatedAt" placeholder="YYYY-MM-DDTHH:mm:ss+05:30" oninput="sync()" />
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>
+        <span>Map Waypoints</span>
+        <button type="button" onclick="addMapPoint()">+ Add Stop</button>
+      </h2>
+      <div id="mapList"></div>
+    </section>
+
+    <section>
+      <h2>
+        <span>Day-by-Day Itinerary</span>
+        <button type="button" onclick="addDay()">+ Add Day</button>
+      </h2>
+      <div id="daysList"></div>
+    </section>
+
+    <section>
+      <h2>
+        <span>Budget Breakdown</span>
+        <button type="button" onclick="addBudget()">+ Add Category</button>
+      </h2>
+      <div id="budgetList"></div>
+      <div class="field" style="margin-top:0.75rem;">
+        <label>Budget Note</label>
+        <input id="budgetNote" placeholder="Fuel and tolls are entered for the whole car and split by the number of persons." oninput="sync()" />
+      </div>
+    </section>
+
+    <section>
+      <h2>
+        <span>Packing & Gear Lists</span>
+        <button type="button" onclick="addGearGroup()">+ Add Gear Group</button>
+      </h2>
+      <div id="gearList"></div>
+    </section>
+  </div>
+
+  <div class="preview-pane">
+    <section style="flex:1; display:flex; flex-direction:column; margin-bottom:0;">
+      <h2>
+        <span id="previewFilename">trips/hampi.json</span>
+        <div style="display:flex; gap:0.4rem;">
+          <button type="button" onclick="copyJson()">📋 Copy</button>
+          <button type="button" class="primary" onclick="downloadJson()">⬇️ Download</button>
+        </div>
+      </h2>
+      <pre id="jsonOutput"></pre>
+    </section>
+  </div>
+</div>
+
 <script>
-var app=document.getElementById("app"),T=[],activeMap=null;
-var e=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-var inr=function(n){return "₹"+n.toLocaleString("en-IN")};
-var kk=function(n){return n>=1000?+(n/1000).toFixed(1)+"k":String(n)};
-var money=function(a,b){return a===b?inr(a):inr(a)+"–"+inr(b)};
-var short=function(a,b){return a===b?"₹"+kk(a):"₹"+kk(a)+"–"+kk(b)};
-
-var parseLocalDate=function(str){
-  if(!str)return null;
-  var d=new Date(/^\d{4}-\d{2}-\d{2}$/.test(str)?str+"T00:00:00":str);
-  return isNaN(d.getTime())?null:d;
-};
-
-var fmtDate=function(iso,withTime){
-  var d=parseLocalDate(iso);
-  if(!d)return "";
-  var opts={day:"numeric",month:"short",year:"numeric"};
-  if(withTime){opts.hour="numeric";opts.minute="2-digit"}
-  return d.toLocaleDateString("en-IN",opts);
-};
-
-var getTripDates=function(t){
-  var start=parseLocalDate(t.start_date);
-  var end=parseLocalDate(t.end_date);
-  var numDays=(t.days||[]).length||1;
-
-  if(start&&!end){
-    end=new Date(start);
-    end.setDate(start.getDate()+numDays-1);
-  }
-  if(!start)return{startStr:"",endStr:"",rangeStr:t.dates||""};
-
-  var startStr=start.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
-  if(!end||start.getTime()===end.getTime()){
-    return{startStr:startStr,endStr:startStr,rangeStr:startStr};
+  function localIsoNow() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2, "0");
+    const tzOffset = -d.getTimezoneOffset();
+    const sign = tzOffset >= 0 ? "+" : "-";
+    const tzH = pad(Math.floor(Math.abs(tzOffset) / 60));
+    const tzM = pad(Math.abs(tzOffset) % 60);
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}${sign}${tzH}:${tzM}`;
   }
 
-  var endStr=end.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
-  var sShortOpts={day:"numeric",month:"short"};
-  if(start.getFullYear()!==end.getFullYear())sShortOpts.year="numeric";
-  var rangeStr=start.toLocaleDateString("en-IN",sShortOpts)+" – "+endStr;
-
-  return{startStr:startStr,endStr:endStr,rangeStr:rangeStr};
-};
-
-var cardBg=function(t,deg){
-  if(t.image){
-    var safeUrl=String(t.image).replace(/"/g,"%22").replace(/\)/g,"%29");
-    return 'linear-gradient(180deg,rgba(10,15,12,.58) 0%,rgba(10,15,12,.92) 100%),url("'+safeUrl+'") center/cover no-repeat';
+  function addDaysToIso(isoDate, offsetDays) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return "";
+    const d = new Date(isoDate + "T00:00:00");
+    if (isNaN(d.getTime())) return "";
+    d.setDate(d.getDate() + offsetDays);
+    const pad = n => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   }
-  return 'linear-gradient('+(deg||160)+'deg,'+(t.colors||["#285348","#d36b3f"]).join(",")+')';
-};
 
-var PAL=["#d9552b","#f2a03d","#8a2f4a","#6b7a8f","#3f9d8a"];
-var DUN='<svg class="dunes" viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C120 20 220 100 360 60 C500 20 620 90 800 40 L800 120 L0 120Z" fill="#a9433f" opacity=".55"/><path d="M0 95 C140 55 260 115 420 85 C560 60 680 110 800 80 L800 120 L0 120Z" fill="#5b2a45"/></svg>';
+  function normalizeCompleted(val) {
+    const v = String(val ?? "").trim().toLowerCase();
+    return (v === "yes" || v === "true" || v === "completed") ? "Yes" : "No";
+  }
 
-// Bike: fuel is shared, up to 2 people per bike.
-// Car: fuel and toll are shared, up to 5 people per car.
-// Stay, food and other costs are per person and do not change.
-function isBike(t){
-  return String(t.vehicle||"bike").trim().toLowerCase()==="bike";
-}
-function isCar(t){
-  return String(t.vehicle||"").trim().toLowerCase()==="car";
-}
-function ridersOf(t){
-  if(!isBike(t)&&!isCar(t))return 1;
-  var n=Math.floor(Number(t.riders||t.persons)||1);
-  return Math.min(20,Math.max(1,n));
-}
-function budgetOf(t){
-  var n=ridersOf(t),car=isCar(t),count=Math.ceil(n/(car?5:2));
-  var word=(car?"car":"bike")+(count===1?"":"s");
-  var shared=car?/fuel|toll/i:/fuel/i;
-  return (t.budget||[]).map(function(b){
-    if(n>1 && shared.test(b.label)){
-      return {label:b.label+" ("+count+" "+word+" shared by "+n+")", min:Math.round(b.min*count/n), max:Math.round(b.max*count/n)};
-    }
-    return b;
+  function createFreshTemplate() {
+    const now = localIsoNow();
+    return {
+      id: "hampi",
+      title: "Hampi weekend ride",
+      subtitle: "Bengaluru → Hampi",
+      image: "",
+      created_at: now,
+      updated_at: now,
+      start_date: "",
+      end_date: "",
+      dates: "",
+      completed: "No",
+      emoji: "🛕",
+      colors: ["#f6c667", "#d98c3a", "#6b3a2a"],
+      season: "Best Oct to Feb",
+      bike: "Motorcycle",
+      vehicle: "bike",
+      persons: 1,
+      map: [
+        { name: "Bengaluru", lat: 12.97, lng: 77.59, leg: "out", minor: false },
+        { name: "Hampi", lat: 15.34, lng: 76.46, leg: "out", minor: false }
+      ],
+      days: [
+        {
+          date: "",
+          title: "Bengaluru → Hampi",
+          route: "NH 48 · Chitradurga · Hospet",
+          km: 340,
+          hours: 7,
+          stay_cost: 900,
+          spend: "",
+          stay: "Hotel near Hampi Bazaar",
+          tips: ["Start early"],
+          spots: ["Virupaksha Temple", "Hemakuta Hill sunset"]
+        }
+      ],
+      budget: [
+        { label: "Fuel", min: 700, max: 900 },
+        { label: "Stay", min: 900, max: 1500 }
+      ],
+      budget_note: "Estimates per rider.",
+      gear: [
+        { title: "Documents", items: ["Licence", "RC", "Insurance"] }
+      ]
+    };
+  }
+
+  let state = createFreshTemplate();
+  let isNewDraft = true;
+  let pendingImage = null;
+
+  window.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("ghOwner").value = localStorage.getItem("ghOwner") || "";
+    document.getElementById("ghRepo").value = localStorage.getItem("ghRepo") || "";
+    document.getElementById("ghToken").value = localStorage.getItem("ghToken") || "";
+    renderForm();
+    refreshTripList();
   });
-}
 
-// Redraws only the spend figures, so the map and scroll position stay put
-function drawBudget(t){
-  var s=sum(t),B=budgetOf(t),n=ridersOf(t),per=n>1?" per person":"";
-  document.getElementById("spend").textContent=short(s.lo,s.hi);
-  document.getElementById("spendLabel").textContent="estimated spend"+(n>1?" per person · "+n+" riders":"");
-  var control=isBike(t)||isCar(t)?'<div class="riders"><span>Number of persons</span><button type="button" id="less" aria-label="Remove a person">−</button><b aria-live="polite">'+n+'</b><button type="button" id="more" aria-label="Add a person">+</button></div>':'';
-  document.getElementById("budgetBox").innerHTML=control+'<div class="seg">'+B.map(function(b,i){return '<i style="width:'+(b.max/(s.hi||1)*100)+'%;background:'+PAL[i%PAL.length]+'"></i>'}).join("")+'</div>'+B.map(function(b,i){return '<div class="row"><span><span style="color:'+PAL[i%PAL.length]+'">●</span> '+e(b.label)+'</span><span>'+money(b.min,b.max)+'</span></div>'}).join("")+'<div class="big">'+money(s.lo,s.hi)+'</div><div style="color:var(--muted);font-size:.9rem">About '+money(Math.round(s.lo/s.n),Math.round(s.hi/s.n))+' per day'+per+'. '+e(t.budget_note||"")+'</div>';
-  if(!isBike(t)&&!isCar(t))return;
-  var change=function(step,id){
-    t.riders=Math.min(20,Math.max(1,n+step));
-    drawBudget(t);
-    document.getElementById(id).focus();
-  };
-  document.getElementById("less").onclick=function(){change(-1,"less")};
-  document.getElementById("more").onclick=function(){change(1,"more")};
-}
-
-function sum(t){
-  var km=0,lo=0,hi=0;
-  (t.days||[]).forEach(function(d){km+=d.km||0});
-  budgetOf(t).forEach(function(b){lo+=b.min;hi+=b.max});
-  var n=(t.days||[]).length||1;
-  var s=parseLocalDate(t.start_date),en=parseLocalDate(t.end_date);
-  if(!(t.days&&t.days.length)&&s&&en&&en>=s){
-    n=Math.round((en-s)/86400000)+1;
-  }
-  return{km:km,lo:lo,hi:hi,n:n};
-}
-
-function initLeafletMap(P, accentColor){
-  if(activeMap){activeMap.remove();activeMap=null}
-  var el=document.getElementById("routeMap");
-  if(!el||!window.L)return;
-
-  var isDark=document.documentElement.getAttribute("data-theme")==="dark"||
-    (!document.documentElement.getAttribute("data-theme")&&window.matchMedia("(prefers-color-scheme: dark)").matches);
-
-  var map=L.map(el,{scrollWheelZoom:false});
-  activeMap=map;
-
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-    maxZoom:18
-  }).addTo(map);
-
-  if(isDark){
-    var pane=map.getPane("tilePane");
-    if(pane)pane.style.filter="invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%)";
+  function saveCreds() {
+    localStorage.setItem("ghOwner", document.getElementById("ghOwner").value.trim());
+    localStorage.setItem("ghRepo", document.getElementById("ghRepo").value.trim());
+    localStorage.setItem("ghToken", document.getElementById("ghToken").value.trim());
   }
 
-  var bounds=[];
-  for(var i=1;i<P.length;i++){
-    var q=P[i-1],p=P[i];
-    var isBack=p.leg==="back";
-    L.polyline([[q.lat,q.lng],[p.lat,p.lng]],{
-      color:isBack?"#8a2f4a":accentColor,
-      weight:isBack?3.5:4.5,
-      dashArray:isBack?"8, 8":null,
-      opacity:0.95
-    }).addTo(map);
+  function handleImageUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+    const safeId = (document.getElementById("tripId").value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "")) || "trip";
+    const targetPath = `images/${safeId}.${ext}`;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = reader.result;
+      const base64 = dataUrl.split(",")[1];
+      pendingImage = { path: targetPath, base64, dataUrl };
+      document.getElementById("imagePath").value = targetPath;
+      state.image = targetPath;
+      updateImagePreview();
+      sync(false);
+    };
+    reader.readAsDataURL(file);
   }
 
-  var seen={};
-  P.forEach(function(p){
-    bounds.push([p.lat,p.lng]);
-    if(!seen[p.name]){
-      seen[p.name]=1;
-      var marker=L.circleMarker([p.lat,p.lng],{
-        radius:p.minor?5:8,
-        fillColor:accentColor,
-        color:"#ffffff",
-        weight:2.5,
-        fillOpacity:1
-      }).addTo(map);
-      if(!p.minor){
-        marker.bindTooltip(e(p.name),{
-          permanent:true,
-          direction:"right",
-          offset:[10,0],
-          className:"map-lbl"
+  function onImagePathInput() {
+    pendingImage = null;
+    document.getElementById("imageFileInput").value = "";
+    sync();
+    updateImagePreview();
+  }
+
+  function clearImage() {
+    pendingImage = null;
+    state.image = "";
+    document.getElementById("imagePath").value = "";
+    document.getElementById("imageFileInput").value = "";
+    updateImagePreview();
+    sync(false);
+  }
+
+  function updateImagePreview() {
+    const box = document.getElementById("imagePreviewBox");
+    const label = document.getElementById("imagePreviewLabel");
+    const clearBtn = document.getElementById("clearImgBtn");
+    const val = document.getElementById("imagePath").value.trim();
+
+    if (!val && !pendingImage) {
+      box.style.display = "none";
+      clearBtn.style.display = "none";
+      return;
+    }
+
+    const src = pendingImage ? pendingImage.dataUrl : val;
+    const safeSrc = src.replace(/"/g, "%22").replace(/\)/g, "%29");
+    box.style.display = "flex";
+    clearBtn.style.display = "inline-block";
+    box.style.background = `linear-gradient(180deg, rgba(10,15,12,.58) 0%, rgba(10,15,12,.92) 100%), url("${safeSrc}") center/cover no-repeat`;
+    label.textContent = pendingImage
+      ? `Ready to upload → ${pendingImage.path} (will commit on Save to GitHub)`
+      : `Preview: ${val}`;
+  }
+
+  async function refreshTripList() {
+    const select = document.getElementById("repoTripSelect");
+    const owner = document.getElementById("ghOwner").value.trim();
+    const repo = document.getElementById("ghRepo").value.trim();
+    const token = document.getElementById("ghToken").value.trim();
+
+    let list = [];
+    try {
+      if (owner && repo) {
+        const headers = { "Accept": "application/vnd.github+json" };
+        if (token) headers["Authorization"] = `Bearer ${token}`;
+        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/trips/trips.json`, { headers });
+        if (res.ok) {
+          const data = await res.json();
+          list = JSON.parse(decodeURIComponent(escape(atob(data.content))));
+        }
+      }
+      if (!list.length) {
+        const res = await fetch(`trips/trips.json?t=${Date.now()}`);
+        if (res.ok) list = await res.json();
+      }
+    } catch (e) {
+      console.warn("Could not auto-fetch trips.json:", e);
+    }
+
+    const options = [`<option value="">-- Edit Existing Trip --</option>`];
+    list.forEach(f => options.push(`<option value="${esc(f)}">${esc(f)}</option>`));
+    if (!list.includes("_template.json")) {
+      options.push(`<option value="_template.json">_template.json</option>`);
+    }
+    select.innerHTML = options.join("");
+  }
+
+  async function loadTripFromRepo(filename) {
+    if (!filename) return;
+    const owner = document.getElementById("ghOwner").value.trim();
+    const repo = document.getElementById("ghRepo").value.trim();
+    const token = document.getElementById("ghToken").value.trim();
+
+    try {
+      let parsed = null;
+      if (owner && repo) {
+        const headers = { "Accept": "application/vnd.github+json" };
+        if (token) headers["Authorization"] = `Bearer ${token}`;
+        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/trips/${filename}`, { headers });
+        if (res.ok) {
+          const data = await res.json();
+          parsed = JSON.parse(decodeURIComponent(escape(atob(data.content))));
+        }
+      }
+      if (!parsed) {
+        const res = await fetch(`trips/${filename}?t=${Date.now()}`);
+        if (!res.ok) throw new Error(`Could not load trips/${filename}`);
+        parsed = await res.json();
+      }
+
+      applyLoadedTrip(parsed, filename === "_template.json");
+    } catch (err) {
+      alert("Error loading trip: " + err.message);
+    }
+  }
+
+  function applyLoadedTrip(parsed, treatAsNew = false) {
+    const now = localIsoNow();
+    isNewDraft = treatAsNew;
+    pendingImage = null;
+    document.getElementById("imageFileInput").value = "";
+    state = {
+      ...parsed,
+      completed: normalizeCompleted(parsed.completed ?? parsed.status),
+      vehicle: String(parsed.vehicle || "bike").trim().toLowerCase(),
+      persons: Math.min(20, Math.max(1, Math.floor(Number(parsed.persons || parsed.riders) || 1))),
+      created_at: treatAsNew ? now : (parsed.created_at || now),
+      updated_at: treatAsNew ? now : (parsed.updated_at || parsed.created_at || now),
+      start_date: parsed.start_date || "",
+      end_date: parsed.end_date || "",
+      dates: parsed.dates || "",
+      image: parsed.image || "",
+      map: (parsed.map || []).map(m => ({ minor: false, ...m })),
+      days: (parsed.days || []).map(d => ({ date: "", hours: "", stay_cost: "", spend: "", stay: "", tips: [], spots: [], ...d }))
+    };
+    renderForm();
+  }
+
+  function onStartDateChange() {
+    const startVal = document.getElementById("startDate").value;
+    const endEl = document.getElementById("endDate");
+    if (startVal && (!endEl.value || endEl.value < startVal)) {
+      const span = Math.max(0, (state.days || []).length - 1);
+      endEl.value = addDaysToIso(startVal, span);
+    }
+    sync();
+  }
+
+  function stampBeforeSave() {
+    const now = localIsoNow();
+    if (isNewDraft || !state.created_at) {
+      state.created_at = now;
+    }
+    state.updated_at = now;
+    isNewDraft = false;
+    document.getElementById("createdAt").value = state.created_at;
+    document.getElementById("updatedAt").value = state.updated_at;
+    sync(false);
+  }
+
+  function renderForm() {
+    document.getElementById("tripId").value = state.id || "";
+    document.getElementById("tripCompleted").value = normalizeCompleted(state.completed);
+    document.getElementById("title").value = state.title || "";
+    document.getElementById("subtitle").value = state.subtitle || "";
+    document.getElementById("startDate").value = state.start_date || "";
+    document.getElementById("endDate").value = state.end_date || "";
+    document.getElementById("datesText").value = state.dates || "";
+    document.getElementById("imagePath").value = state.image || "";
+    document.getElementById("emoji").value = state.emoji || "";
+    document.getElementById("season").value = state.season || "";
+    document.getElementById("vehicle").value = ["bike", "car", "other"].includes(state.vehicle) ? state.vehicle : "bike";
+    document.getElementById("bike").value = state.bike || "";
+    document.getElementById("persons").value = Math.min(20, Math.max(1, Math.floor(Number(state.persons) || 1)));
+    document.getElementById("color0").value = state.colors?.[0] || "#f4b942";
+    document.getElementById("color1").value = state.colors?.[1] || "#e87532";
+    document.getElementById("color2").value = state.colors?.[2] || "#8c3b2f";
+    document.getElementById("createdAt").value = state.created_at || "";
+    document.getElementById("updatedAt").value = state.updated_at || "";
+    document.getElementById("budgetNote").value = state.budget_note || "";
+
+    updateImagePreview();
+
+    document.getElementById("mapList").innerHTML = state.map.map((m, i) => `
+      <div class="item-card">
+        <div class="item-header">
+          <span>Stop #${i + 1}</span>
+          <button type="button" class="danger" onclick="removeMap(${i})">Remove</button>
+        </div>
+        <div class="grid-4">
+          <div class="field">
+            <label>Place Name</label>
+            <input value="${esc(m.name)}" oninput="state.map[${i}].name=this.value; sync(false)" />
+          </div>
+          <div class="field">
+            <label>Latitude</label>
+            <input type="number" step="any" value="${m.lat}" oninput="state.map[${i}].lat=parseFloat(this.value)||0; sync(false)" />
+          </div>
+          <div class="field">
+            <label>Longitude</label>
+            <input type="number" step="any" value="${m.lng}" oninput="state.map[${i}].lng=parseFloat(this.value)||0; sync(false)" />
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Leg</label>
+              <select onchange="state.map[${i}].leg=this.value; sync(false)">
+                <option value="out" ${m.leg === "out" ? "selected" : ""}>out</option>
+                <option value="back" ${m.leg === "back" ? "selected" : ""}>back</option>
+              </select>
+            </div>
+            <div class="checkbox-row">
+              <input type="checkbox" id="minor_${i}" ${m.minor ? "checked" : ""} onchange="state.map[${i}].minor=this.checked; sync(false)" />
+              <label for="minor_${i}" style="margin:0">Minor</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    document.getElementById("daysList").innerHTML = state.days.map((d, i) => `
+      <div class="item-card">
+        <div class="item-header">
+          <span>Day ${i + 1}</span>
+          <button type="button" class="danger" onclick="removeDay(${i})">Remove</button>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Day Date (optional)</label>
+            <input type="date" value="${esc(d.date || "")}" oninput="state.days[${i}].date=this.value; sync(false)" />
+          </div>
+          <div class="field">
+            <label>Day Title</label>
+            <input value="${esc(d.title)}" oninput="state.days[${i}].title=this.value; sync(false)" />
+          </div>
+          <div class="field">
+            <label>Route</label>
+            <input value="${esc(d.route)}" oninput="state.days[${i}].route=this.value; sync(false)" />
+          </div>
+        </div>
+        <div class="grid-4">
+          <div class="field">
+            <label>Distance (km)</label>
+            <input type="number" value="${d.km ?? 0}" oninput="state.days[${i}].km=Number(this.value)||0; sync(false)" />
+          </div>
+          <div class="field">
+            <label>Hours (optional)</label>
+            <input type="number" step="any" value="${d.hours ?? ""}" oninput="state.days[${i}].hours=this.value===''?'':Number(this.value); sync(false)" />
+          </div>
+          <div class="field">
+            <label>Stay Cost (optional)</label>
+            <input type="number" value="${d.stay_cost ?? ""}" oninput="state.days[${i}].stay_cost=this.value===''?'':Number(this.value); sync(false)" />
+          </div>
+          <div class="field">
+            <label>Total Day Spend (optional)</label>
+            <input type="number" value="${d.spend ?? ""}" oninput="state.days[${i}].spend=this.value===''?'':Number(this.value); sync(false)" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Stay Location / Hotel</label>
+          <input value="${esc(d.stay || "")}" oninput="state.days[${i}].stay=this.value; sync(false)" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Tips (one per line)</label>
+            <textarea oninput="state.days[${i}].tips=lines(this.value); sync(false)">${(d.tips || []).join("\n")}</textarea>
+          </div>
+          <div class="field">
+            <label>Spots / Notes (one per line)</label>
+            <textarea oninput="state.days[${i}].spots=lines(this.value); sync(false)">${(d.spots || []).join("\n")}</textarea>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    document.getElementById("budgetList").innerHTML = state.budget.map((b, i) => `
+      <div class="grid-4" style="align-items:end; margin-bottom:0.5rem;">
+        <div class="field" style="margin:0">
+          <label>Category</label>
+          <input value="${esc(b.label)}" oninput="state.budget[${i}].label=this.value; sync(false)" />
+        </div>
+        <div class="field" style="margin:0">
+          <label>Min (₹)</label>
+          <input type="number" value="${b.min}" oninput="state.budget[${i}].min=Number(this.value)||0; sync(false)" />
+        </div>
+        <div class="field" style="margin:0">
+          <label>Max (₹)</label>
+          <input type="number" value="${b.max}" oninput="state.budget[${i}].max=Number(this.value)||0; sync(false)" />
+        </div>
+        <div>
+          <button type="button" class="danger" onclick="removeBudget(${i})">Remove</button>
+        </div>
+      </div>
+    `).join("");
+
+    document.getElementById("gearList").innerHTML = state.gear.map((g, i) => `
+      <div class="item-card">
+        <div class="item-header">
+          <span>Gear Group #${i + 1}</span>
+          <button type="button" class="danger" onclick="removeGear(${i})">Remove</button>
+        </div>
+        <div class="field">
+          <label>Group Title (e.g. 📄 Vehicle documents)</label>
+          <input value="${esc(g.title)}" oninput="state.gear[${i}].title=this.value; sync(false)" />
+        </div>
+        <div class="field" style="margin:0">
+          <label>Items (one per line)</label>
+          <textarea oninput="state.gear[${i}].items=lines(this.value); sync(false)">${(g.items || []).join("\n")}</textarea>
+        </div>
+      </div>
+    `).join("");
+
+    sync(false);
+  }
+
+  function sync(fromTopInputs = true) {
+    if (fromTopInputs) {
+      state.id = document.getElementById("tripId").value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
+      state.completed = document.getElementById("tripCompleted").value;
+      state.title = document.getElementById("title").value;
+      state.subtitle = document.getElementById("subtitle").value;
+      state.start_date = document.getElementById("startDate").value;
+      state.end_date = document.getElementById("endDate").value;
+      state.dates = document.getElementById("datesText").value.trim();
+      state.image = document.getElementById("imagePath").value.trim();
+      state.emoji = document.getElementById("emoji").value;
+      state.season = document.getElementById("season").value;
+      state.vehicle = document.getElementById("vehicle").value;
+      state.bike = document.getElementById("bike").value;
+      state.persons = Math.min(20, Math.max(1, Math.floor(Number(document.getElementById("persons").value) || 1)));
+      state.colors = [
+        document.getElementById("color0").value,
+        document.getElementById("color1").value,
+        document.getElementById("color2").value
+      ];
+      state.created_at = document.getElementById("createdAt").value.trim();
+      state.updated_at = document.getElementById("updatedAt").value.trim();
+      state.budget_note = document.getElementById("budgetNote").value;
+    }
+
+    document.getElementById("gradientPreview").style.background =
+      `linear-gradient(90deg, ${state.colors[0]}, ${state.colors[1]}, ${state.colors[2]})`;
+
+    const clean = buildCleanJson();
+    const filename = `${clean.id || "trip"}.json`;
+    document.getElementById("previewFilename").textContent = `trips/${filename}`;
+    document.getElementById("jsonOutput").textContent = JSON.stringify(clean, null, 2);
+  }
+
+  function buildCleanJson() {
+    const out = {
+      id: state.id || "untitled",
+      title: state.title,
+      subtitle: state.subtitle
+    };
+    if (state.image) out.image = state.image;
+    if (state.created_at) out.created_at = state.created_at;
+    if (state.updated_at) out.updated_at = state.updated_at;
+    if (state.start_date) out.start_date = state.start_date;
+    if (state.end_date) out.end_date = state.end_date;
+    if (state.dates) out.dates = state.dates;
+
+    out.completed = normalizeCompleted(state.completed);
+    out.emoji = state.emoji;
+    out.colors = state.colors;
+    out.season = state.season;
+    out.bike = state.bike;
+    out.vehicle = state.vehicle || "bike";
+    if (state.vehicle === "bike" || state.vehicle === "car") {
+      out.persons = Math.min(20, Math.max(1, Math.floor(Number(state.persons) || 1)));
+    }
+    out.map = state.map.map(m => {
+      const obj = { name: m.name, lat: m.lat, lng: m.lng, leg: m.leg };
+      if (m.minor) obj.minor = true;
+      return obj;
+    });
+    out.days = state.days.map(d => {
+      const day = {};
+      if (d.date) day.date = d.date;
+      day.title = d.title;
+      day.route = d.route;
+      day.km = d.km;
+      if (d.hours !== "" && d.hours !== undefined && !isNaN(d.hours)) day.hours = d.hours;
+      if (d.stay_cost !== "" && d.stay_cost !== undefined && !isNaN(d.stay_cost)) day.stay_cost = d.stay_cost;
+      if (d.spend !== "" && d.spend !== undefined && !isNaN(d.spend)) day.spend = d.spend;
+      if (d.stay) day.stay = d.stay;
+      if (d.tips && d.tips.length) day.tips = d.tips;
+      if (d.spots && d.spots.length) day.spots = d.spots;
+      return day;
+    });
+    out.budget = state.budget.map(b => ({ label: b.label, min: b.min, max: b.max }));
+    out.budget_note = state.budget_note;
+    out.gear = state.gear.map(g => ({ title: g.title, items: g.items || [] }));
+    return out;
+  }
+
+  function addMapPoint() { state.map.push({ name: "", lat: 0, lng: 0, leg: "out", minor: false }); renderForm(); }
+  function removeMap(i) { state.map.splice(i, 1); renderForm(); }
+  function addDay() { state.days.push({ date: "", title: "", route: "", km: 0, hours: "", stay_cost: "", spend: "", stay: "", tips: [], spots: [] }); renderForm(); }
+  function removeDay(i) { state.days.splice(i, 1); renderForm(); }
+  function addBudget() { state.budget.push({ label: "", min: 0, max: 0 }); renderForm(); }
+  function removeBudget(i) { state.budget.splice(i, 1); renderForm(); }
+  function addGearGroup() { state.gear.push({ title: "", items: [] }); renderForm(); }
+  function removeGear(i) { state.gear.splice(i, 1); renderForm(); }
+
+  function lines(val) { return val.split("\n").map(s => s.trim()).filter(Boolean); }
+  function esc(str) { return String(str ?? "").replace(/"/g, "&quot;"); }
+
+  function loadExistingFile(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        applyLoadedTrip(JSON.parse(reader.result), false);
+      } catch (err) {
+        alert("Invalid JSON file: " + err.message);
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function loadTemplate() {
+    if (!confirm("Start a blank new trip from template?")) return;
+    document.getElementById("repoTripSelect").value = "";
+    pendingImage = null;
+    document.getElementById("imageFileInput").value = "";
+    state = createFreshTemplate();
+    isNewDraft = true;
+    renderForm();
+  }
+
+  async function saveToGitHub() {
+    const owner = document.getElementById("ghOwner").value.trim();
+    const repo = document.getElementById("ghRepo").value.trim();
+    const token = document.getElementById("ghToken").value.trim();
+
+    if (!owner || !repo || !token) {
+      alert("Enter your GitHub Username, Repo Name, and Personal Access Token in the top bar.");
+      return;
+    }
+
+    saveCreds();
+    stampBeforeSave();
+
+    const clean = buildCleanJson();
+    if (!clean.id) {
+      alert("Please enter a valid Trip ID first.");
+      return;
+    }
+    const filename = `${clean.id}.json`;
+    const btn = document.getElementById("saveBtn");
+    btn.disabled = true;
+    btn.textContent = "⏳ Saving...";
+
+    const apiBase = `https://api.github.com/repos/${owner}/${repo}`;
+    const headers = {
+      "Authorization": `Bearer ${token}`,
+      "Accept": "application/vnd.github+json",
+      "Content-Type": "application/json"
+    };
+
+    try {
+      const repoRes = await fetch(apiBase, { headers });
+      if (!repoRes.ok) throw new Error("Could not access repository. Check username, repo, and token.");
+      const { default_branch } = await repoRes.json();
+
+      const refRes = await fetch(`${apiBase}/git/ref/heads/${default_branch}`, { headers });
+      const refData = await refRes.json();
+      const latestCommitSha = refData.object.sha;
+
+      const commitRes = await fetch(`${apiBase}/git/commits/${latestCommitSha}`, { headers });
+      const commitData = await commitRes.json();
+      const baseTreeSha = commitData.tree.sha;
+
+      const treeEntries = [
+        {
+          path: `trips/${filename}`,
+          mode: "100644",
+          type: "blob",
+          content: JSON.stringify(clean, null, 2) + "\n"
+        }
+      ];
+
+      if (pendingImage) {
+        const blobRes = await fetch(`${apiBase}/git/blobs`, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            content: pendingImage.base64,
+            encoding: "base64"
+          })
+        });
+        if (!blobRes.ok) throw new Error("Failed to upload image blob to GitHub.");
+        const blobData = await blobRes.json();
+        treeEntries.push({
+          path: pendingImage.path,
+          mode: "100644",
+          type: "blob",
+          sha: blobData.sha
         });
       }
-    }
-  });
 
-  if(bounds.length)map.fitBounds(bounds,{padding:[35,45]});
-}
-
-var isTripCompleted=function(t){
-  var v=String(t.completed||"").trim().toLowerCase();
-  return v==="yes"||v==="true";
-};
-
-function home(){
-  if(activeMap){activeMap.remove();activeMap=null}
-  document.documentElement.style.removeProperty("--accent");document.title="Our road trips";
-  var today=new Date().setHours(0,0,0,0);
-  var sorted=T.slice().sort(function(a,b){
-    var da=parseLocalDate(a.start_date);
-    var db=parseLocalDate(b.start_date);
-    if(da&&db){
-      var diffA=Math.abs(da-today);
-      var diffB=Math.abs(db-today);
-      if(diffA!==diffB)return diffA-diffB;
-      return db-da;
-    }
-    if(da)return -1;
-    if(db)return 1;
-    return 0;
-  });
-  var pending=sorted.filter(function(t){return !isTripCompleted(t)});
-  var completed=sorted.filter(function(t){return isTripCompleted(t)});
-  var renderCards=function(list){
-    return list.map(function(t){
-      var s=sum(t),td=getTripDates(t);
-      return '<a class="tc'+(t.image?' has-img':'')+'" href="#'+e(t.id)+'" style="background:'+e(cardBg(t,160))+'"><div class="em">'+e(t.emoji)+'</div><h3>'+e(t.title)+'</h3><p>'+e(t.subtitle)+'</p><div class="pills">'+(td.startStr?'<span>📅 '+e(td.startStr)+'</span>':'')+'<span>'+s.n+(s.n===1?' day':' days')+'</span><span>'+s.km.toLocaleString("en-IN")+' km</span><span>'+short(s.lo,s.hi)+(ridersOf(t)>1?' per person':'')+'</span></div></a>';
-    }).join("");
-  };
-  var sections="";
-  if(pending.length){
-    sections+='<h2>Pending ('+pending.length+')</h2><section class="tcs">'+renderCards(pending)+'</section>';
-  }
-  if(completed.length){
-    sections+='<h2>Completed ('+completed.length+')</h2><section class="tcs">'+renderCards(completed)+'</section>';
-  }
-  app.innerHTML='<header class="hero"><div class="sun"></div><div class="in"><div class="eyebrow">Trip planner</div><h1>Our road trips</h1><div class="tag"><span>'+pending.length+' pending · '+completed.length+' completed</span><span>Tap a trip to open it</span><a class="btn btn-sm" href="admin.html">+ Add new trip</a></div></div>'+DUN+'</header><main class="wrap">'+sections+'</main>';
-}
-
-function trip(t){
-  var s=sum(t),c=t.colors||["#285348","#d36b3f"],days=t.days||[],mx=Math.max.apply(null,days.map(function(d){return d.km||0}).concat([1]));
-  var td=getTripDates(t);
-  var tripStart=parseLocalDate(t.start_date);
-  var created=fmtDate(t.created_at),updated=fmtDate(t.updated_at);
-  var isEdited=t.created_at&&t.updated_at&&t.created_at!==t.updated_at;
-  document.documentElement.style.setProperty("--accent",c[1]);document.title=t.title;
-
-  var tags=[
-    '<span>'+(isTripCompleted(t)?'✅ Completed':'⏳ Pending')+'</span>'
-  ];
-  if(td.rangeStr)tags.push('<span>📅 '+e(td.rangeStr)+'</span>');
-  if(t.season)tags.push('<span>'+e(t.season)+'</span>');
-  if(isEdited&&updated)tags.push('<span>✏️ Updated '+e(updated)+'</span>');
-  else if(created)tags.push('<span>🗓️ Added '+e(created)+'</span>');
-
-  var h='<header class="hero" style="background:'+e(cardBg(t,175))+'"><div class="sun"></div><div class="in"><a class="back" href="#">← All trips</a><div class="eyebrow">'+e(t.emoji)+' '+e(t.subtitle)+'</div><h1>'+e(t.title)+'</h1><div class="tag">'+tags.join("")+'</div><button class="btn" id="share">Share this trip</button></div>'+(t.image?'':DUN)+'</header><main class="wrap">';
-  h+='<section class="stats"><div class="stat"><b>'+s.n+'</b><small>'+(s.n===1?'day':'days')+(td.startStr?' · Starts '+e(td.startStr):'')+'</small></div><div class="stat"><b>'+s.km.toLocaleString("en-IN")+' km</b><small>total distance</small></div><div class="stat"><b id="spend"></b><small id="spendLabel"></small></div><div class="stat"><b>'+e(t.bike||(isCar(t)?"Car":"Motorcycle"))+'</b><small>ride</small></div></section>';
-  if(t.map&&t.map.length>1){var hb=t.map.some(function(p){return p.leg==="back"});
-    h+='<h2>The route</h2><section class="card mapbox"><div id="routeMap"></div><div class="leg"><div><span class="dot"></span>Solid line: the way out</div>'+(hb?'<div><span class="dot" style="background:#8a2f4a"></span>Dashed line: the way back</div>':'')+'<div style="color:var(--muted);font-size:.85rem">Zoom or drag to explore waypoints.</div></div></section>'}
-  h+='<h2>Day by day</h2><section class="tl">'+days.map(function(d,i){
-    var dayDate="";
-    if(d.date){
-      var explicit=parseLocalDate(d.date);
-      dayDate=explicit?explicit.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})+" · ":d.date+" · ";
-    }else if(tripStart){
-      var dt=new Date(tripStart);
-      dt.setDate(tripStart.getDate()+i);
-      dayDate=dt.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})+" · ";
-    }
-    var tips=(d.tips||[]).map(function(x){return '<div class="tip">⚠️ '+e(x)+'</div>'}).join(""),sp=(d.spots||[]).map(function(x){return '<div class="spot">'+e(x)+'</div>'}).join(""),st=d.stay?'<div class="spot" style="margin-top:8px">🛏️ '+e(d.stay)+'</div>':"";
-    return '<article class="card day" style="animation-delay:'+Math.min(i,10)*60+'ms"><div class="num">'+(i+1)+'</div><h3>'+e(d.title)+'</h3><div class="sub">'+e(dayDate+d.route)+'</div><div class="pills">'+(d.km?'<span>🛣️ '+d.km+' km</span>':'<span>🛌 Rest day</span>')+(d.hours?'<span>⏱️ '+d.hours+' h</span>':'')+(d.stay_cost?'<span>🛏️ '+inr(d.stay_cost)+'</span>':'')+(d.spend?'<span>💸 '+inr(d.spend)+'</span>':'')+'</div>'+(d.km?'<div class="bar"><i style="width:'+Math.max(4,Math.round(d.km/mx*100))+'%"></i></div>':'')+((tips||sp||st)?'<details><summary>Tips and spots</summary>'+tips+sp+st+'</details>':'')+'</article>'}).join("")+'</section>';
-  h+='<h2>Budget</h2><section class="card" id="budgetBox"></section>';
-  if(t.gear&&t.gear.length)h+='<h2>Pack list</h2><section style="display:grid;gap:10px">'+t.gear.map(function(g){return '<details class="card"><summary>'+e(g.title)+'</summary><div class="chips">'+g.items.map(function(x){return '<span>'+e(x)+'</span>'}).join("")+'</div></details>'}).join("")+'</section>';
-
-  var metaParts=[];
-  if(td.startStr)metaParts.push("Starts "+e(td.startStr));
-  if(td.endStr&&td.endStr!==td.startStr)metaParts.push("Ends "+e(td.endStr));
-  if(t.created_at)metaParts.push("Created "+e(fmtDate(t.created_at,true)));
-  if(t.updated_at&&t.updated_at!==t.created_at)metaParts.push("Last updated "+e(fmtDate(t.updated_at,true)));
-  h+='<footer><div>Estimates only. Check road and weather before you ride.</div>'+(metaParts.length?'<div class="meta-dates">'+metaParts.join(" · ")+'</div>':'')+'</footer></main>';
-
-  app.innerHTML=h;
-  drawBudget(t);
-  if(t.map&&t.map.length>1)initLeafletMap(t.map,c[1]);
-
-  var sh=document.getElementById("share");
-
-  sh.onclick=async function(){
-    var u=new URL("share/"+encodeURIComponent(t.id)+"/",location.href).href;
-
-    try{
-      if(navigator.share){
-        await navigator.share({
-          title:t.title,
-          text:"Check out this road trip itinerary!",
-          url:u
-        });
-        return;
+      if (!filename.startsWith("_")) {
+        const tripsRes = await fetch(`${apiBase}/contents/trips/trips.json`, { headers });
+        let tripsList = [];
+        if (tripsRes.ok) {
+          const data = await tripsRes.json();
+          tripsList = JSON.parse(decodeURIComponent(escape(atob(data.content))));
+        }
+        if (!tripsList.includes(filename)) {
+          tripsList.push(filename);
+          treeEntries.push({
+            path: "trips/trips.json",
+            mode: "100644",
+            type: "blob",
+            content: JSON.stringify(tripsList, null, 2) + "\n"
+          });
+        }
       }
-    }catch(x){
-      if(x.name==="AbortError")return;
+
+      const newTreeRes = await fetch(`${apiBase}/git/trees`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ base_tree: baseTreeSha, tree: treeEntries })
+      });
+      const newTree = await newTreeRes.json();
+
+      const newCommitRes = await fetch(`${apiBase}/git/commits`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          message: `Save trip ${filename} via admin`,
+          tree: newTree.sha,
+          parents: [latestCommitSha]
+        })
+      });
+      const newCommit = await newCommitRes.json();
+
+      const updateRefRes = await fetch(`${apiBase}/git/refs/heads/${default_branch}`, {
+        method: "PATCH",
+        headers,
+        body: JSON.stringify({ sha: newCommit.sha })
+      });
+      if (!updateRefRes.ok) throw new Error("Failed to push commit to branch.");
+
+      const uploadedImgPath = pendingImage ? pendingImage.path : null;
+      pendingImage = null;
+      document.getElementById("imageFileInput").value = "";
+      updateImagePreview();
+
+      await refreshTripList();
+      document.getElementById("repoTripSelect").value = filename;
+      alert(`Saved trips/${filename}${uploadedImgPath ? ` + ${uploadedImgPath}` : ""} in 1 single commit! GitHub Pages will update in ~30 seconds.`);
+    } catch (err) {
+      alert("GitHub Save Error: " + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "🚀 Save to GitHub";
     }
+  }
 
-    try{
-      await navigator.clipboard.writeText(u);
-      sh.textContent="Link copied ✓";
-    }catch(x){
-      sh.textContent="Unable to copy. Share: "+u;
-    }
-  };
+  function downloadJson() {
+    stampBeforeSave();
+    const clean = buildCleanJson();
+    const filename = `${clean.id || "trip"}.json`;
+    const blob = new Blob([JSON.stringify(clean, null, 2) + "\n"], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+  }
 
-}
-
-function render(){var id=location.hash.slice(1),t=T.filter(function(x){return x.id===id})[0];if(t)trip(t);else home();window.scrollTo(0,0)}
-fetch("trips/trips.json").then(function(r){return r.json()}).then(function(list){return Promise.all(list.map(function(f){return fetch("trips/"+f).then(function(r){return r.json()})}))}).then(function(a){T=a;render();window.onhashchange=render}).catch(function(){app.innerHTML='<div class="msg">Couldn’t load the trip files.<br>If you opened this file straight from your computer, host the folder on GitHub Pages, or run <code>python3 -m http.server</code> inside it and open localhost:8000.</div>'});
+  function copyJson() {
+    navigator.clipboard.writeText(document.getElementById("jsonOutput").textContent);
+    alert("JSON copied to clipboard!");
+  }
+  function downloadSampleJson() {
+    const sample = createFreshTemplate();
+    const blob = new Blob([JSON.stringify(sample, null, 2) + "\n"], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "sample-trip.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
 </script>
 </body>
 </html>
