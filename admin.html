@@ -37,38 +37,52 @@
       <div class="grid-4">
         <div class="field">
           <label>Trip ID (filename: <code>trips/&lt;id&gt;.json</code>)</label>
-          <input id="tripId" placeholder="e.g. ladakh" oninput="sync()" />
+          <input id="tripId" placeholder="e.g. mahadev-ka-bulawa" oninput="sync()" />
         </div>
         <div class="field">
-          <label>Status</label>
-          <select id="tripStatus" onchange="sync()">
-            <option value="">Auto (by end date)</option>
-            <option value="pending">Pending</option>
-            <option value="completed">Completed</option>
+          <label>Completed</label>
+          <select id="tripCompleted" onchange="sync()">
+            <option value="No">No (Pending)</option>
+            <option value="Yes">Yes (Completed)</option>
           </select>
         </div>
         <div class="field">
           <label>Emoji</label>
-          <input id="emoji" placeholder="🏔️" oninput="sync()" />
+          <input id="emoji" placeholder="🕉️" oninput="sync()" />
         </div>
         <div class="field">
-          <label>Bike / Vehicle</label>
-          <input id="bike" placeholder="Gixxer 250" oninput="sync()" />
+          <label>Vehicle Type</label>
+          <select id="vehicle" onchange="sync()">
+            <option value="bike">Bike (up to 2/bike, fuel shared)</option>
+            <option value="car">Car (up to 5/car, fuel + toll shared)</option>
+            <option value="other">Other (no split controls)</option>
+          </select>
         </div>
       </div>
 
       <div class="grid-2">
         <div class="field">
           <label>Title</label>
-          <input id="title" placeholder="Kalyan to Ladakh..." oninput="sync()" />
+          <input id="title" placeholder="Mahadev Ka Bulawa" oninput="sync()" />
         </div>
         <div class="field">
           <label>Subtitle</label>
-          <input id="subtitle" placeholder="Srinagar in, Manali out" oninput="sync()" />
+          <input id="subtitle" placeholder="Kalyan · Ujjain · Omkareshwar · 25–28 Dec 2026" oninput="sync()" />
         </div>
       </div>
 
-      <div class="grid-3">
+      <div class="grid-2">
+        <div class="field">
+          <label>Bike / Car Name (display label)</label>
+          <input id="bike" placeholder="Tata Nexon Petrol (4 pax)" oninput="sync()" />
+        </div>
+        <div class="field">
+          <label>Persons (1–20)</label>
+          <input type="number" id="persons" min="1" max="20" value="1" oninput="sync()" />
+        </div>
+      </div>
+
+      <div class="grid-4">
         <div class="field">
           <label>Start Date</label>
           <input type="date" id="startDate" oninput="onStartDateChange()" />
@@ -78,15 +92,19 @@
           <input type="date" id="endDate" oninput="sync()" />
         </div>
         <div class="field">
+          <label>Dates Fallback Label (optional)</label>
+          <input id="datesText" placeholder="e.g. Oct 2026" oninput="sync()" />
+        </div>
+        <div class="field">
           <label>Season</label>
-          <input id="season" placeholder="Best Oct to Feb" oninput="sync()" />
+          <input id="season" placeholder="Winter · 25–28 Dec 2026" oninput="sync()" />
         </div>
       </div>
 
       <div class="field">
-        <label>Cover Image (path like <code>images/hampi.jpg</code>, URL, or upload)</label>
+        <label>Cover Image (path like <code>images/mp_jyotirling.jpg</code>, URL, or upload)</label>
         <div style="display:flex; gap:0.5rem; align-items:center;">
-          <input id="imagePath" placeholder="images/hampi.jpg (leave blank for gradient)" oninput="onImagePathInput()" />
+          <input id="imagePath" placeholder="images/mp_jyotirling.jpg (leave blank for gradient)" oninput="onImagePathInput()" />
           <label class="file-btn" style="white-space:nowrap;">
             📤 Upload
             <input type="file" id="imageFileInput" accept="image/*" style="display:none" onchange="handleImageUpload(event)" />
@@ -102,9 +120,9 @@
         <div class="field">
           <label>Theme Colors (3 gradient stops)</label>
           <div class="grid-3">
-            <input type="color" id="color0" value="#f6c667" oninput="sync()" />
-            <input type="color" id="color1" value="#d98c3a" oninput="sync()" />
-            <input type="color" id="color2" value="#6b3a2a" oninput="sync()" />
+            <input type="color" id="color0" value="#f4b942" oninput="sync()" />
+            <input type="color" id="color1" value="#e87532" oninput="sync()" />
+            <input type="color" id="color2" value="#8c3b2f" oninput="sync()" />
           </div>
           <div id="gradientPreview" class="gradient-bar"></div>
         </div>
@@ -143,7 +161,7 @@
       <div id="budgetList"></div>
       <div class="field" style="margin-top:0.75rem;">
         <label>Budget Note</label>
-        <input id="budgetNote" placeholder="Estimates per rider." oninput="sync()" />
+        <input id="budgetNote" placeholder="Fuel and tolls are entered for the whole car and split by the number of persons." oninput="sync()" />
       </div>
     </section>
 
@@ -190,28 +208,37 @@
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   }
 
+  function normalizeCompleted(val) {
+    const v = String(val ?? "").trim().toLowerCase();
+    return (v === "yes" || v === "true" || v === "completed") ? "Yes" : "No";
+  }
+
   function createFreshTemplate() {
     const now = localIsoNow();
     return {
       id: "hampi",
-      status: "",
       title: "Hampi weekend ride",
       subtitle: "Bengaluru → Hampi",
+      image: "",
       created_at: now,
       updated_at: now,
       start_date: "",
       end_date: "",
-      image: "",
+      dates: "",
+      completed: "No",
       emoji: "🛕",
       colors: ["#f6c667", "#d98c3a", "#6b3a2a"],
       season: "Best Oct to Feb",
       bike: "Motorcycle",
+      vehicle: "bike",
+      persons: 1,
       map: [
         { name: "Bengaluru", lat: 12.97, lng: 77.59, leg: "out", minor: false },
         { name: "Hampi", lat: 15.34, lng: 76.46, leg: "out", minor: false }
       ],
       days: [
         {
+          date: "",
           title: "Bengaluru → Hampi",
           route: "NH 48 · Chitradurga · Hospet",
           km: 340,
@@ -236,7 +263,7 @@
 
   let state = createFreshTemplate();
   let isNewDraft = true;
-  let pendingImage = null; // { path: "images/foo.jpg", base64: "...", dataUrl: "..." }
+  let pendingImage = null;
 
   window.addEventListener("DOMContentLoaded", () => {
     document.getElementById("ghOwner").value = localStorage.getItem("ghOwner") || "";
@@ -379,14 +406,17 @@
     document.getElementById("imageFileInput").value = "";
     state = {
       ...parsed,
-      status: parsed.status || "",
+      completed: normalizeCompleted(parsed.completed ?? parsed.status),
+      vehicle: String(parsed.vehicle || "bike").trim().toLowerCase(),
+      persons: Math.min(20, Math.max(1, Math.floor(Number(parsed.persons || parsed.riders) || 1))),
       created_at: treatAsNew ? now : (parsed.created_at || now),
       updated_at: treatAsNew ? now : (parsed.updated_at || parsed.created_at || now),
       start_date: parsed.start_date || "",
       end_date: parsed.end_date || "",
+      dates: parsed.dates || "",
       image: parsed.image || "",
       map: (parsed.map || []).map(m => ({ minor: false, ...m })),
-      days: (parsed.days || []).map(d => ({ hours: "", stay_cost: "", spend: "", stay: "", tips: [], spots: [], ...d }))
+      days: (parsed.days || []).map(d => ({ date: "", hours: "", stay_cost: "", spend: "", stay: "", tips: [], spots: [], ...d }))
     };
     renderForm();
   }
@@ -415,18 +445,21 @@
 
   function renderForm() {
     document.getElementById("tripId").value = state.id || "";
-    document.getElementById("tripStatus").value = state.status || "";
+    document.getElementById("tripCompleted").value = normalizeCompleted(state.completed);
     document.getElementById("title").value = state.title || "";
     document.getElementById("subtitle").value = state.subtitle || "";
     document.getElementById("startDate").value = state.start_date || "";
     document.getElementById("endDate").value = state.end_date || "";
+    document.getElementById("datesText").value = state.dates || "";
     document.getElementById("imagePath").value = state.image || "";
     document.getElementById("emoji").value = state.emoji || "";
     document.getElementById("season").value = state.season || "";
+    document.getElementById("vehicle").value = ["bike", "car", "other"].includes(state.vehicle) ? state.vehicle : "bike";
     document.getElementById("bike").value = state.bike || "";
-    document.getElementById("color0").value = state.colors?.[0] || "#f6c667";
-    document.getElementById("color1").value = state.colors?.[1] || "#d98c3a";
-    document.getElementById("color2").value = state.colors?.[2] || "#6b3a2a";
+    document.getElementById("persons").value = Math.min(20, Math.max(1, Math.floor(Number(state.persons) || 1)));
+    document.getElementById("color0").value = state.colors?.[0] || "#f4b942";
+    document.getElementById("color1").value = state.colors?.[1] || "#e87532";
+    document.getElementById("color2").value = state.colors?.[2] || "#8c3b2f";
     document.getElementById("createdAt").value = state.created_at || "";
     document.getElementById("updatedAt").value = state.updated_at || "";
     document.getElementById("budgetNote").value = state.budget_note || "";
@@ -475,7 +508,11 @@
           <span>Day ${i + 1}</span>
           <button type="button" class="danger" onclick="removeDay(${i})">Remove</button>
         </div>
-        <div class="grid-2">
+        <div class="grid-3">
+          <div class="field">
+            <label>Day Date (optional)</label>
+            <input type="date" value="${esc(d.date || "")}" oninput="state.days[${i}].date=this.value; sync(false)" />
+          </div>
           <div class="field">
             <label>Day Title</label>
             <input value="${esc(d.title)}" oninput="state.days[${i}].title=this.value; sync(false)" />
@@ -547,7 +584,7 @@
           <button type="button" class="danger" onclick="removeGear(${i})">Remove</button>
         </div>
         <div class="field">
-          <label>Group Title (e.g. 📄 Documents)</label>
+          <label>Group Title (e.g. 📄 Vehicle documents)</label>
           <input value="${esc(g.title)}" oninput="state.gear[${i}].title=this.value; sync(false)" />
         </div>
         <div class="field" style="margin:0">
@@ -563,15 +600,18 @@
   function sync(fromTopInputs = true) {
     if (fromTopInputs) {
       state.id = document.getElementById("tripId").value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
-      state.status = document.getElementById("tripStatus").value;
+      state.completed = document.getElementById("tripCompleted").value;
       state.title = document.getElementById("title").value;
       state.subtitle = document.getElementById("subtitle").value;
       state.start_date = document.getElementById("startDate").value;
       state.end_date = document.getElementById("endDate").value;
+      state.dates = document.getElementById("datesText").value.trim();
       state.image = document.getElementById("imagePath").value.trim();
       state.emoji = document.getElementById("emoji").value;
       state.season = document.getElementById("season").value;
+      state.vehicle = document.getElementById("vehicle").value;
       state.bike = document.getElementById("bike").value;
+      state.persons = Math.min(20, Math.max(1, Math.floor(Number(document.getElementById("persons").value) || 1)));
       state.colors = [
         document.getElementById("color0").value,
         document.getElementById("color1").value,
@@ -597,30 +637,39 @@
       title: state.title,
       subtitle: state.subtitle
     };
-    if (state.status) out.status = state.status;
+    if (state.image) out.image = state.image;
     if (state.created_at) out.created_at = state.created_at;
     if (state.updated_at) out.updated_at = state.updated_at;
     if (state.start_date) out.start_date = state.start_date;
     if (state.end_date) out.end_date = state.end_date;
-    if (state.image) out.image = state.image;
+    if (state.dates) out.dates = state.dates;
 
+    out.completed = normalizeCompleted(state.completed);
     out.emoji = state.emoji;
     out.colors = state.colors;
     out.season = state.season;
     out.bike = state.bike;
+    out.vehicle = state.vehicle || "bike";
+    if (state.vehicle === "bike" || state.vehicle === "car") {
+      out.persons = Math.min(20, Math.max(1, Math.floor(Number(state.persons) || 1)));
+    }
     out.map = state.map.map(m => {
       const obj = { name: m.name, lat: m.lat, lng: m.lng, leg: m.leg };
       if (m.minor) obj.minor = true;
       return obj;
     });
     out.days = state.days.map(d => {
-      const day = { title: d.title, route: d.route, km: d.km };
+      const day = {};
+      if (d.date) day.date = d.date;
+      day.title = d.title;
+      day.route = d.route;
+      day.km = d.km;
       if (d.hours !== "" && d.hours !== undefined && !isNaN(d.hours)) day.hours = d.hours;
       if (d.stay_cost !== "" && d.stay_cost !== undefined && !isNaN(d.stay_cost)) day.stay_cost = d.stay_cost;
       if (d.spend !== "" && d.spend !== undefined && !isNaN(d.spend)) day.spend = d.spend;
       if (d.stay) day.stay = d.stay;
-      day.tips = d.tips || [];
-      day.spots = d.spots || [];
+      if (d.tips && d.tips.length) day.tips = d.tips;
+      if (d.spots && d.spots.length) day.spots = d.spots;
       return day;
     });
     out.budget = state.budget.map(b => ({ label: b.label, min: b.min, max: b.max }));
@@ -631,7 +680,7 @@
 
   function addMapPoint() { state.map.push({ name: "", lat: 0, lng: 0, leg: "out", minor: false }); renderForm(); }
   function removeMap(i) { state.map.splice(i, 1); renderForm(); }
-  function addDay() { state.days.push({ title: "", route: "", km: 0, hours: "", stay_cost: "", spend: "", stay: "", tips: [], spots: [] }); renderForm(); }
+  function addDay() { state.days.push({ date: "", title: "", route: "", km: 0, hours: "", stay_cost: "", spend: "", stay: "", tips: [], spots: [] }); renderForm(); }
   function removeDay(i) { state.days.splice(i, 1); renderForm(); }
   function addBudget() { state.budget.push({ label: "", min: 0, max: 0 }); renderForm(); }
   function removeBudget(i) { state.budget.splice(i, 1); renderForm(); }

@@ -2,10 +2,10 @@
 {
   "id": "konkan-gokarna-udupi",
   "title": "Konkan & Coastal Karnataka Expedition",
-  "subtitle": "Kalyan → Ratnagiri → Redi Ganpati → Gokarna → Murudeshwar → Udupi → Kolhapur → Kalyan",
+  "subtitle": "Kalyan → Karad → Anuskura Ghat → Redi Ganpati → Karwar → Gokarna → Murudeshwar → Udupi → Ratnagiri → Kalyan",
   "image": "images/karnataka.png",
   "created_at": "2026-12-30T22:00:00+05:30",
-  "updated_at": "2026-12-30T22:00:00+05:30",
+  "updated_at": "2026-12-31T21:15:00+05:30",
   "start_date": "2027-03-20",
   "end_date": "2027-03-28",
   "completed": "No",
@@ -17,6 +17,8 @@
   ],
   "season": "Best November to February; March is warmer",
   "bike": "Suzuki Gixxer 250",
+  "vehicle": "bike",
+  "persons": 2,
   "map": [
     {
       "name": "Kalyan",
@@ -25,39 +27,51 @@
       "leg": "out"
     },
     {
-      "name": "Ratnagiri",
-      "lat": 16.9902,
-      "lng": 73.312,
+      "name": "Karad",
+      "lat": 17.277693,
+      "lng": 74.1843535,
+      "leg": "out"
+    },
+    {
+      "name": "Anuskura Ghat",
+      "lat": 16.7607341,
+      "lng": 73.7953702,
       "leg": "out"
     },
     {
       "name": "Redi Ganpati",
-      "lat": 15.7309,
-      "lng": 73.6633,
+      "lat": 15.7429952,
+      "lng": 73.6575253,
+      "leg": "out"
+    },
+    {
+      "name": "Karwar",
+      "lat": 14.8073777,
+      "lng": 74.129898,
       "leg": "out"
     },
     {
       "name": "Gokarna",
-      "lat": 14.5479,
-      "lng": 74.3188,
+      "lat": 14.5437352,
+      "lng": 74.3136288,
       "leg": "out"
     },
     {
       "name": "Murudeshwar",
-      "lat": 14.094,
-      "lng": 74.4845,
+      "lat": 14.0946142,
+      "lng": 74.4882493,
       "leg": "out"
     },
     {
       "name": "Udupi",
-      "lat": 13.3409,
-      "lng": 74.7421,
+      "lat": 13.3439188,
+      "lng": 74.7474504,
       "leg": "out"
     },
     {
-      "name": "Kolhapur",
-      "lat": 16.705,
-      "lng": 74.2433,
+      "name": "Ratnagiri",
+      "lat": 16.990308,
+      "lng": 73.3118407,
       "leg": "back"
     },
     {
@@ -69,116 +83,119 @@
   ],
   "days": [
     {
-      "title": "Kalyan → Ratnagiri",
-      "route": "Kalyan · Panvel · Mangaon · Mahad · Chiplun · Ratnagiri",
-      "km": 332,
-      "hours": 7,
-      "stay_cost": 800,
-      "stay": "Budget hotel in Ratnagiri",
+      "title": "Kalyan → Karad",
+      "route": "Kalyan · Panvel · Pune Bypass · Satara · Karad",
+      "km": 304,
+      "hours": 5.5,
+      "stay_cost": 500,
+      "stay": "Budget hotel in Karad",
       "tips": [
-        "Start around 5 AM to avoid Mumbai and Panvel traffic",
-        "Take NH66 towards Goa",
-        "Take breakfast around Mangaon or Mahad",
-        "Refuel around Chiplun if necessary",
-        "Watch for traffic and roadwork on NH66",
-        "Reach Ratnagiri before sunset"
+        "Start around 5 AM from Kalyan",
+        "Use a motorcycle-permitted route towards Pune; motorcycles are prohibited on Mumbai-Pune Expressway",
+        "Continue towards Satara via NH48",
+        "Take breakfast around Pune or Satara",
+        "Refuel before reaching Karad",
+        "Reach Karad before sunset",
+        "Rest properly before the Konkan mountain section"
       ],
       "spots": [
         "Panvel",
-        "Mangaon",
-        "Mahad",
-        "Chiplun",
-        "Ratnagiri"
+        "Pune Bypass",
+        "Satara",
+        "Karad"
       ]
     },
     {
-      "title": "Ratnagiri → Redi Ganpati",
-      "route": "Ratnagiri · Pawas · Rajapur · Kankavli · Sawantwadi · Vengurla · Redi",
-      "km": 220,
+      "title": "Karad → Anuskura Ghat → Redi Ganpati",
+      "route": "Karad · Anuskura Ghat · Rajapur · Kankavli · Redi",
+      "km": 248,
       "hours": 6,
-      "stay_cost": 800,
-      "stay": "Budget accommodation around Vengurla",
+      "stay_cost": 500,
+      "stay": "Budget accommodation around Redi or Vengurla",
       "tips": [
-        "Start after breakfast",
-        "Follow the Konkan coastal highway",
+        "Start around 6 AM",
+        "Ride towards Anuskura Ghat",
+        "Enjoy the scenic mountain and forest sections",
+        "Ride cautiously through narrow and winding ghat roads",
+        "Take breaks around Rajapur and Kankavli",
         "Visit Redi Ganpati Temple",
-        "Spend time exploring the temple surroundings",
-        "Visit Redi beach if time permits",
-        "Stay around Vengurla or Sawantwadi"
+        "Explore Redi Beach if time permits",
+        "Reach accommodation before dark"
       ],
       "spots": [
-        "Pawas",
+        "Karad",
+        "Anuskura Ghat",
         "Rajapur",
         "Kankavli",
-        "Sawantwadi",
-        "Vengurla",
         "Redi Ganpati Temple",
         "Redi Beach"
       ]
     },
     {
-      "title": "Redi → Gokarna",
-      "route": "Redi · Goa · Karwar · Ankola · Gokarna",
-      "km": 170,
-      "hours": 5,
-      "stay_cost": 800,
+      "title": "Redi → Karwar → Gokarna",
+      "route": "Redi · Sawantwadi Region · Goa · Karwar · Gokarna",
+      "km": 196,
+      "hours": 4,
+      "stay_cost": 500,
       "stay": "Budget stay in Gokarna",
       "tips": [
-        "Start early after breakfast",
-        "Ride through Goa towards Karwar",
-        "Carry valid vehicle documents for state-border travel",
-        "Take a break around Karwar",
+        "Start after breakfast",
+        "Ride towards Goa through the coastal route",
+        "Carry valid motorcycle documents for interstate travel",
+        "Visit Karwar and take a proper break",
+        "Enjoy the coastal surroundings around Karwar",
+        "Continue towards Gokarna via NH66",
         "Reach Gokarna during daylight",
-        "Explore Om Beach in the evening"
+        "Explore Gokarna Main Beach in the evening"
       ],
       "spots": [
         "Redi",
         "Goa",
         "Karwar",
-        "Ankola",
-        "Gokarna",
-        "Om Beach"
+        "Karwar Beach",
+        "Gokarna Main Beach"
       ]
     },
     {
       "title": "Explore Gokarna",
-      "route": "Mahabaleshwar Temple · Kudle Beach · Om Beach · Half Moon Beach",
+      "route": "Gokarna Main Beach · Kudle Beach · Om Beach · Gokarna Town",
       "km": 40,
       "hours": 6,
-      "stay_cost": 800,
+      "stay_cost": 500,
       "stay": "Budget stay in Gokarna",
       "tips": [
-        "Visit Gokarna town in the morning",
-        "Explore Mahabaleshwar Temple",
-        "Visit Kudle Beach",
-        "Spend time at Om Beach",
-        "Explore Half Moon Beach if access and weather permit",
+        "Explore Gokarna town in the morning",
+        "Visit Gokarna Mahabaleshwar Temple if interested",
+        "Spend time at Gokarna Main Beach",
+        "Explore Kudle Beach",
+        "Visit Om Beach",
+        "Consider Half Moon Beach if access permits",
         "Enjoy the sunset along the coastline",
-        "Avoid unnecessary riding during the afternoon heat"
+        "Avoid unnecessary motorcycle riding during afternoon heat"
       ],
       "spots": [
-        "Gokarna Mahabaleshwar Temple",
+        "Gokarna Main Beach",
+        "Gokarna Town",
         "Kudle Beach",
         "Om Beach",
-        "Half Moon Beach",
-        "Gokarna Main Beach"
+        "Half Moon Beach"
       ]
     },
     {
       "title": "Gokarna → Murudeshwar",
       "route": "Gokarna · Kumta · Honnavar · Murudeshwar",
-      "km": 80,
-      "hours": 3,
-      "stay_cost": 800,
+      "km": 79,
+      "hours": 1.6,
+      "stay_cost": 500,
       "stay": "Budget hotel in Murudeshwar",
       "tips": [
         "Take a relaxed morning start",
         "Enjoy the coastal highway",
-        "Stop around Honnavar if interested",
+        "Stop around Kumta or Honnavar",
         "Visit Murudeshwar Temple",
         "Explore the giant Shiva statue",
-        "Visit the beach and enjoy the sunset",
-        "Check temple timings before visiting"
+        "Visit Murudeshwar Beach",
+        "Enjoy the sunset along the coast"
       ],
       "spots": [
         "Kumta",
@@ -190,16 +207,16 @@
     },
     {
       "title": "Murudeshwar → Udupi",
-      "route": "Murudeshwar · Bhatkal · Kundapura · Maravanthe · Udupi",
-      "km": 105,
-      "hours": 3,
-      "stay_cost": 800,
+      "route": "Murudeshwar · Bhatkal · Kundapura · Udupi",
+      "km": 102,
+      "hours": 1.7,
+      "stay_cost": 500,
       "stay": "Budget accommodation in Udupi",
       "tips": [
         "Start after breakfast",
-        "Enjoy the coastal stretch towards Kundapura",
+        "Enjoy the coastal highway towards Kundapura",
         "Stop at Maravanthe Beach",
-        "Visit the beach where the highway runs between the sea and river",
+        "Experience the highway between the Arabian Sea and Souparnika River",
         "Reach Udupi by afternoon",
         "Explore Malpe Beach in the evening"
       ],
@@ -213,72 +230,76 @@
     },
     {
       "title": "Explore Udupi",
-      "route": "Sri Krishna Matha · Malpe Beach · St Mary's Island",
+      "route": "Udupi Town · Malpe Beach · St Mary's Island",
       "km": 40,
       "hours": 6,
-      "stay_cost": 800,
+      "stay_cost": 500,
       "stay": "Budget accommodation in Udupi",
       "tips": [
-        "Visit Udupi Sri Krishna Matha",
-        "Explore the local town and traditional food",
-        "Visit Malpe Beach",
+        "Explore Udupi town",
+        "Visit Sri Krishna Matha if interested",
+        "Explore Malpe Beach",
         "Take a boat to St Mary's Island if ferry services are operating",
         "Check ferry timings and weather conditions",
-        "Return before evening",
+        "Enjoy local Udupi cuisine",
         "Prepare the motorcycle for the return journey"
       ],
       "spots": [
+        "Udupi Town",
         "Sri Krishna Matha",
         "Malpe Beach",
-        "St Mary's Island",
-        "Udupi Town"
+        "St Mary's Island"
       ]
     },
     {
-      "title": "Udupi → Kolhapur",
-      "route": "Udupi · Kundapura · Bhatkal · Karwar · Belgaum · Kolhapur",
-      "km": 400,
+      "title": "Udupi → Ratnagiri",
+      "route": "Udupi · Kundapura · Bhatkal · Karwar · Goa · Sawantwadi · Kankavli · Ratnagiri",
+      "km": 537,
       "hours": 9,
-      "stay_cost": 800,
-      "stay": "Budget hotel in Kolhapur",
+      "stay_cost": 500,
+      "stay": "Budget hotel in Ratnagiri",
       "tips": [
-        "Start around 5:30 AM",
-        "This is a longer return riding day",
-        "Use NH66 towards Karwar",
-        "Continue towards Belgaum and Kolhapur",
+        "Start around 5 AM",
+        "This is the longest riding day of the expedition",
+        "Follow NH66 towards Karwar",
+        "Continue through Goa and Sawantwadi",
         "Take proper breakfast and lunch breaks",
+        "Refuel around Karwar or Goa",
         "Monitor fatigue and avoid rushing",
-        "Reach Kolhapur before dark if possible"
+        "Allow 10–11 hours including breaks",
+        "If fatigue becomes significant, stop safely rather than riding beyond your limits"
       ],
       "spots": [
         "Kundapura",
         "Bhatkal",
         "Karwar",
-        "Belgaum",
-        "Kolhapur"
+        "Goa",
+        "Sawantwadi",
+        "Kankavli",
+        "Ratnagiri"
       ]
     },
     {
-      "title": "Kolhapur → Kalyan",
-      "route": "Kolhapur · Karad · Satara · Pune Bypass · Lonavala · Panvel · Kalyan",
-      "km": 380,
-      "hours": 8,
+      "title": "Ratnagiri → Kalyan",
+      "route": "Ratnagiri · Chiplun · Khed · Mahad · Mangaon · Panvel · Kalyan",
+      "km": 329,
+      "hours": 6,
       "stay_cost": 0,
       "stay": "Return home",
       "tips": [
         "Start early around 6 AM",
-        "Take NH48 towards Pune",
-        "Avoid unnecessary entry into Pune city",
-        "Take breaks around Satara and Pune",
-        "Expect traffic around Lonavala and Mumbai",
-        "Complete the final stretch without rushing",
-        "Finish the expedition safely"
+        "Follow NH66 towards Mumbai",
+        "Take breakfast around Chiplun or Khed",
+        "Take breaks around Mahad and Mangaon",
+        "Expect traffic around Panvel and Mumbai",
+        "Keep adequate fuel and hydration",
+        "Complete the final stretch safely"
       ],
       "spots": [
-        "Karad",
-        "Satara",
-        "Pune Bypass",
-        "Lonavala",
+        "Chiplun",
+        "Khed",
+        "Mahad",
+        "Mangaon",
         "Panvel",
         "Kalyan"
       ]
@@ -287,26 +308,26 @@
   "budget": [
     {
       "label": "Fuel",
-      "min": 4500,
-      "max": 5500
+      "min": 5300,
+      "max": 5800
     },
     {
       "label": "Stay",
-      "min": 5600,
-      "max": 6400
+      "min": 4000,
+      "max": 4500
     },
     {
       "label": "Food",
       "min": 4500,
-      "max": 5400
+      "max": 5000
     },
     {
       "label": "Miscellaneous",
       "min": 2000,
-      "max": 3000
+      "max": 2500
     }
   ],
-  "budget_note": "Estimated per rider for the 9-day expedition covering approximately 1,787 km including local sightseeing. Fuel assumes approximately 35–40 km/l on the Suzuki Gixxer 250 and petrol averaging ₹105–₹110/litre. Accommodation assumes budget stays averaging ₹700–₹800 per night for 8 nights. Food assumes ₹500–₹600 per day. Miscellaneous covers parking, ferry charges, entry fees, refreshments and minor expenses. Actual costs will vary.",
+  "budget_note": "Estimated per rider for the 9-day expedition covering approximately 1,910 km including local sightseeing. Fuel assumes approximately 35–40 km/l on the Suzuki Gixxer 250 and petrol averaging ₹105–₹110/litre. Accommodation assumes budget stays averaging ₹500 per night for 8 nights. Food assumes ₹500–₹600 per day. Miscellaneous covers parking, ferry charges, entry fees, refreshments and minor expenses. Actual costs will vary.",
   "gear": [
     {
       "title": "Documents",

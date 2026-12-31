@@ -51,14 +51,19 @@ button.danger:hover { background: var(--danger); color: #fff; }
 
 .layout {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 1.5rem;
-  padding: 1.5rem;
-  max-width: 1600px;
-  margin: 0 auto;
+  grid-template-columns: minmax(0, 3fr) minmax(300px, 1fr);
+  gap: 1.25rem;
+  padding: 1.25rem;
+  width: 100%;
+  max-width: 100%;
+  align-items: start;
+}
+#editor, .preview-pane {
+  min-width: 0;
 }
 @media (max-width: 1024px) {
   .layout { grid-template-columns: 1fr; }
+  .preview-pane { position: static; height: auto; }
 }
 
 section {
